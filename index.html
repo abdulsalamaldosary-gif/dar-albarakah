@@ -15,7 +15,6 @@
     :root {
       --navy: #1D3C63;
       --navy-deep: #122742;
-      --navy-mid: #285185;
       --navy-soft: #E9EFF6;
       --gold: #BFA262;
       --gold-light: #DFC68D;
@@ -34,6 +33,7 @@
       --err-bg: #FEECEC;
       --inf: #1D4ED8;
       --inf-bg: #EAF1FE;
+      --base-fs: 14px;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Geeza Pro", "Segoe UI", "Tajawal", Tahoma, sans-serif;
       --serif: "Amiri", "Traditional Arabic", Georgia, serif;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -56,51 +56,60 @@
     html, body {
       margin: 0; padding: 0; font-family: var(--font);
       background: var(--bg); color: var(--text);
-      direction: rtl; text-align: right; font-size: 14px; line-height: 1.55;
+      direction: rtl; text-align: right; font-size: var(--base-fs); line-height: 1.55;
       min-height: 100vh;
     }
 
-    /* Login Portal */
+    /* Simple Mandatory Login Portal */
     .auth-screen {
       min-height: 100vh;
-      background: radial-gradient(circle at top right, #285185 0%, #1D3C63 40%, #0E2036 100%);
-      padding: 28px 18px;
+      background: radial-gradient(circle at top right, var(--navy-deep) 0%, var(--navy) 48%, #0E1D31 100%);
+      padding: 28px 16px;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
     }
     .auth-wrap {
-      width: 100%; max-width: 940px;
+      width: 100%; max-width: 920px;
       display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center;
     }
     .auth-brand { text-align: center; color: #FFF; }
     .auth-brand img {
       width: 104px; height: 104px; object-fit: contain;
       background: #FFF; padding: 6px; border-radius: 24px;
-      border: 2.5px solid #DFC68D; box-shadow: 0 14px 34px rgba(0,0,0,.32);
+      border: 2.5px solid var(--gold-light); box-shadow: 0 14px 34px rgba(0,0,0,.32);
       margin-bottom: 10px;
     }
     .auth-brand h1 { margin: 0; font-size: 30px; font-weight: 800; }
-    .auth-brand p { margin: 4px 0 0; font-size: 14px; color: #DFC68D; font-weight: 600; }
-    .auth-verse { font-family: var(--serif); font-size: 17px; color: rgba(255,255,255,.92); margin-top: 8px; }
+    .auth-brand p { margin: 4px 0 0; font-size: 14px; color: var(--gold-light); font-weight: 600; }
+    .auth-verse { font-family: var(--serif); font-size: 17px; color: rgba(255,255,255,.94); margin-top: 8px; }
     .auth-card {
       background: var(--surface); border-radius: 24px; padding: 22px;
       border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.32);
     }
+    .auth-err {
+      background: var(--err-bg); color: var(--err); border-radius: 11px;
+      padding: 9px 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-align: center;
+    }
     .auth-foot { color: rgba(255,255,255,.78); font-size: 12px; text-align: center; margin-top: 22px; }
-    .auth-foot strong { color: #DFC68D; }
+    .auth-foot strong { color: var(--gold-light); }
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; cursor: pointer; font-size: 16px; color: var(--muted);
+    }
 
-    /* Responsive Dashboard Shell */
+    /* Dashboard Shell */
     .shell { display: flex; flex-direction: column; min-height: 100vh; }
     .sidebar { display: none; }
     .main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
-      background: linear-gradient(135deg, #122742, #1D3C63);
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy));
       color: #FFF; padding: 12px 16px; position: sticky; top: 0; z-index: 25;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-sm {
       width: 40px; height: 40px; object-fit: contain; background: #FFF;
-      padding: 2px; border-radius: 11px; border: 1.5px solid #DFC68D; flex-shrink: 0;
+      padding: 2px; border-radius: 11px; border: 1.5px solid var(--gold-light); flex-shrink: 0;
     }
     .content {
       flex: 1; width: 100%; max-width: 1140px; margin: 0 auto;
@@ -109,7 +118,7 @@
     }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(255,255,255,.94); backdrop-filter: blur(18px);
+      background: rgba(255,255,255,.95); backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-around;
       padding: 7px 4px calc(8px + var(--safe-bottom));
@@ -122,14 +131,13 @@
       cursor: pointer; position: relative; padding-top: 4px;
     }
     .bottom-nav button.active { color: var(--navy); }
-    body.dark .bottom-nav button.active { color: #DFC68D; }
+    body.dark .bottom-nav button.active { color: var(--gold-light); }
     .bottom-nav button.active::before {
       content: ""; position: absolute; top: -7px; width: 26px; height: 3px; border-radius: 999px; background: var(--gold);
     }
 
-    /* Desktop >= 840px */
     @media (min-width: 840px) {
-      .auth-wrap { grid-template-columns: 1fr 430px; gap: 36px; }
+      .auth-wrap { grid-template-columns: 1fr 430px; gap: 38px; }
       .auth-brand { text-align: right; }
       .auth-brand img { width: 126px; height: 126px; }
       .auth-brand h1 { font-size: 40px; }
@@ -137,23 +145,23 @@
       .shell { display: grid; grid-template-columns: 256px 1fr; }
       .sidebar {
         display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
-        background: linear-gradient(180deg, #122742 0%, #1D3C63 62%, #163050 100%);
+        background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 70%);
         color: #FFF; padding: 22px 16px; border-left: 1px solid rgba(223,198,141,.25);
       }
       .side-brand { text-align: center; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 14px; }
-      .side-brand img { width: 86px; height: 86px; object-fit: contain; background: #FFF; padding: 5px; border-radius: 20px; border: 2px solid #DFC68D; margin-bottom: 8px; }
+      .side-brand img { width: 86px; height: 86px; object-fit: contain; background: #FFF; padding: 5px; border-radius: 20px; border: 2px solid var(--gold-light); margin-bottom: 8px; }
       .side-brand h2 { margin: 0; font-size: 20px; font-weight: 800; }
-      .side-brand p { margin: 2px 0 0; font-size: 12px; color: #DFC68D; }
+      .side-brand p { margin: 2px 0 0; font-size: 12px; color: var(--gold-light); }
       .side-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
       .side-btn {
-        border: none; background: transparent; color: rgba(255,255,255,.84);
+        border: none; background: transparent; color: rgba(255,255,255,.85);
         display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 13px;
         font-family: var(--font); font-size: 14px; font-weight: 700; cursor: pointer; text-align: right;
       }
-      .side-btn:hover { background: rgba(255,255,255,.08); color: #FFF; }
-      .side-btn.active { background: rgba(191,162,98,.24); color: #DFC68D; box-shadow: inset 3px 0 0 #DFC68D; }
-      .side-foot { border-top: 1px solid rgba(255,255,255,.12); padding-top: 12px; text-align: center; font-size: 12px; color: rgba(255,255,255,.76); }
-      .side-foot strong { color: #DFC68D; }
+      .side-btn:hover { background: rgba(255,255,255,.09); color: #FFF; }
+      .side-btn.active { background: rgba(255,255,255,.15); color: var(--gold-light); box-shadow: inset 3px 0 0 var(--gold-light); }
+      .side-foot { border-top: 1px solid rgba(255,255,255,.12); padding-top: 12px; text-align: center; font-size: 12px; color: rgba(255,255,255,.78); }
+      .side-foot strong { color: var(--gold-light); }
       .topbar { background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); padding: 14px 26px; }
       .topbar .logo-sm { display: none; }
       .topbar .ico-btn { background: var(--surface-2); color: var(--text); border-color: var(--border); }
@@ -161,15 +169,14 @@
       .bottom-nav { display: none; }
       .grid-cards { grid-template-columns: repeat(2, 1fr) !important; }
       .kpi-row { grid-template-columns: repeat(4, 1fr) !important; }
-      .quick-row { grid-template-columns: repeat(4, 1fr) !important; }
       .sheet-bg { align-items: center !important; }
-      .sheet { border-radius: 24px !important; max-width: 520px !important; }
+      .sheet { border-radius: 24px !important; max-width: 540px !important; }
     }
 
     /* Components */
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
     .hero {
-      background: linear-gradient(135deg, #1D3C63 0%, #0F233C 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
       color: #FFF; border: 1px solid rgba(223,198,141,.42); border-radius: 20px; padding: 18px;
     }
     .grid-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -178,18 +185,19 @@
     @media (min-width: 480px) { .quick-row { grid-template-columns: repeat(4, 1fr); } }
     .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 12px; }
     .kpi .v { font-size: 22px; font-weight: 800; color: var(--navy); }
-    body.dark .kpi .v { color: #DFC68D; }
+    body.dark .kpi .v { color: var(--gold-light); }
     .kpi .l { font-size: 12px; color: var(--muted); font-weight: 600; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: none; border-radius: 11px; padding: 9px 14px; font-family: var(--font);
+      border: none; border-radius: 11px; padding: 10px 14px; font-family: var(--font);
       font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .btn:active { transform: scale(0.97); }
+    .btn-block { width: 100%; }
     .btn-navy { background: var(--navy); color: #FFF; }
-    .btn-gold { background: linear-gradient(135deg, #BFA262, #9A7D3D); color: #FFF; }
+    .btn-gold { background: var(--gold); color: #FFF; }
     .btn-soft { background: var(--navy-soft); color: var(--navy); }
-    body.dark .btn-soft { color: #DFC68D; }
+    body.dark .btn-soft { color: var(--gold-light); }
     .btn-del { background: var(--err-bg); color: var(--err); }
     .btn-xs { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
     .ico-btn {
@@ -197,27 +205,32 @@
       background: rgba(255,255,255,.14); color: #FFF; cursor: pointer; font-size: 15px;
       display: inline-flex; align-items: center; justify-content: center;
     }
+    .fld { margin-bottom: 10px; }
+    .fld label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .inp {
-      width: 100%; padding: 9px 12px; border-radius: 11px; font-family: var(--font); font-size: 13px;
+      width: 100%; padding: 10px 12px; border-radius: 11px; font-family: var(--font); font-size: 13px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text); outline: none;
     }
     .inp:focus { border-color: var(--navy); background: var(--surface); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .seg {
       display: flex; gap: 4px; overflow-x: auto; background: var(--surface-2);
       padding: 4px; border-radius: 13px; scrollbar-width: none;
     }
+    .seg::-webkit-scrollbar { display: none; }
     .seg button {
       flex: 1 0 auto; border: none; background: transparent; color: var(--muted);
       font-family: var(--font); font-size: 12px; font-weight: 700; padding: 8px 12px;
       border-radius: 10px; cursor: pointer; white-space: nowrap;
     }
     .seg button.active { background: var(--surface); color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,.07); }
-    body.dark .seg button.active { color: #DFC68D; }
+    body.dark .seg button.active { color: var(--gold-light); }
     .pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .p-navy { background: var(--navy-soft); color: var(--navy); }
-    body.dark .p-navy { color: #DFC68D; }
+    body.dark .p-navy { color: var(--gold-light); }
     .p-gold { background: var(--gold-soft); color: #8A6F32; }
-    body.dark .p-gold { color: #DFC68D; }
+    body.dark .p-gold { color: var(--gold-light); }
     .p-ok { background: var(--ok-bg); color: var(--ok); }
     .p-warn { background: var(--warn-bg); color: var(--warn); }
     .p-err { background: var(--err-bg); color: var(--err); }
@@ -242,10 +255,11 @@
     .cert { border: 3px double var(--gold); border-radius: 18px; padding: 20px 16px; background: linear-gradient(180deg, #FFFCF5, #F6EFE0); color: #142235; text-align: center; }
     .sheet-bg { position: fixed; inset: 0; background: rgba(7,16,28,.58); display: flex; align-items: flex-end; justify-content: center; z-index: 60; }
     .sheet { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--text); border-radius: 24px 24px 0 0; padding: 16px 18px 26px; }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #122742; color: #FFF; border: 1px solid #DFC68D; padding: 10px 18px; border-radius: 13px; font-size: 13px; font-weight: 700; z-index: 90; box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: var(--navy-deep); color: #FFF; border: 1px solid var(--gold-light); padding: 10px 18px; border-radius: 13px; font-size: 13px; font-weight: 700; z-index: 90; box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-radius: 11px; background: var(--surface-2); font-size: 13px; font-weight: 700; }
     .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0 2px; }
     .foot strong { color: var(--navy); }
-    body.dark .foot strong { color: #DFC68D; }
+    body.dark .foot strong { color: var(--gold-light); }
     @media print { .sidebar, .topbar, .bottom-nav, .no-print { display: none !important; } .shell { display: block; } .content { padding: 0; } }
   </style>
 </head>
@@ -274,21 +288,49 @@ const SURAHS = [
 const ROLES = { admin: 'المدير العام', teacher: 'معلم / محفّظ', student: 'طالب', parent: 'ولي أمر' };
 const RTYPES = { new: ['حفظ جديد','p-navy'], near: ['مراجعة قريبة','p-gold'], far: ['مراجعة بعيدة','p-inf'], tajweed: ['تلاوة وتجويد','p-ok'] };
 const ATT = { present: 'حاضر', late: 'متأخر', absent: 'غائب', excused: 'مستأذن' };
-const KEY = 'dar_albarakah_web_v1';
+const KEY = 'dar_albarakah_portal_v2';
+const SESSION_KEY = 'dar_albarakah_session_v2';
 
 function seedDB() {
   const today = new Date().toISOString().slice(0,10);
   return {
-    settings: { center_name:'دار البركة', center_motto:'تأسيس • تعليمٌ • إتقان', creator_name:'عبد السلام الدوسري', invite_code:'BARAKA2026', academic_term:'الفصل الدراسي الثاني 1448هـ', logo: DEFAULT_LOGO },
+    settings: {
+      center_name:'دار البركة',
+      center_motto:'تأسيس • تعليمٌ • إتقان',
+      welcome_verse:'﴿ خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ ﴾',
+      welcome_note:'أهلاً بكم في بوابة مركز دار البركة لإدارة حلقات القرآن الكريم وخطط الحفظ والمراجعة.',
+      creator_name:'عبد السلام الدوسري',
+      invite_code:'BARAKA2026',
+      academic_term:'الفصل الدراسي الثاني 1448هـ',
+      phone:'0500000000',
+      address:'المركز الرئيسي',
+      primary_color:'#1D3C63',
+      gold_color:'#BFA262',
+      font_size:'14',
+      allow_register:true,
+      show_leaderboard:true,
+      show_wird:true,
+      show_calc:true,
+      show_counter:true,
+      show_exams:true,
+      show_certs:true,
+      logo: DEFAULT_LOGO
+    },
+    wird_items: [
+      { id:1, title:'الحفظ الجديد', sub:'نصف صفحة', done:true },
+      { id:2, title:'المراجعة القريبة', sub:'صفحتان', done:false },
+      { id:3, title:'المراجعة البعيدة', sub:'5 صفحات', done:false },
+      { id:4, title:'التلاوة والتحضير', sub:'صفحة + 15 دقيقة', done:false }
+    ],
     users: [
-      { id:1, username:'admin', full_name:'عبد السلام الدوسري', role:'admin', circle_id:null, points:0, streak:0, phone:'0501112233', sponsorship:'الإدارة العامة' },
-      { id:2, username:'teacher1', full_name:'أ. يوسف العتيبي', role:'teacher', circle_id:1, points:0, streak:18, phone:'0552223344', sponsorship:'معلم معتمد' },
-      { id:3, username:'teacher2', full_name:'أ. خالد الشمري', role:'teacher', circle_id:3, points:0, streak:22, phone:'0553334455', sponsorship:'معلم مجاز' },
-      { id:4, username:'student1', full_name:'محمد السالم', role:'student', circle_id:2, plan_id:1, current_juz:29, points:840, streak:12, phone:'0541111101', sponsorship:'وقفي / مجاني' },
-      { id:5, username:'student2', full_name:'عمر القحطاني', role:'student', circle_id:1, plan_id:4, current_juz:23, points:1120, streak:21, phone:'0541111102', sponsorship:'مكفول' },
-      { id:6, username:'student3', full_name:'عبدالله الحربي', role:'student', circle_id:3, plan_id:6, current_juz:30, points:530, streak:6, phone:'0541111103', sponsorship:'وقفي / مجاني' },
-      { id:7, username:'student4', full_name:'سعد الدوسري', role:'student', circle_id:4, plan_id:5, current_juz:1, points:1450, streak:29, phone:'0541111104', sponsorship:'مكفول' },
-      { id:8, username:'parent1', full_name:'أبو محمد السالم', role:'parent', circle_id:2, child_id:4, points:0, streak:0, phone:'0508889900', sponsorship:'ولي أمر' }
+      { id:1, username:'admin', password:'123456', full_name:'عبد السلام الدوسري', role:'admin', circle_id:null, points:0, streak:0, phone:'0501112233', sponsorship:'الإدارة العامة' },
+      { id:2, username:'teacher1', password:'123456', full_name:'أ. يوسف العتيبي', role:'teacher', circle_id:1, points:0, streak:18, phone:'0552223344', sponsorship:'معلم معتمد' },
+      { id:3, username:'teacher2', password:'123456', full_name:'أ. خالد الشمري', role:'teacher', circle_id:3, points:0, streak:22, phone:'0553334455', sponsorship:'معلم مجاز' },
+      { id:4, username:'student1', password:'123456', full_name:'محمد السالم', role:'student', circle_id:2, plan_id:1, current_juz:29, points:840, streak:12, phone:'0541111101', sponsorship:'وقفي / مجاني' },
+      { id:5, username:'student2', password:'123456', full_name:'عمر القحطاني', role:'student', circle_id:1, plan_id:4, current_juz:23, points:1120, streak:21, phone:'0541111102', sponsorship:'مكفول' },
+      { id:6, username:'student3', password:'123456', full_name:'عبدالله الحربي', role:'student', circle_id:3, plan_id:6, current_juz:30, points:530, streak:6, phone:'0541111103', sponsorship:'وقفي / مجاني' },
+      { id:7, username:'student4', password:'123456', full_name:'سعد الدوسري', role:'student', circle_id:4, plan_id:5, current_juz:1, points:1450, streak:29, phone:'0541111104', sponsorship:'مكفول' },
+      { id:8, username:'parent1', password:'123456', full_name:'أبو محمد السالم', role:'parent', circle_id:2, child_id:4, points:0, streak:0, phone:'0508889900', sponsorship:'ولي أمر' }
     ],
     circles: [
       { id:1, name:'حلقة الفجر المباركة', level:'متقدم', period:'الفجر', time:'05:15 ص - 06:30 ص', days:'الأحد - الخميس', location:'المسجد الرئيسي', teacher_id:2, capacity:15, plan_id:4, link:'https://meet.google.com/dar-fajr' },
@@ -326,20 +368,24 @@ function seedDB() {
     anns: [
       { id:1, title:'انطلاق مسابقة دار البركة الكبرى للمراجعة', body:'نبارك لطلابنا انطلاق الدورة الفصلية للمراجعة والتثبيت مع جوائز وشهادات تكريم.', prio:'important', author:'عبد السلام الدوسري', date:today }
     ],
-    wird: { n:true, nr:false, fr:false, t:false },
     rep: 0, repTarget: 10
   };
 }
 
-const __memStore = {};
-function safeGet(k){ try { return window.localStorage.getItem(k); } catch (e) { return __memStore[k] || null; } }
-function safeSet(k, v){ __memStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} }
-function safeDel(k){ delete __memStore[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
+const __mem = {};
+function lsGet(k){ try { return window.localStorage.getItem(k); } catch { return __mem[k] || null; } }
+function lsSet(k,v){ __mem[k]=v; try { window.localStorage.setItem(k,v); } catch {} }
+function lsDel(k){ delete __mem[k]; try { window.localStorage.removeItem(k); } catch {} }
 
 let DB = seedDB();
-try { const raw = safeGet(KEY); if (raw) DB = JSON.parse(raw) || seedDB(); } catch (e) { DB = seedDB(); }
-const save = () => { try { safeSet(KEY, JSON.stringify(DB)); } catch (e) {} };
-let UI = { user:null, tab:'home', sub:{}, dark:false, circleId:2, date:new Date().toISOString().slice(0,10), mapStu:4, err:{ef:0,eh:0,em:0,et:0} };
+try { const raw = lsGet(KEY); if (raw) DB = Object.assign(seedDB(), JSON.parse(raw)); } catch {}
+const save = () => { try { lsSet(KEY, JSON.stringify(DB)); } catch {} };
+
+let UI = { user:null, authMode:'login', authErr:'', showPw:false, tab:'home', sub:{}, dark:false, circleId:2, date:new Date().toISOString().slice(0,10), mapStu:4, err:{ef:0,eh:0,em:0,et:0} };
+try {
+  const sid = Number(lsGet(SESSION_KEY) || 0);
+  if (sid) UI.user = DB.users.find(u => u.id === sid) || null;
+} catch {}
 
 const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isStaff = () => UI.user && (UI.user.role==='admin'||UI.user.role==='teacher');
@@ -349,35 +395,138 @@ const cName = id => (DB.circles.find(c=>c.id===Number(id))||{}).name || 'بدو�
 const pName = id => (DB.plans.find(p=>p.id===Number(id))||{}).name || 'بدون خطة';
 const grade = sc => sc>=90?'ممتاز':sc>=80?'جيد جداً':sc>=70?'جيد':'إعادة';
 
-function toast(m){ const t=document.getElementById('toast'); t.innerHTML=`<div class="toast">${esc(m)}</div>`; setTimeout(()=>{t.innerHTML='';},2400); }
+function darkenHex(hex, amt){
+  try {
+    let c = hex.replace('#','');
+    if (c.length===3) c=c.split('').map(x=>x+x).join('');
+    const num=parseInt(c,16);
+    const r=Math.max(0,(num>>16)-amt), g=Math.max(0,((num>>8)&255)-amt), b=Math.max(0,(num&255)-amt);
+    return '#' + [r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  } catch { return '#122742'; }
+}
+function applyTheme(){
+  const s = DB.settings;
+  const r = document.documentElement.style;
+  r.setProperty('--navy', s.primary_color || '#1D3C63');
+  r.setProperty('--navy-deep', darkenHex(s.primary_color || '#1D3C63', 18));
+  r.setProperty('--gold', s.gold_color || '#BFA262');
+  r.setProperty('--base-fs', (s.font_size || '14') + 'px');
+  document.title = (s.center_name || 'دار البركة') + ' — إدارة حلقات القرآن الكريم';
+}
+
+function toast(m){ const t=document.getElementById('toast'); t.innerHTML=`<div class="toast">${esc(m)}</div>`; setTimeout(()=>{t.innerHTML='';},2600); }
 function closeM(){ document.getElementById('modal').innerHTML=''; }
 function modal(title, html){
   document.getElementById('modal').innerHTML=`<div class="sheet-bg" onclick="if(event.target===this)closeM()"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong style="font-size:16px;">${esc(title)}</strong><button class="btn btn-soft btn-xs" onclick="closeM()">✕</button></div>${html}</div></div>`;
 }
 function toggleDark(){ UI.dark=!UI.dark; document.body.classList.toggle('dark',UI.dark); render(); }
-function loginAs(un){ const u=DB.users.find(x=>x.username===un); if(!u)return; UI.user=u; UI.tab='home'; toast('مرحباً '+u.full_name); render(); }
+function logout(){ UI.user=null; UI.authErr=''; lsDel(SESSION_KEY); render(); }
+
+function doLogin(e){
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries());
+  const uname = String(f.username||'').trim().toLowerCase();
+  const pw = String(f.password||'');
+  const u = DB.users.find(x => (x.username.toLowerCase()===uname || (x.phone&&x.phone===uname)));
+  if (!u || String(u.password) !== pw) {
+    UI.authErr = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+    render();
+    return;
+  }
+  UI.user = u; UI.authErr = ''; UI.tab = 'home';
+  lsSet(SESSION_KEY, String(u.id));
+  toast('مرحباً ' + u.full_name);
+  render();
+}
+
+function doRegister(e){
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries());
+  const fullName = String(f.full_name||'').trim();
+  const uname = String(f.username||'').trim().toLowerCase();
+  const pw = String(f.password||'');
+  const role = ['student','parent','teacher'].includes(f.role) ? f.role : 'student';
+  const code = String(f.invite_code||'').trim().toUpperCase();
+  if (!fullName || uname.length < 3) { UI.authErr='أدخل الاسم واسم مستخدم من 3 أحرف على الأقل'; render(); return; }
+  if (pw.length < 4) { UI.authErr='كلمة المرور يجب أن تكون 4 أحرف/أرقام على الأقل'; render(); return; }
+  if (role === 'teacher' && code !== String(DB.settings.invite_code||'BARAKA2026').toUpperCase()) {
+    UI.authErr = 'رمز دعوة المركز غير صحيح لتسجيل حساب معلم'; render(); return;
+  }
+  if (DB.users.some(x => x.username.toLowerCase() === uname)) {
+    UI.authErr = 'اسم المستخدم مسجل مسبقاً، اختر اسماً آخر'; render(); return;
+  }
+  const u = {
+    id: Date.now(), username: uname, password: pw, full_name: fullName, role,
+    circle_id: DB.circles[0]?.id || null, plan_id: DB.plans[0]?.id || 1,
+    current_juz: 30, points: 0, streak: 0, phone: String(f.phone||'').trim(), sponsorship: 'وقفي / مجاني'
+  };
+  DB.users.push(u); save();
+  UI.user = u; UI.authErr = ''; UI.tab = 'home';
+  lsSet(SESSION_KEY, String(u.id));
+  toast('تم إنشاء حسابك والدخول بنجاح!');
+  render();
+}
 
 function render(){
-  const r=document.getElementById('root');
-  if(!UI.user){
-    r.innerHTML=`
+  applyTheme();
+  const r = document.getElementById('root');
+  if (!UI.user) {
+    const canReg = DB.settings.allow_register !== false;
+    r.innerHTML = `
       <div class="auth-screen">
         <div class="auth-wrap">
           <div class="auth-brand">
-            <img src="${DB.settings.logo}" alt="دار البركة" />
+            <img src="${DB.settings.logo}" alt="${esc(DB.settings.center_name)}" />
             <h1>${esc(DB.settings.center_name)}</h1>
             <p>${esc(DB.settings.center_motto)}</p>
-            <div class="auth-verse">﴿ خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ ﴾</div>
+            <div class="auth-verse">${esc(DB.settings.welcome_verse)}</div>
           </div>
           <div class="auth-card">
-            <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;text-align:center;">بوابة الدخول — موقع دار البركة</h3>
-            <p style="margin:0 0 14px;font-size:12px;color:var(--muted);text-align:center;">يعمل مباشرة من الرابط على iPhone و Android والكمبيوتر بدون تثبيت</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
-              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('admin')"><strong style="font-size:13px;">👑 المدير العام</strong><div style="font-size:11px;color:var(--muted);">عبد السلام الدوسري</div></button>
-              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('teacher1')"><strong style="font-size:13px;">📖 معلم الحلقة</strong><div style="font-size:11px;color:var(--muted);">أ. يوسف العتيبي</div></button>
-              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('student1')"><strong style="font-size:13px;">🌟 حساب طالب</strong><div style="font-size:11px;color:var(--muted);">محمد السالم</div></button>
-              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('parent1')"><strong style="font-size:13px;">👨‍👦 ولي الأمر</strong><div style="font-size:11px;color:var(--muted);">أبو محمد السالم</div></button>
-            </div>
+            ${canReg ? `
+              <div class="seg" style="margin-bottom:14px;">
+                <button class="${UI.authMode==='login'?'active':''}" onclick="UI.authMode='login';UI.authErr='';render()">تسجيل الدخول</button>
+                <button class="${UI.authMode==='register'?'active':''}" onclick="UI.authMode='register';UI.authErr='';render()">حساب جديد</button>
+              </div>` : `<h3 style="margin:0 0 12px;text-align:center;">تسجيل الدخول</h3>`}
+            ${UI.authErr ? `<div class="auth-err">${esc(UI.authErr)}</div>` : ''}
+            ${UI.authMode === 'login' || !canReg ? `
+              <form onsubmit="doLogin(event)">
+                <div class="fld">
+                  <label>اسم المستخدم أو رقم الجوال</label>
+                  <input class="inp" name="username" placeholder="أدخل اسم المستخدم" required autocomplete="username" />
+                </div>
+                <div class="fld">
+                  <label>كلمة المرور</label>
+                  <div class="pw-wrap">
+                    <input class="inp" name="password" type="${UI.showPw?'text':'password'}" placeholder="••••••" required autocomplete="current-password" />
+                    <button type="button" class="pw-toggle" onclick="UI.showPw=!UI.showPw;render()">${UI.showPw?'🙈':'👁'}</button>
+                  </div>
+                </div>
+                <button class="btn btn-navy btn-block" type="submit">دخول إلى ${esc(DB.settings.center_name)}</button>
+              </form>
+              <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:12px;">
+                نسيت كلمة المرور؟ تواصل مع معلم الحلقة أو إدارة المركز لإعادة تعيينها.
+              </div>
+            ` : `
+              <form onsubmit="doRegister(event)">
+                <div class="fld"><label>الاسم الكامل</label><input class="inp" name="full_name" placeholder="مثال: أحمد بن سالم" required /></div>
+                <div class="row2">
+                  <div class="fld"><label>اسم المستخدم (إنجليزي)</label><input class="inp" name="username" placeholder="ahmed" required /></div>
+                  <div class="fld"><label>نوع الحساب</label>
+                    <select class="inp" name="role">
+                      <option value="student">طالب</option>
+                      <option value="parent">ولي أمر</option>
+                      <option value="teacher">معلم (يحتاج رمز)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row2">
+                  <div class="fld"><label>رقم الجوال</label><input class="inp" name="phone" placeholder="05xxxxxxxx" /></div>
+                  <div class="fld"><label>كلمة المرور</label><input class="inp" name="password" type="password" placeholder="4 أحرف فأكثر" required /></div>
+                </div>
+                <div class="fld"><label>رمز دعوة المركز (للمعلمين فقط)</label><input class="inp" name="invite_code" placeholder="اختياري للطلاب" /></div>
+                <button class="btn btn-gold btn-block" type="submit">إنشاء الحساب والدخول</button>
+              </form>
+            `}
           </div>
         </div>
         <div class="auth-foot">موقع <strong>${esc(DB.settings.center_name)}</strong> (${esc(DB.settings.center_motto)}) — إعداد وتطوير: <strong>${esc(DB.settings.creator_name)}</strong></div>
@@ -397,14 +546,14 @@ function render(){
     ['circles','🕌',isStaff()?'الحلقات':'حلقتي'],
     ['recite','📖','التسميع'],
     ['plans','📋','الخطط'],
-    ['more','⚙️','المزيد']
+    ['more','⚙️',isAdmin()?'الإدارة':'المزيد']
   ];
 
   r.innerHTML=`
     <div class="shell">
       <aside class="sidebar">
         <div class="side-brand">
-          <img src="${DB.settings.logo}" alt="دار البركة" />
+          <img src="${DB.settings.logo}" alt="${esc(DB.settings.center_name)}" />
           <h2>${esc(DB.settings.center_name)}</h2>
           <p>${esc(DB.settings.center_motto)}</p>
         </div>
@@ -416,7 +565,7 @@ function render(){
       <div class="main-col">
         <header class="topbar">
           <div class="topbar-brand">
-            <img src="${DB.settings.logo}" class="logo-sm" alt="دار البركة" />
+            <img src="${DB.settings.logo}" class="logo-sm" alt="${esc(DB.settings.center_name)}" />
             <div>
               <div style="font-size:16px;font-weight:800;line-height:1.2;">${esc(DB.settings.center_name)}</div>
               <div style="font-size:11px;opacity:.82;">${esc(UI.user.full_name)} • ${ROLES[UI.user.role]}</div>
@@ -424,7 +573,7 @@ function render(){
           </div>
           <div style="display:flex;gap:6px;">
             <button class="ico-btn" onclick="toggleDark()" title="تبديل المظهر">${UI.dark?'☀️':'🌙'}</button>
-            <button class="btn btn-soft btn-xs" onclick="UI.user=null;render()">خروج</button>
+            <button class="btn btn-soft btn-xs" onclick="logout()">خروج</button>
           </div>
         </header>
         <main class="content">
@@ -441,12 +590,12 @@ function render(){
 
 function vHome(){
   const stus=DB.users.filter(u=>u.role==='student').sort((a,b)=>b.points-a.points);
-  const done=[DB.wird.n,DB.wird.nr,DB.wird.fr,DB.wird.t].filter(Boolean).length;
+  const done=DB.wird_items.filter(w=>w.done).length;
   return `
     <div class="hero">
-      <div style="font-size:12px;color:#DFC68D;font-weight:700;">${esc(DB.settings.center_motto)}</div>
+      <div style="font-size:12px;color:var(--gold-light);font-weight:700;">${esc(DB.settings.center_motto)}</div>
       <div style="font-size:22px;font-weight:800;margin:2px 0;">مرحباً، ${esc(UI.user.full_name)}</div>
-      <div style="font-size:13px;opacity:.86;">${esc(DB.settings.academic_term)} • موقع دار البركة الإلكتروني لإدارة الحلقات</div>
+      <div style="font-size:13px;opacity:.88;">${esc(DB.settings.welcome_note)} • ${esc(DB.settings.academic_term)}</div>
     </div>
     <div class="kpi-row">
       <div class="kpi"><div class="l">الحلقات القرآنية</div><div class="v">${DB.circles.length}</div></div>
@@ -455,32 +604,41 @@ function vHome(){
       <div class="kpi"><div class="l">سجلات التسميع</div><div class="v">${DB.recitations.length}</div></div>
     </div>
     <div class="quick-row">
-      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='circles';UI.sub.circles='att';render()"><div style="font-size:18px;">📝</div><div style="font-size:12px;font-weight:700;">التحضير السريع</div></button>
-      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='recite';UI.sub.recite='add';render()"><div style="font-size:18px;">🎙️</div><div style="font-size:12px;font-weight:700;">رصد التسميع</div></button>
-      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='plans';UI.sub.plans='calc';render()"><div style="font-size:18px;">🧮</div><div style="font-size:12px;font-weight:700;">حاسبة الختم</div></button>
-      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='more';UI.sub.more='settings';render()"><div style="font-size:18px;">✏️</div><div style="font-size:12px;font-weight:700;">تعديل المركز</div></button>
+      ${isStaff()?`<button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='circles';UI.sub.circles='att';render()"><div style="font-size:18px;">📝</div><div style="font-size:12px;font-weight:700;">التحضير</div></button>`:`<button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='plans';UI.sub.plans='counter';render()"><div style="font-size:18px;">🔄</div><div style="font-size:12px;font-weight:700;">التكرار</div></button>`}
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='recite';UI.sub.recite='${isStaff()?'add':'log'}';render()"><div style="font-size:18px;">🎙️</div><div style="font-size:12px;font-weight:700;">التسميع</div></button>
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='more';UI.sub.more='map';render()"><div style="font-size:18px;">🗺️</div><div style="font-size:12px;font-weight:700;">خريطة الحفظ</div></button>
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='more';UI.sub.more='settings';render()"><div style="font-size:18px;">⚙️</div><div style="font-size:12px;font-weight:700;">${isAdmin()?'تعديل الموقع':'حسابي'}</div></button>
     </div>
     <div class="grid-cards">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>✅ ورد اليوم التفاعلي</strong><span class="pill p-gold">${done}/4</span></div>
-        <div style="display:flex;flex-direction:column;gap:7px;">
-          ${[['n','الحفظ الجديد','نصف صفحة'],['nr','المراجعة القريبة','صفحتان'],['fr','المراجعة البعيدة','5 صفحات'],['t','التلاوة والتحضير','صفحة + 15 دقيقة']].map(([k,l,s])=>`
-            <div class="wird-item ${DB.wird[k]?'done':''}" onclick="DB.wird['${k}']=!DB.wird['${k}'];save();render()">
-              <div class="chk">${DB.wird[k]?'✓':''}</div>
-              <div><div style="font-size:13px;font-weight:700;">${l}</div><div style="font-size:11px;color:var(--muted);">${s}</div></div>
-            </div>`).join('')}
-        </div>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🏆 لوحة الشرف</strong><span class="pill p-navy">الأعلى التزاماً</span></div>
-        <div style="display:flex;flex-direction:column;gap:7px;">
-          ${stus.slice(0,5).map((u,i)=>`
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:11px;background:var(--surface-2);">
-              <div style="font-size:13px;font-weight:700;">${['🥇','🥈','🥉','4.','5.'][i]} ${esc(u.full_name)} <span style="font-weight:500;color:var(--muted);font-size:11px;">• 🔥 ${u.streak}</span></div>
-              <span class="pill p-gold">${u.points} نقطة</span>
-            </div>`).join('')}
-        </div>
-      </div>
+      ${DB.settings.show_wird!==false?`
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>✅ ورد اليوم</strong>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <span class="pill p-gold">${done}/${DB.wird_items.length}</span>
+              ${isStaff()?`<button class="btn btn-soft btn-xs" onclick="mWird(null)">+ إضافة</button>`:''}
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${DB.wird_items.map(w=>`
+              <div class="wird-item ${w.done?'done':''}" onclick="toggleWird(${w.id})">
+                <div class="chk">${w.done?'✓':''}</div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:700;">${esc(w.title)}</div><div style="font-size:11px;color:var(--muted);">${esc(w.sub)}</div></div>
+                ${isStaff()?`<button class="btn btn-soft btn-xs" onclick="event.stopPropagation();mWird(${w.id})">تعديل</button>`:''}
+              </div>`).join('')}
+          </div>
+        </div>`:''}
+      ${DB.settings.show_leaderboard!==false?`
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🏆 لوحة الشرف</strong><span class="pill p-navy">الأعلى التزاماً</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${stus.slice(0,5).map((u,i)=>`
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:11px;background:var(--surface-2);">
+                <div style="font-size:13px;font-weight:700;">${['🥇','🥈','🥉','4.','5.'][i]} ${esc(u.full_name)} <span style="font-weight:500;color:var(--muted);font-size:11px;">• 🔥 ${u.streak}</span></div>
+                <span class="pill p-gold">${u.points} نقطة</span>
+              </div>`).join('')}
+          </div>
+        </div>`:''}
     </div>`;
 }
 
@@ -512,16 +670,19 @@ function vCircles(){
       </div>`;
   } else if(sub==='users'&&isStaff()){
     body=`
-      <div><button class="btn btn-navy" onclick="mUser(null)">+ إضافة طالب / معلم / ولي أمر</button></div>
+      <div><button class="btn btn-navy" onclick="mUser(null)">+ إضافة حساب جديد (طالب/معلم/ولي أمر)</button></div>
       <div class="grid-cards">
         ${DB.users.map(u=>`
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(u.full_name)}</strong><span class="pill p-navy">${ROLES[u.role]}</span></div>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(cName(u.circle_id))}${u.role==='student'?' • ⭐ '+u.points+' • 🔥 '+u.streak+' يوم':''}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div><strong>${esc(u.full_name)}</strong> <span class="pill p-navy">${ROLES[u.role]}</span></div>
+              <span class="pill p-inf">${esc(u.username)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(cName(u.circle_id))}${u.role==='student'?' • ⭐ '+u.points+' • 🔥 '+u.streak+' يوم':''}${u.phone?' • 📱 '+esc(u.phone):''}</div>
             <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
-              <button class="btn btn-soft btn-xs" onclick="mUser(${u.id})">✏️ تعديل</button>
+              <button class="btn btn-soft btn-xs" onclick="mUser(${u.id})">✏️ تعديل الحساب وكلمة المرور</button>
               ${u.role==='student'?`<button class="btn btn-soft btn-xs" onclick="wa(${u.id})">📲 واتساب</button>`:''}
-              ${isAdmin()&&u.id!==UI.user.id?`<button class="btn btn-del btn-xs" onclick="DB.users=DB.users.filter(x=>x.id!==${u.id});save();toast('تم الحذف');render()">🗑️ حذف</button>`:''}
+              ${isAdmin()&&u.id!==UI.user.id?`<button class="btn btn-del btn-xs" onclick="delUser(${u.id})">🗑️ حذف</button>`:''}
             </div>
           </div>`).join('')}
       </div>`;
@@ -533,12 +694,12 @@ function vCircles(){
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;"><strong>🕌 ${esc(c.name)}</strong><span class="pill p-navy">${esc(c.period)}</span></div>
             <div style="font-size:12px;color:var(--muted);margin-top:4px;">المعلم: ${esc(uName(c.teacher_id))} • ${esc(c.time)} • ${esc(c.days)}</div>
-            <div style="font-size:12px;color:var(--muted);">📍 ${esc(c.location)} • السعة: ${c.capacity}</div>
+            <div style="font-size:12px;color:var(--muted);">📍 ${esc(c.location)} • السعة: ${c.capacity} ${c.link?`• <a href="${esc(c.link)}" target="_blank" style="color:var(--inf);">رابط الحلقة ↗</a>`:''}</div>
             ${isAdmin()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mCircle(${c.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.circles=DB.circles.filter(x=>x.id!==${c.id});save();toast('تم الحذف');render()">🗑️ حذف</button></div>`:''}
           </div>`).join('')}
       </div>`;
   }
-  return `<div class="seg">${isStaff()?`<button class="${sub==='att'?'active':''}" onclick="UI.sub.circles='att';render()">التحضير اليومي</button>`:''}<button class="${sub==='list'?'active':''}" onclick="UI.sub.circles='list';render()">الحلقات</button>${isStaff()?`<button class="${sub==='users'?'active':''}" onclick="UI.sub.circles='users';render()">المستخدمون (${DB.users.length})</button>`:''}</div>${body}`;
+  return `<div class="seg">${isStaff()?`<button class="${sub==='att'?'active':''}" onclick="UI.sub.circles='att';render()">التحضير اليومي</button>`:''}<button class="${sub==='list'?'active':''}" onclick="UI.sub.circles='list';render()">الحلقات</button>${isStaff()?`<button class="${sub==='users'?'active':''}" onclick="UI.sub.circles='users';render()">الحسابات (${DB.users.length})</button>`:''}</div>${body}`;
 }
 
 function vRecite(){
@@ -550,15 +711,13 @@ function vRecite(){
     body=`
       <form class="card" onsubmit="subRec(event)" style="display:flex;flex-direction:column;gap:9px;">
         <div style="display:flex;justify-content:space-between;align-items:center;"><strong>🎙️ رصد تسميع وتقييم جديد</strong><span class="pill p-ok" id="sc-live">${sc}% ${grade(sc)}</span></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="row2">
           <select name="student_id" class="inp">${stus.map(s=>`<option value="${s.id}">${esc(s.full_name)}</option>`).join('')}</select>
           <select name="type" class="inp"><option value="new">حفظ جديد</option><option value="near">مراجعة قريبة</option><option value="far">مراجعة بعيدة</option><option value="tajweed">تلاوة وتجويد</option></select>
         </div>
-        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;">
+        <div class="row2">
           <select name="surah_num" class="inp">${SURAHS.map(s=>`<option value="${s[0]}" ${s[0]===67?'selected':''}>${s[0]}. ${s[1]}</option>`).join('')}</select>
-          <input name="from" type="number" value="1" class="inp" placeholder="من" />
-          <input name="to" type="number" value="10" class="inp" placeholder="إلى" />
-          <input name="pages" type="number" step="0.25" value="0.5" class="inp" placeholder="ص" />
+          <div class="row3"><input name="from" type="number" value="1" class="inp" placeholder="من" /><input name="to" type="number" value="10" class="inp" placeholder="إلى" /><input name="pages" type="number" step="0.25" value="0.5" class="inp" placeholder="ص" /></div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
           ${[['ef','نسيان (-5)'],['eh','تردد (-2)'],['em','لحن (-6)'],['et','تجويد (-3)']].map(([k,l])=>`
@@ -592,7 +751,7 @@ function vRecite(){
     body=`<div class="grid-cards">${DB.recitations.map(r=>{ const m=RTYPES[r.type]||RTYPES.new; return `
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(uName(r.student_id))} — ${esc(r.surah_name)}</strong><span class="pill ${r.score>=90?'p-ok':'p-gold'}">${r.score}% ${grade(r.score)}</span></div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;"><span class="pill ${m[1]}">${m[0]}</span><span class="pill p-navy">${r.from}-${r.to}</span><span class="pill p-inf">${r.pages} ص</span></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;"><span class="pill ${m[1]}">${m[0]}</span><span class="pill p-navy">${r.from}-${r.to}</span><span class="pill p-inf">${r.pages} ص</span><span class="pill p-navy">${esc(r.date)}</span></div>
         ${r.note?`<div style="font-size:12px;margin-top:5px;">💬 ${esc(r.note)}</div>`:''}
         ${isStaff()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mRec(${r.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.recitations=DB.recitations.filter(x=>x.id!==${r.id});save();render()">🗑️ حذف</button></div>`:''}
       </div>`; }).join('')}</div>`;
@@ -603,12 +762,12 @@ function vRecite(){
 function vPlans(){
   const sub=UI.sub.plans||'list';
   let body='';
-  if(sub==='calc'){
+  if(sub==='calc'&&DB.settings.show_calc!==false){
     body=`
       <div class="card" style="max-width:560px;display:flex;flex-direction:column;gap:9px;">
         <strong>🧮 حاسبة خطة الختم الذكية</strong>
         <input id="c-tot" type="number" value="604" class="inp" oninput="calcKhatm()" placeholder="عدد الصفحات" />
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="row2">
           <input id="c-d" type="number" step="0.25" value="1" class="inp" oninput="calcKhatm()" placeholder="حفظ يومي (ص)" />
           <input id="c-w" type="number" value="5" min="1" max="7" class="inp" oninput="calcKhatm()" placeholder="أيام/أسبوع" />
         </div>
@@ -618,37 +777,38 @@ function vPlans(){
           <div id="c-out2" style="font-size:12px;margin-top:4px;">—</div>
         </div>
       </div>`;
-  } else if(sub==='counter'){
+  } else if(sub==='counter'&&DB.settings.show_counter!==false){
     const pct=Math.min(100,Math.round(DB.rep/DB.repTarget*100));
     body=`
       <div class="card" style="max-width:460px;text-align:center;">
-        <strong>🔄 عداد التكرار والتثبيت (سبحة الحفظ)</strong>
+        <strong>🔄 عداد التكرار والتثبيت</strong>
         <div class="seg" style="margin:10px 0;">${[5,7,10,20,40].map(t=>`<button class="${DB.repTarget===t?'active':''}" onclick="DB.repTarget=${t};save();render()">${t}</button>`).join('')}</div>
         <div class="rep-btn" onclick="DB.rep++;if(DB.rep===DB.repTarget)toast('ما شاء الله! أتممت التكرار');save();render()">
           <div style="font-size:34px;font-weight:800;color:var(--navy);">${DB.rep}</div>
           <div style="font-size:11px;color:var(--muted);">من ${DB.repTarget} • اضغط</div>
         </div>
-        <div style="height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:10px 0;"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#1D3C63,#BFA262);"></div></div>
+        <div style="height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:10px 0;"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--navy),var(--gold));"></div></div>
         <button class="btn btn-soft" onclick="DB.rep=0;save();render()">تصفير العداد</button>
       </div>`;
   } else {
     body=`
-      ${isStaff()?`<div><button class="btn btn-navy" onclick="mPlan(null)">+ إنشاء خطة حفظ ومراجعة مخصصة</button></div>`:''}
+      ${isStaff()?`<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-navy" onclick="mPlan(null)">+ إنشاء خطة مخصصة</button><button class="btn btn-gold" onclick="mAssign()">تعيين خطة لحلقة كاملة</button></div>`:''}
       <div class="grid-cards">
         ${DB.plans.map(p=>`
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;"><strong>📋 ${esc(p.name)}</strong><span class="pill p-gold">${esc(p.category)}</span></div>
             <div style="font-size:12px;color:var(--muted);margin:5px 0;">${esc(p.desc)}</div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:8px;">
+            <div class="row3" style="text-align:center;margin-top:8px;">
               <div style="background:var(--surface-2);border-radius:10px;padding:6px;"><div style="font-size:10px;color:var(--muted);">حفظ جديد</div><strong>${p.n} ص</strong></div>
               <div style="background:var(--surface-2);border-radius:10px;padding:6px;"><div style="font-size:10px;color:var(--muted);">قريبة</div><strong>${p.nr} ص</strong></div>
               <div style="background:var(--surface-2);border-radius:10px;padding:6px;"><div style="font-size:10px;color:var(--muted);">بعيدة</div><strong>${p.fr} ص</strong></div>
             </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:6px;">📅 ${p.dpw||5} أيام/أسبوع • تلاوة ${p.t||1} ص • تحضير ${p.prep||15} دقيقة</div>
             ${isStaff()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mPlan(${p.id})">✏️ تعديل الخطة</button>${isAdmin()?`<button class="btn btn-del btn-xs" onclick="DB.plans=DB.plans.filter(x=>x.id!==${p.id});save();toast('تم الحذف');render()">🗑️ حذف</button>`:''}</div>`:''}
           </div>`).join('')}
       </div>`;
   }
-  return `<div class="seg"><button class="${sub==='list'?'active':''}" onclick="UI.sub.plans='list';render()">الخطط (${DB.plans.length})</button><button class="${sub==='calc'?'active':''}" onclick="UI.sub.plans='calc';render()">حاسبة الختم</button><button class="${sub==='counter'?'active':''}" onclick="UI.sub.plans='counter';render()">عداد التكرار</button></div>${body}`;
+  return `<div class="seg"><button class="${sub==='list'?'active':''}" onclick="UI.sub.plans='list';render()">الخطط (${DB.plans.length})</button>${DB.settings.show_calc!==false?`<button class="${sub==='calc'?'active':''}" onclick="UI.sub.plans='calc';render()">حاسبة الختم</button>`:''}${DB.settings.show_counter!==false?`<button class="${sub==='counter'?'active':''}" onclick="UI.sub.plans='counter';render()">عداد التكرار</button>`:''}</div>${body}`;
 }
 
 function vMore(){
@@ -664,14 +824,27 @@ function vMore(){
         ${isStaff()?`<select class="inp" style="max-width:300px;margin-bottom:10px;" onchange="UI.mapStu=Number(this.value);render()">${stus.map(s=>`<option value="${s.id}" ${s.id===UI.mapStu?'selected':''}>${esc(s.full_name)}</option>`).join('')}</select>`:''}
         <div class="juz-grid">${Array.from({length:30},(_,i)=>i+1).map(j=>{const m=mp[j]||{s:'none'};return `<div class="juz-c ${m.s}" onclick="${isStaff()?`mJuz(${j})`:''}"><strong>${j}</strong><div style="font-size:10px;">${txt[m.s]}</div></div>`;}).join('')}</div>
       </div>`;
-  } else if(sub==='certs'){
+  } else if(sub==='exams'&&DB.settings.show_exams!==false){
+    body=`
+      ${isStaff()?`<div><button class="btn btn-navy" onclick="mExam(null)">+ جدولة أو رصد اختبار</button></div>`:''}
+      <div class="grid-cards">${DB.exams.map(ex=>{
+        const cls=ex.status==='passed'?'p-ok':ex.status==='retake'?'p-err':'p-inf';
+        const lbl=ex.status==='passed'?'ناجح':ex.status==='retake'?'إعادة':'مجدول';
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(ex.title)}</strong><span class="pill ${cls}">${lbl}${ex.score!==null?' ('+ex.score+'%)':''}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(uName(ex.student_id))} • ${esc(ex.scope)} • 📅 ${esc(ex.date)}</div>
+          <div style="font-size:12px;color:var(--muted);">الممتحن: ${esc(ex.examiner)} ${ex.note?'• '+esc(ex.note):''}</div>
+          ${isStaff()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mExam(${ex.id})">✏️ تعديل / درجة</button><button class="btn btn-del btn-xs" onclick="DB.exams=DB.exams.filter(x=>x.id!==${ex.id});save();render()">🗑️ حذف</button></div>`:''}
+        </div>`;
+      }).join('')}</div>`;
+  } else if(sub==='certs'&&DB.settings.show_certs!==false){
     body=`
       ${isStaff()?`<div><button class="btn btn-gold" onclick="mCert(null)">+ إصدار شهادة جديدة</button></div>`:''}
       <div class="grid-cards">${DB.certs.map(c=>`
         <div class="cert">
           <img src="${DB.settings.logo}" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:3px;border-radius:11px;margin-bottom:4px;" />
           <div style="font-size:12px;color:#8A6F32;font-weight:700;">${esc(DB.settings.center_name)} — ${esc(DB.settings.center_motto)}</div>
-          <div style="font-size:20px;font-weight:800;color:#1D3C63;margin:4px 0;">${esc(c.title)}</div>
+          <div style="font-size:20px;font-weight:800;color:var(--navy);margin:4px 0;">${esc(c.title)}</div>
           <div style="font-size:18px;font-weight:800;color:#8A6F32;">${esc(c.student_name)}</div>
           <div style="font-size:13px;margin:6px 0;">${esc(c.ach)}</div>
           <div style="font-size:11px;color:#5A6B82;border-top:1px solid rgba(191,162,98,.4);padding-top:8px;margin-top:8px;">${esc(c.date)} • ${esc(c.serial)} • اعتماد: <strong>${esc(c.by)}</strong></div>
@@ -683,25 +856,55 @@ function vMore(){
   } else if(sub==='settings'){
     body=`
       <div class="grid-cards">
+        <form class="card" onsubmit="chgMyPw(event)">
+          <strong style="display:block;margin-bottom:8px;">🔐 تغيير كلمة مرور حسابي</strong>
+          <div class="fld"><label>كلمة المرور الحالية</label><input class="inp" name="cur" type="password" required /></div>
+          <div class="fld"><label>كلمة المرور الجديدة</label><input class="inp" name="nw" type="password" minlength="4" required /></div>
+          <button class="btn btn-navy btn-block" type="submit">تحديث كلمة المرور</button>
+        </form>
         ${isAdmin()?`
-          <form class="card" onsubmit="sSet(event)" style="display:flex;flex-direction:column;gap:8px;">
-            <strong>🏛️ تعديل هوية وشعار موقع دار البركة</strong>
-            <input name="center_name" class="inp" value="${esc(DB.settings.center_name)}" placeholder="اسم المركز" />
-            <input name="center_motto" class="inp" value="${esc(DB.settings.center_motto)}" placeholder="الشعار اللفظي" />
-            <input name="creator_name" class="inp" value="${esc(DB.settings.creator_name)}" placeholder="اسم المنشئ" />
-            <input name="academic_term" class="inp" value="${esc(DB.settings.academic_term)}" placeholder="الفصل الدراسي" />
-            <label style="font-size:12px;color:var(--muted);">تغيير صورة الشعار:</label>
-            <input type="file" accept="image/*" class="inp" onchange="upLogo(this)" />
-            <button class="btn btn-navy" type="submit">حفظ التعديلات</button>
-          </form>`:''}
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <strong>🌐 مشاركة الموقع على رابط</strong>
-          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
-            يفتح الموقع مباشرة من الرابط على <strong>iPhone 14 Pro (Safari)</strong> و<strong>Android (Chrome)</strong> و<strong>الكمبيوتر</strong> بدون الحاجة لتحميل تطبيق.
-          </div>
-          <button class="btn btn-soft" onclick="toggleDark()">${UI.dark?'☀️ التبديل للوضع النهاري':'🌙 التبديل للوضع الليلي'}</button>
-          <button class="btn btn-soft" onclick="safeDel('${KEY}');DB=seedDB();toast('تمت استعادة البيانات الافتراضية');render()">🔄 استعادة البيانات الافتراضية</button>
-        </div>
+          <form class="card" onsubmit="sSet(event)">
+            <strong style="display:block;margin-bottom:8px;">🏛️ تعديل هوية ونصوص وشعار الموقع</strong>
+            <div class="fld"><label>اسم المركز</label><input name="center_name" class="inp" value="${esc(DB.settings.center_name)}" /></div>
+            <div class="fld"><label>الشعار اللفظي</label><input name="center_motto" class="inp" value="${esc(DB.settings.center_motto)}" /></div>
+            <div class="fld"><label>الآية في صفحة الدخول</label><input name="welcome_verse" class="inp" value="${esc(DB.settings.welcome_verse)}" /></div>
+            <div class="fld"><label>رسالة الترحيب</label><input name="welcome_note" class="inp" value="${esc(DB.settings.welcome_note)}" /></div>
+            <div class="row2">
+              <div class="fld"><label>اسم المنشئ</label><input name="creator_name" class="inp" value="${esc(DB.settings.creator_name)}" /></div>
+              <div class="fld"><label>رمز المعلمين</label><input name="invite_code" class="inp" value="${esc(DB.settings.invite_code)}" /></div>
+            </div>
+            <div class="fld"><label>الفصل الدراسي</label><input name="academic_term" class="inp" value="${esc(DB.settings.academic_term)}" /></div>
+            <div class="fld"><label>تغيير صورة الشعار</label><input type="file" accept="image/*" class="inp" onchange="upLogo(this)" /></div>
+            <button class="btn btn-navy btn-block" type="submit">حفظ الهوية والنصوص</button>
+          </form>
+          <form class="card" onsubmit="sTheme(event)">
+            <strong style="display:block;margin-bottom:8px;">🎨 تعديل ألوان الموقع وحجم الخط والأقسام</strong>
+            <div class="row2">
+              <div class="fld"><label>اللون الأساسي</label><input type="color" name="primary_color" class="inp" style="height:40px;padding:3px;" value="${esc(DB.settings.primary_color||'#1D3C63')}" /></div>
+              <div class="fld"><label>اللون الذهبي/المميز</label><input type="color" name="gold_color" class="inp" style="height:40px;padding:3px;" value="${esc(DB.settings.gold_color||'#BFA262')}" /></div>
+            </div>
+            <div class="fld"><label>حجم الخط</label>
+              <select class="inp" name="font_size">
+                <option value="13" ${DB.settings.font_size==='13'?'selected':''}>صغير</option>
+                <option value="14" ${DB.settings.font_size==='14'?'selected':''}>عادي</option>
+                <option value="16" ${DB.settings.font_size==='16'?'selected':''}>كبير وواضح</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+              ${[['allow_register','السماح بإنشاء حسابات جديدة'],['show_wird','إظهار ورد اليوم'],['show_leaderboard','إظهار لوحة الشرف'],['show_calc','إظهار حاسبة الختم'],['show_counter','إظهار عداد التكرار'],['show_exams','إظهار الاختبارات'],['show_certs','إظهار الشهادات']].map(([k,lbl])=>`
+                <label class="switch-row"><span>${lbl}</span><input type="checkbox" name="${k}" ${DB.settings[k]!==false?'checked':''} /></label>`).join('')}
+            </div>
+            <button class="btn btn-gold btn-block" type="submit">تطبيق الألوان والخيارات</button>
+          </form>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <strong>💾 النسخ الاحتياطي والرابط المخصص (.org)</strong>
+            <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+              يمكنك ربط نطاق مثل <code>daralbarakah.org</code> بعد شرائه من Cloudflare أو Namecheap عبر إضافة سجل <code>CNAME</code> إلى GitHub Pages.
+            </div>
+            <button class="btn btn-soft" onclick="exportDB()">⬇️ تصدير نسخة احتياطية كاملة (JSON)</button>
+            <label class="btn btn-soft" style="cursor:pointer;">⬆️ استيراد نسخة احتياطية (JSON)<input type="file" accept=".json" style="display:none;" onchange="importDB(this)" /></label>
+            <button class="btn btn-del" onclick="resetAll()">🔄 إعادة ضبط البيانات الافتراضية</button>
+          </div>`:''}
       </div>`;
   } else {
     body=`
@@ -713,37 +916,64 @@ function vMore(){
           ${isStaff()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mAnn(${a.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.anns=DB.anns.filter(x=>x.id!==${a.id});save();render()">🗑️ حذف</button></div>`:''}
         </div>`).join('')}</div>`;
   }
-  return `<div class="seg"><button class="${sub==='map'?'active':''}" onclick="UI.sub.more='map';render()">الخريطة</button><button class="${sub==='certs'?'active':''}" onclick="UI.sub.more='certs';render()">الشهادات</button><button class="${sub==='ann'?'active':''}" onclick="UI.sub.more='ann';render()">التعميمات</button><button class="${sub==='settings'?'active':''}" onclick="UI.sub.more='settings';render()">الإعدادات</button></div>${body}`;
+  return `<div class="seg"><button class="${sub==='map'?'active':''}" onclick="UI.sub.more='map';render()">الخريطة</button>${DB.settings.show_exams!==false?`<button class="${sub==='exams'?'active':''}" onclick="UI.sub.more='exams';render()">الاختبارات</button>`:''}${DB.settings.show_certs!==false?`<button class="${sub==='certs'?'active':''}" onclick="UI.sub.more='certs';render()">الشهادات</button>`:''}<button class="${sub==='ann'?'active':''}" onclick="UI.sub.more='ann';render()">التعميمات</button><button class="${sub==='settings'?'active':''}" onclick="UI.sub.more='settings';render()">${isAdmin()?'الإعدادات والتعديل':'حسابي'}</button></div>${body}`;
 }
+
+// Actions & Modals
+function toggleWird(id){ const w=DB.wird_items.find(x=>x.id===id); if(w){ w.done=!w.done; save(); render(); } }
+function mWird(id){ const w=id?DB.wird_items.find(x=>x.id===id):null; modal(w?'تعديل بند الورد':'إضافة بند للورد اليومي',`<form onsubmit="sWird(event,${id||0})"><div class="fld"><label>العنوان</label><input class="inp" name="title" value="${esc(w?.title||'')}" required /></div><div class="fld"><label>المقدار / الوصف</label><input class="inp" name="sub" value="${esc(w?.sub||'')}" required /></div><div class="row2"><button class="btn btn-navy" type="submit">حفظ</button>${w?`<button type="button" class="btn btn-del" onclick="DB.wird_items=DB.wird_items.filter(x=>x.id!==${w.id});save();closeM();render()">حذف</button>`:''}</div></form>`); }
+function sWird(e,id){ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target).entries()); if(id) Object.assign(DB.wird_items.find(x=>x.id===id),f); else DB.wird_items.push({id:Date.now(),...f,done:false}); save(); closeM(); toast('تم حفظ الورد'); render(); }
 
 function setAtt(id,status){DB.attendance[UI.date]=DB.attendance[UI.date]||{};DB.attendance[UI.date][id]={...(DB.attendance[UI.date][id]||{}),status};save();render();}
 function setAttNote(id,note){DB.attendance[UI.date]=DB.attendance[UI.date]||{};DB.attendance[UI.date][id]={...(DB.attendance[UI.date][id]||{status:'present'}),note};save();}
 function allPresent(){DB.attendance[UI.date]=DB.attendance[UI.date]||{};DB.users.filter(u=>u.role==='student'&&u.circle_id===UI.circleId).forEach(s=>{DB.attendance[UI.date][s.id]={status:'present',note:''};});save();toast('تم تحضير الجميع');render();}
-function wa(id){const s=DB.users.find(u=>u.id===id);const t=`تقرير متابعة من ${DB.settings.center_name}\nالطالب: ${s.full_name}\nالحلقة: ${cName(s.circle_id)}\nالخطة: ${pName(s.plan_id)}\nالنقاط: ${s.points} | الالتزام: ${s.streak} يوم\n${DB.settings.center_motto}\nإعداد: ${DB.settings.creator_name}`;modal('تقرير واتساب جاهز',`<textarea class="inp" rows="6">${esc(t)}</textarea><button class="btn btn-navy" style="width:100%;margin-top:8px;" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value);toast('تم نسخ التقرير')">نسخ الرسالة</button>`);}
+function wa(id){const s=DB.users.find(u=>u.id===id);const t=`تقرير متابعة من ${DB.settings.center_name}\nالطالب: ${s.full_name}\nالحلقة: ${cName(s.circle_id)}\nالخطة: ${pName(s.plan_id)}\nالنقاط: ${s.points} | الالتزام: ${s.streak} يوم\n${DB.settings.center_motto}\nإعداد: ${DB.settings.creator_name}`;modal('تقرير واتساب جاهز',`<textarea class="inp" rows="6">${esc(t)}</textarea><button class="btn btn-navy btn-block" style="margin-top:8px;" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value);toast('تم نسخ التقرير')">نسخ الرسالة</button>`);}
 function cErr(k,d){UI.err[k]=Math.max(0,UI.err[k]+d);document.getElementById('ev_'+k).textContent=UI.err[k];const sc=Math.max(40,100-(UI.err.ef*5+UI.err.eh*2+UI.err.em*6+UI.err.et*3));document.getElementById('sc-live').textContent=sc+'% '+grade(sc);}
 function subRec(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const s=SURAHS.find(x=>x[0]===Number(f.surah_num));const sc=Math.max(40,100-(UI.err.ef*5+UI.err.eh*2+UI.err.em*6+UI.err.et*3));DB.recitations.unshift({id:Date.now(),student_id:Number(f.student_id),date:UI.date,type:f.type,surah_num:Number(f.surah_num),surah_name:s[1],from:Number(f.from),to:Number(f.to),pages:Number(f.pages),score:sc,...UI.err,note:f.note});const st=DB.users.find(u=>u.id===Number(f.student_id));if(st){st.points+=25;st.streak++;}UI.err={ef:0,eh:0,em:0,et:0};UI.sub.recite='log';save();toast('تم اعتماد التسميع (+25 نقطة)');render();}
 function calcKhatm(){const t=Math.max(1,Number(document.getElementById('c-tot')?.value)||604),d=Math.max(0.25,Number(document.getElementById('c-d')?.value)||1),w=Math.min(7,Math.max(1,Number(document.getElementById('c-w')?.value)||5));const st=Math.ceil(t/d),cal=Math.ceil(st/w*7),dt=new Date(Date.now()+cal*86400000).toISOString().slice(0,10);if(document.getElementById('c-out1')){document.getElementById('c-out1').textContent=`${st} يوم دراسة (${(cal/30).toFixed(1)} شهر)`;document.getElementById('c-out2').textContent=`تاريخ الختم المتوقع: ${dt}`;}}
-function mUser(id){const u=id?DB.users.find(x=>x.id===id):null;modal(u?'تعديل المستخدم':'إضافة مستخدم',`<form onsubmit="sUser(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="full_name" class="inp" value="${esc(u?.full_name||'')}" placeholder="الاسم الكامل" required /><select name="role" class="inp">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u?.role===k?'selected':''}>${v}</option>`).join('')}</select><select name="circle_id" class="inp">${DB.circles.map(c=>`<option value="${c.id}" ${u?.circle_id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><select name="plan_id" class="inp">${DB.plans.map(p=>`<option value="${p.id}" ${u?.plan_id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input name="points" type="number" class="inp" value="${u?.points||0}" placeholder="النقاط" /><input name="streak" type="number" class="inp" value="${u?.streak||0}" placeholder="الالتزام" /></div><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
-function sUser(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.users.find(x=>x.id===id),{full_name:f.full_name,role:f.role,circle_id:Number(f.circle_id),plan_id:Number(f.plan_id),points:Number(f.points),streak:Number(f.streak)});else DB.users.push({id:Date.now(),username:'u'+Date.now(),full_name:f.full_name,role:f.role,circle_id:Number(f.circle_id),plan_id:Number(f.plan_id),points:Number(f.points),streak:Number(f.streak)});save();closeM();toast('تم الحفظ');render();}
-function mCircle(id){const c=id?DB.circles.find(x=>x.id===id):null;modal(c?'تعديل الحلقة':'إنشاء حلقة',`<form onsubmit="sCircle(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="name" class="inp" value="${esc(c?.name||'')}" placeholder="اسم الحلقة" required /><select name="period" class="inp">${['الفجر','الظهر','العصر','المغرب','العشاء'].map(p=>`<option ${c?.period===p?'selected':''}>${p}</option>`).join('')}</select><input name="time" class="inp" value="${esc(c?.time||'04:00 م - 05:30 م')}" /><input name="location" class="inp" value="${esc(c?.location||'المسجد الرئيسي')}" /><input name="capacity" type="number" class="inp" value="${c?.capacity||20}" /><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
-function sCircle(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.circles.find(x=>x.id===id),{...f,capacity:Number(f.capacity)});else DB.circles.push({id:Date.now(),...f,capacity:Number(f.capacity),days:'الأحد - الخميس',teacher_id:2,plan_id:1});save();closeM();toast('تم الحفظ');render();}
-function mPlan(id){const p=id?DB.plans.find(x=>x.id===id):null;modal(p?'تعديل الخطة':'خطة جديدة',`<form onsubmit="sPlan(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="name" class="inp" value="${esc(p?.name||'')}" placeholder="اسم الخطة" required /><input name="category" class="inp" value="${esc(p?.category||'مخصصة')}" /><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><input name="n" type="number" step="0.25" class="inp" value="${p?.n??1}" /><input name="nr" type="number" step="0.5" class="inp" value="${p?.nr??3}" /><input name="fr" type="number" step="0.5" class="inp" value="${p?.fr??6}" /></div><textarea name="desc" rows="2" class="inp">${esc(p?.desc||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
-function sPlan(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const d={name:f.name,category:f.category,n:Number(f.n),nr:Number(f.nr),fr:Number(f.fr),desc:f.desc,t:1,prep:15,dpw:5};if(id)Object.assign(DB.plans.find(x=>x.id===id),d);else DB.plans.push({id:Date.now(),...d});save();closeM();toast('تم الحفظ');render();}
-function mRec(id){const r=DB.recitations.find(x=>x.id===id);modal('تعديل التسميع',`<form onsubmit="sRec(event,${id})" style="display:flex;flex-direction:column;gap:8px;"><select name="surah_num" class="inp">${SURAHS.map(s=>`<option value="${s[0]}" ${s[0]===r.surah_num?'selected':''}>${s[1]}</option>`).join('')}</select><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><input name="from" type="number" class="inp" value="${r.from}" /><input name="to" type="number" class="inp" value="${r.to}" /><input name="score" type="number" class="inp" value="${r.score}" /></div><textarea name="note" rows="2" class="inp">${esc(r.note||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+
+function mUser(id){const u=id?DB.users.find(x=>x.id===id):null;modal(u?'تعديل الحساب وكلمة المرور':'إضافة حساب جديد',`<form onsubmit="sUser(event,${id||0})"><div class="fld"><label>الاسم الكامل</label><input name="full_name" class="inp" value="${esc(u?.full_name||'')}" required /></div><div class="row2"><div class="fld"><label>اسم المستخدم</label><input name="username" class="inp" value="${esc(u?.username||'')}" required /></div><div class="fld"><label>كلمة المرور</label><input name="password" class="inp" value="${esc(u?.password||'123456')}" required /></div></div><div class="row2"><div class="fld"><label>الصلاحية / الدور</label><select name="role" class="inp">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u?.role===k?'selected':''}>${v}</option>`).join('')}</select></div><div class="fld"><label>رقم الجوال</label><input name="phone" class="inp" value="${esc(u?.phone||'')}" /></div></div><div class="row2"><div class="fld"><label>الحلقة</label><select name="circle_id" class="inp">${DB.circles.map(c=>`<option value="${c.id}" ${u?.circle_id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="fld"><label>الخطة</label><select name="plan_id" class="inp">${DB.plans.map(p=>`<option value="${p.id}" ${u?.plan_id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div></div><div class="row2"><div class="fld"><label>النقاط</label><input name="points" type="number" class="inp" value="${u?.points||0}" /></div><div class="fld"><label>أيام الالتزام</label><input name="streak" type="number" class="inp" value="${u?.streak||0}" /></div></div><button class="btn btn-navy btn-block" type="submit">حفظ الحساب</button></form>`);}
+function sUser(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const d={full_name:f.full_name,username:f.username.trim().toLowerCase(),password:f.password,role:f.role,phone:f.phone,circle_id:Number(f.circle_id),plan_id:Number(f.plan_id),points:Number(f.points),streak:Number(f.streak)};if(id)Object.assign(DB.users.find(x=>x.id===id),d);else DB.users.push({id:Date.now(),...d});save();closeM();toast('تم حفظ الحساب');render();}
+function delUser(id){DB.users=DB.users.filter(x=>x.id!==id);save();toast('تم حذف الحساب');render();}
+
+function mCircle(id){const c=id?DB.circles.find(x=>x.id===id):null;modal(c?'تعديل الحلقة':'إنشاء حلقة',`<form onsubmit="sCircle(event,${id||0})"><div class="fld"><label>اسم الحلقة</label><input name="name" class="inp" value="${esc(c?.name||'')}" required /></div><div class="row2"><div class="fld"><label>الفترة</label><select name="period" class="inp">${['الفجر','الظهر','العصر','المغرب','العشاء'].map(p=>`<option ${c?.period===p?'selected':''}>${p}</option>`).join('')}</select></div><div class="fld"><label>السعة</label><input name="capacity" type="number" class="inp" value="${c?.capacity||20}" /></div></div><div class="row2"><div class="fld"><label>الوقت</label><input name="time" class="inp" value="${esc(c?.time||'04:00 م - 05:30 م')}" /></div><div class="fld"><label>الأيام</label><input name="days" class="inp" value="${esc(c?.days||'الأحد - الخميس')}" /></div></div><div class="fld"><label>المعلم</label><select name="teacher_id" class="inp">${DB.users.filter(u=>u.role==='teacher'||u.role==='admin').map(t=>`<option value="${t.id}" ${c?.teacher_id===t.id?'selected':''}>${esc(t.full_name)}</option>`).join('')}</select></div><div class="fld"><label>المكان</label><input name="location" class="inp" value="${esc(c?.location||'المسجد الرئيسي')}" /></div><div class="fld"><label>رابط بث عن بُعد (اختياري)</label><input name="link" class="inp" value="${esc(c?.link||'')}" /></div><button class="btn btn-navy btn-block" type="submit">حفظ الحلقة</button></form>`);}
+function sCircle(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const d={...f,capacity:Number(f.capacity),teacher_id:Number(f.teacher_id)};if(id)Object.assign(DB.circles.find(x=>x.id===id),d);else DB.circles.push({id:Date.now(),...d,plan_id:1});save();closeM();toast('تم حفظ الحلقة');render();}
+
+function mPlan(id){const p=id?DB.plans.find(x=>x.id===id):null;modal(p?'تعديل الخطة':'خطة جديدة',`<form onsubmit="sPlan(event,${id||0})"><div class="fld"><label>اسم الخطة</label><input name="name" class="inp" value="${esc(p?.name||'')}" required /></div><div class="row2"><div class="fld"><label>التصنيف</label><input name="category" class="inp" value="${esc(p?.category||'مخصصة')}" /></div><div class="fld"><label>أيام الأسبوع</label><input name="dpw" type="number" class="inp" value="${p?.dpw||5}" /></div></div><div class="row3"><div class="fld"><label>حفظ (ص)</label><input name="n" type="number" step="0.25" class="inp" value="${p?.n??1}" /></div><div class="fld"><label>قريبة (ص)</label><input name="nr" type="number" step="0.5" class="inp" value="${p?.nr??3}" /></div><div class="fld"><label>بعيدة (ص)</label><input name="fr" type="number" step="0.5" class="inp" value="${p?.fr??6}" /></div></div><div class="row2"><div class="fld"><label>تلاوة (ص)</label><input name="t" type="number" step="0.5" class="inp" value="${p?.t??1}" /></div><div class="fld"><label>تحضير (دقيقة)</label><input name="prep" type="number" class="inp" value="${p?.prep??15}" /></div></div><div class="fld"><label>وصف الخطة</label><textarea name="desc" rows="2" class="inp">${esc(p?.desc||'')}</textarea></div><button class="btn btn-navy btn-block" type="submit">حفظ الخطة</button></form>`);}
+function sPlan(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const d={name:f.name,category:f.category,n:Number(f.n),nr:Number(f.nr),fr:Number(f.fr),t:Number(f.t),prep:Number(f.prep),dpw:Number(f.dpw),desc:f.desc};if(id)Object.assign(DB.plans.find(x=>x.id===id),d);else DB.plans.push({id:Date.now(),...d});save();closeM();toast('تم حفظ الخطة');render();}
+function mAssign(){modal('تعيين خطة لحلقة كاملة',`<form onsubmit="sAssign(event)"><div class="fld"><label>الحلقة</label><select name="cid" class="inp">${DB.circles.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div class="fld"><label>الخطة</label><select name="pid" class="inp">${DB.plans.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div><button class="btn btn-gold btn-block" type="submit">تعيين الخطة للجميع</button></form>`);}
+function sAssign(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());let n=0;DB.users.filter(u=>u.role==='student'&&u.circle_id===Number(f.cid)).forEach(u=>{u.plan_id=Number(f.pid);n++;});save();closeM();toast(`تم تعيين الخطة لـ ${n} طالب`);render();}
+
+function mRec(id){const r=DB.recitations.find(x=>x.id===id);modal('تعديل التسميع',`<form onsubmit="sRec(event,${id})"><div class="fld"><label>السورة</label><select name="surah_num" class="inp">${SURAHS.map(s=>`<option value="${s[0]}" ${s[0]===r.surah_num?'selected':''}>${s[1]}</option>`).join('')}</select></div><div class="row3"><div class="fld"><label>من آية</label><input name="from" type="number" class="inp" value="${r.from}" /></div><div class="fld"><label>إلى آية</label><input name="to" type="number" class="inp" value="${r.to}" /></div><div class="fld"><label>الدرجة %</label><input name="score" type="number" class="inp" value="${r.score}" /></div></div><div class="fld"><label>ملاحظة</label><textarea name="note" rows="2" class="inp">${esc(r.note||'')}</textarea></div><button class="btn btn-navy btn-block" type="submit">حفظ التعديلات</button></form>`);}
 function sRec(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const r=DB.recitations.find(x=>x.id===id);const s=SURAHS.find(x=>x[0]===Number(f.surah_num));Object.assign(r,{surah_num:Number(f.surah_num),surah_name:s[1],from:Number(f.from),to:Number(f.to),score:Number(f.score),note:f.note});save();closeM();toast('تم التعديل');render();}
-function mMis(id){const m=id?DB.mistakes.find(x=>x.id===id):null;modal(m?'تعديل الملاحظة':'ملاحظة جديدة',`<form onsubmit="sMis(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="surah" class="inp" value="${esc(m?.surah||'الملك')}" required /><input name="ref" class="inp" value="${esc(m?.ref||'')}" placeholder="الآية" /><input name="type" class="inp" value="${esc(m?.type||'تردد')}" /><textarea name="note" rows="2" class="inp">${esc(m?.note||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+
+function mMis(id){const m=id?DB.mistakes.find(x=>x.id===id):null;modal(m?'تعديل الملاحظة':'ملاحظة جديدة',`<form onsubmit="sMis(event,${id||0})"><div class="fld"><label>السورة</label><input name="surah" class="inp" value="${esc(m?.surah||'الملك')}" required /></div><div class="row2"><div class="fld"><label>الآية</label><input name="ref" class="inp" value="${esc(m?.ref||'')}" /></div><div class="fld"><label>النوع</label><input name="type" class="inp" value="${esc(m?.type||'تردد')}" /></div></div><div class="fld"><label>الوصف</label><textarea name="note" rows="2" class="inp">${esc(m?.note||'')}</textarea></div><button class="btn btn-navy btn-block" type="submit">حفظ</button></form>`);}
 function sMis(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.mistakes.find(x=>x.id===id),f);else DB.mistakes.unshift({id:Date.now(),student_id:UI.mapStu,resolved:false,...f});save();closeM();toast('تم الحفظ');render();}
 function tMis(id){const m=DB.mistakes.find(x=>x.id===id);m.resolved=!m.resolved;save();render();}
-function mJuz(j){const m=(DB.mastery[UI.mapStu]||{})[j]||{s:'none',sc:90,note:''};modal(`تعديل الجزء ${j}`,`<form onsubmit="sJuz(event,${j})" style="display:flex;flex-direction:column;gap:8px;"><select name="s" class="inp"><option value="none" ${m.s==='none'?'selected':''}>لم يبدأ</option><option value="in_progress" ${m.s==='in_progress'?'selected':''}>قيد الحفظ</option><option value="needs_review" ${m.s==='needs_review'?'selected':''}>يحتاج مراجعة</option><option value="mastered" ${m.s==='mastered'?'selected':''}>متقن</option></select><input name="sc" type="number" class="inp" value="${m.sc||95}" /><input name="note" class="inp" value="${esc(m.note||'')}" placeholder="ملاحظة" /><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
-function sJuz(e,j){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());DB.mastery[UI.mapStu]=DB.mastery[UI.mapStu]||{};DB.mastery[UI.mapStu][j]={s:f.s,sc:Number(f.sc),note:f.note};save();closeM();toast(`تم تحديث الجزء ${j}`);render();}
-function mCert(id){const c=id?DB.certs.find(x=>x.id===id):null;modal(c?'تعديل الشهادة':'إصدار شهادة',`<form onsubmit="sCert(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="student_name" class="inp" value="${esc(c?.student_name||'محمد السالم')}" required /><input name="title" class="inp" value="${esc(c?.title||'شهادة تفوق وإتقان')}" required /><textarea name="ach" rows="2" class="inp" required>${esc(c?.ach||'')}</textarea><input name="by" class="inp" value="${esc(c?.by||DB.settings.creator_name)}" /><button class="btn btn-gold" type="submit">حفظ</button></form>`);}
-function sCert(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.certs.find(x=>x.id===id),f);else DB.certs.unshift({id:Date.now(),...f,date:new Date().toISOString().slice(0,10),serial:'DB-1448-'+String(Date.now()).slice(-3)});save();closeM();toast('تم الحفظ');render();}
-function mAnn(id){const a=id?DB.anns.find(x=>x.id===id):null;modal(a?'تعديل التعميم':'تعميم جديد',`<form onsubmit="sAnn(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="title" class="inp" value="${esc(a?.title||'')}" required /><select name="prio" class="inp"><option value="normal" ${a?.prio==='normal'?'selected':''}>عادي</option><option value="important" ${a?.prio==='important'?'selected':''}>هام</option></select><textarea name="body" rows="3" class="inp" required>${esc(a?.body||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
-function sAnn(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.anns.find(x=>x.id===id),f);else DB.anns.unshift({id:Date.now(),...f,author:UI.user.full_name,date:new Date().toISOString().slice(0,10)});save();closeM();toast('تم الحفظ');render();}
-function sSet(e){e.preventDefault();Object.assign(DB.settings,Object.fromEntries(new FormData(e.target).entries()));save();toast('تم حفظ الإعدادات');render();}
-function upLogo(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{DB.settings.logo=r.result;save();toast('تم تحديث الشعار!');render();};r.readAsDataURL(f);}
 
-render();
+function mJuz(j){const m=(DB.mastery[UI.mapStu]||{})[j]||{s:'none',sc:90,note:''};modal(`تعديل الجزء ${j}`,`<form onsubmit="sJuz(event,${j})"><div class="fld"><label>الحالة</label><select name="s" class="inp"><option value="none" ${m.s==='none'?'selected':''}>لم يبدأ</option><option value="in_progress" ${m.s==='in_progress'?'selected':''}>قيد الحفظ</option><option value="needs_review" ${m.s==='needs_review'?'selected':''}>يحتاج مراجعة</option><option value="mastered" ${m.s==='mastered'?'selected':''}>متقن</option></select></div><div class="fld"><label>الدرجة %</label><input name="sc" type="number" class="inp" value="${m.sc||95}" /></div><div class="fld"><label>ملاحظة</label><input name="note" class="inp" value="${esc(m.note||'')}" /></div><button class="btn btn-navy btn-block" type="submit">حفظ</button></form>`);}
+function sJuz(e,j){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());DB.mastery[UI.mapStu]=DB.mastery[UI.mapStu]||{};DB.mastery[UI.mapStu][j]={s:f.s,sc:Number(f.sc),note:f.note};save();closeM();toast(`تم تحديث الجزء ${j}`);render();}
+
+function mExam(id){const ex=id?DB.exams.find(x=>x.id===id):null;const stus=DB.users.filter(u=>u.role==='student');modal(ex?'تعديل الاختبار':'جدولة اختبار جديد',`<form onsubmit="sExam(event,${id||0})"><div class="fld"><label>الطالب</label><select name="student_id" class="inp">${stus.map(s=>`<option value="${s.id}" ${ex?.student_id===s.id?'selected':''}>${esc(s.full_name)}</option>`).join('')}</select></div><div class="fld"><label>عنوان الاختبار</label><input name="title" class="inp" value="${esc(ex?.title||'')}" required /></div><div class="row2"><div class="fld"><label>النطاق</label><input name="scope" class="inp" value="${esc(ex?.scope||'الجزء 30')}" required /></div><div class="fld"><label>التاريخ</label><input name="date" type="date" class="inp" value="${esc(ex?.date||UI.date)}" /></div></div><div class="row2"><div class="fld"><label>الدرجة (اختياري)</label><input name="score" type="number" class="inp" value="${ex?.score??''}" /></div><div class="fld"><label>الحالة</label><select name="status" class="inp"><option value="scheduled" ${ex?.status==='scheduled'?'selected':''}>مجدول</option><option value="passed" ${ex?.status==='passed'?'selected':''}>ناجح</option><option value="retake" ${ex?.status==='retake'?'selected':''}>إعادة</option></select></div></div><div class="fld"><label>الممتحن</label><input name="examiner" class="inp" value="${esc(ex?.examiner||UI.user.full_name)}" /></div><div class="fld"><label>ملاحظة</label><input name="note" class="inp" value="${esc(ex?.note||'')}" /></div><button class="btn btn-navy btn-block" type="submit">حفظ الاختبار</button></form>`);}
+function sExam(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const d={student_id:Number(f.student_id),title:f.title,scope:f.scope,date:f.date,score:f.score===''?null:Number(f.score),status:f.status,examiner:f.examiner,note:f.note};if(id)Object.assign(DB.exams.find(x=>x.id===id),d);else DB.exams.unshift({id:Date.now(),...d});save();closeM();toast('تم حفظ الاختبار');render();}
+
+function mCert(id){const c=id?DB.certs.find(x=>x.id===id):null;modal(c?'تعديل الشهادة':'إصدار شهادة',`<form onsubmit="sCert(event,${id||0})"><div class="fld"><label>اسم الطالب</label><input name="student_name" class="inp" value="${esc(c?.student_name||'محمد السالم')}" required /></div><div class="fld"><label>عنوان الشهادة</label><input name="title" class="inp" value="${esc(c?.title||'شهادة تفوق وإتقان')}" required /></div><div class="fld"><label>الإنجاز</label><textarea name="ach" rows="2" class="inp" required>${esc(c?.ach||'')}</textarea></div><div class="fld"><label>اعتماد</label><input name="by" class="inp" value="${esc(c?.by||DB.settings.creator_name)}" /></div><button class="btn btn-gold btn-block" type="submit">حفظ الشهادة</button></form>`);}
+function sCert(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.certs.find(x=>x.id===id),f);else DB.certs.unshift({id:Date.now(),...f,date:new Date().toISOString().slice(0,10),serial:'DB-1448-'+String(Date.now()).slice(-3)});save();closeM();toast('تم الحفظ');render();}
+
+function mAnn(id){const a=id?DB.anns.find(x=>x.id===id):null;modal(a?'تعديل التعميم':'تعميم جديد',`<form onsubmit="sAnn(event,${id||0})"><div class="fld"><label>العنوان</label><input name="title" class="inp" value="${esc(a?.title||'')}" required /></div><div class="fld"><label>الأهمية</label><select name="prio" class="inp"><option value="normal" ${a?.prio==='normal'?'selected':''}>عادي</option><option value="important" ${a?.prio==='important'?'selected':''}>هام</option></select></div><div class="fld"><label>النص</label><textarea name="body" rows="3" class="inp" required>${esc(a?.body||'')}</textarea></div><button class="btn btn-navy btn-block" type="submit">حفظ</button></form>`);}
+function sAnn(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.anns.find(x=>x.id===id),f);else DB.anns.unshift({id:Date.now(),...f,author:UI.user.full_name,date:new Date().toISOString().slice(0,10)});save();closeM();toast('تم الحفظ');render();}
+
+function chgMyPw(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const u=DB.users.find(x=>x.id===UI.user.id);if(u.password!==f.cur){toast('كلمة المرور الحالية غير صحيحة');return;}u.password=f.nw;UI.user=u;save();e.target.reset();toast('تم تغيير كلمة المرور بنجاح');}
+function sSet(e){e.preventDefault();Object.assign(DB.settings,Object.fromEntries(new FormData(e.target).entries()));save();toast('تم حفظ هوية ونصوص الموقع');render();}
+function sTheme(e){e.preventDefault();const fd=new FormData(e.target);DB.settings.primary_color=fd.get('primary_color');DB.settings.gold_color=fd.get('gold_color');DB.settings.font_size=fd.get('font_size');['allow_register','show_wird','show_leaderboard','show_calc','show_counter','show_exams','show_certs'].forEach(k=>{DB.settings[k]=fd.has(k);});save();toast('تم تطبيق الألوان والخيارات');render();}
+function upLogo(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{DB.settings.logo=r.result;save();toast('تم تحديث الشعار!');render();};r.readAsDataURL(f);}
+function exportDB(){const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dar-albarakah-backup.json';a.click();toast('تم تصدير النسخة الاحتياطية');}
+function importDB(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=Object.assign(seedDB(),JSON.parse(r.result));save();toast('تم استيراد النسخة الاحتياطية بنجاح');render();}catch{toast('ملف غير صالح');}};r.readAsText(f);}
+function resetAll(){lsDel(KEY);lsDel(SESSION_KEY);DB=seedDB();UI.user=null;toast('تمت إعادة ضبط البيانات الافتراضية');render();}
+
+try { render(); } catch (err) {
+  document.getElementById('root').innerHTML = '<div style="padding:30px;font-family:sans-serif;text-align:center;">حدث خطأ أثناء تحميل الصفحة: ' + err.message + '</div>';
+}
 </script>
 </body>
 </html>
