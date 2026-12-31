@@ -1,0 +1,68 @@
+{
+  "id": "dar-albarakah-pwa",
+  "name": "دار البركة — إدارة حلقات القرآن الكريم",
+  "short_name": "دار البركة",
+  "description": "نظام متكامل لإدارة حلقات القرآن الكريم وخطط الحفظ والمراجعة على أندرويد وآيفون — تأسيس • تعليمٌ • إتقان — إعداد وتطوير: عبد السلام الدوسري",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1D3C63",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ورد اليوم",
+      "short_name": "الورد",
+      "url": "/?tab=home",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "التحضير اليومي",
+      "short_name": "التحضير",
+      "url": "/?tab=circles",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "رصد تسميع",
+      "short_name": "التسميع",
+      "url": "/?tab=recite",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "الخطط والحاسبة",
+      "short_name": "الخطط",
+      "url": "/?tab=plans",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "dar-albarakah-quran-center",
+  "version": "1.0.0",
+  "description": "نظام دار البركة لإدارة حلقات القرآن الكريم — تطبيق ويب تقدمي (PWA) مهيأ لهاتف iPhone 14 Pro ومناسب للعمل أونلاين للأساتذة والطلاب وأولياء الأمور",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "author": "عبد السلام الدوسري",
+  "license": "MIT"
+}

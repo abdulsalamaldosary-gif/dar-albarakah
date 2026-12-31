@@ -1,0 +1,26 @@
+{
+  "name": "دار البركة — إدارة حلقات القرآن الكريم",
+  "short_name": "دار البركة",
+  "description": "موقع دار البركة لإدارة حلقات القرآن الكريم وخطط الحفظ والمراجعة — تأسيس • تعليمٌ • إتقان — إعداد وتطوير: عبد السلام الدوسري",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1D3C63",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

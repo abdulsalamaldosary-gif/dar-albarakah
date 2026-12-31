@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دار البركة — موقع إدارة حلقات القرآن الكريم</title>
+  <meta name="theme-color" content="#1D3C63" />
+  <meta name="description" content="موقع دار البركة لإدارة حلقات القرآن الكريم وخطط الحفظ والمراجعة — تأسيس • تعليمٌ • إتقان — إعداد وتطوير: عبد السلام الدوسري" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="دار البركة" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --navy: #1D3C63;
+      --navy-deep: #122742;
+      --navy-mid: #285185;
+      --navy-soft: #E9EFF6;
+      --gold: #BFA262;
+      --gold-light: #DFC68D;
+      --gold-soft: #FBF5E6;
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-2: #EEF2F7;
+      --text: #142235;
+      --muted: #5A6B82;
+      --border: #DCE3EC;
+      --ok: #15803D;
+      --ok-bg: #E7F6EC;
+      --warn: #B45309;
+      --warn-bg: #FEF3DC;
+      --err: #B91C1C;
+      --err-bg: #FEECEC;
+      --inf: #1D4ED8;
+      --inf-bg: #EAF1FE;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Geeza Pro", "Segoe UI", "Tajawal", Tahoma, sans-serif;
+      --serif: "Amiri", "Traditional Arabic", Georgia, serif;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    body.dark {
+      --bg: #0B131E;
+      --surface: #121E2E;
+      --surface-2: #1A2A3F;
+      --text: #F2F5F9;
+      --muted: #98A9C0;
+      --border: #253A55;
+      --navy-soft: rgba(40, 81, 133, 0.36);
+      --gold-soft: rgba(191, 162, 98, 0.20);
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --warn-bg: rgba(180, 83, 9, 0.22);
+      --err-bg: rgba(185, 28, 28, 0.22);
+      --inf-bg: rgba(29, 78, 216, 0.22);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; font-family: var(--font);
+      background: var(--bg); color: var(--text);
+      direction: rtl; text-align: right; font-size: 14px; line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Login Portal */
+    .auth-screen {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #285185 0%, #1D3C63 40%, #0E2036 100%);
+      padding: 28px 18px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .auth-wrap {
+      width: 100%; max-width: 940px;
+      display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center;
+    }
+    .auth-brand { text-align: center; color: #FFF; }
+    .auth-brand img {
+      width: 104px; height: 104px; object-fit: contain;
+      background: #FFF; padding: 6px; border-radius: 24px;
+      border: 2.5px solid #DFC68D; box-shadow: 0 14px 34px rgba(0,0,0,.32);
+      margin-bottom: 10px;
+    }
+    .auth-brand h1 { margin: 0; font-size: 30px; font-weight: 800; }
+    .auth-brand p { margin: 4px 0 0; font-size: 14px; color: #DFC68D; font-weight: 600; }
+    .auth-verse { font-family: var(--serif); font-size: 17px; color: rgba(255,255,255,.92); margin-top: 8px; }
+    .auth-card {
+      background: var(--surface); border-radius: 24px; padding: 22px;
+      border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.32);
+    }
+    .auth-foot { color: rgba(255,255,255,.78); font-size: 12px; text-align: center; margin-top: 22px; }
+    .auth-foot strong { color: #DFC68D; }
+
+    /* Responsive Dashboard Shell */
+    .shell { display: flex; flex-direction: column; min-height: 100vh; }
+    .sidebar { display: none; }
+    .main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: linear-gradient(135deg, #122742, #1D3C63);
+      color: #FFF; padding: 12px 16px; position: sticky; top: 0; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-sm {
+      width: 40px; height: 40px; object-fit: contain; background: #FFF;
+      padding: 2px; border-radius: 11px; border: 1.5px solid #DFC68D; flex-shrink: 0;
+    }
+    .content {
+      flex: 1; width: 100%; max-width: 1140px; margin: 0 auto;
+      padding: 14px 14px calc(78px + var(--safe-bottom));
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-around;
+      padding: 7px 4px calc(8px + var(--safe-bottom));
+    }
+    body.dark .bottom-nav { background: rgba(16,26,40,.95); }
+    .bottom-nav button {
+      flex: 1; border: none; background: transparent; color: var(--muted);
+      font-family: var(--font); font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; position: relative; padding-top: 4px;
+    }
+    .bottom-nav button.active { color: var(--navy); }
+    body.dark .bottom-nav button.active { color: #DFC68D; }
+    .bottom-nav button.active::before {
+      content: ""; position: absolute; top: -7px; width: 26px; height: 3px; border-radius: 999px; background: var(--gold);
+    }
+
+    /* Desktop >= 840px */
+    @media (min-width: 840px) {
+      .auth-wrap { grid-template-columns: 1fr 430px; gap: 36px; }
+      .auth-brand { text-align: right; }
+      .auth-brand img { width: 126px; height: 126px; }
+      .auth-brand h1 { font-size: 40px; }
+      .auth-verse { font-size: 21px; }
+      .shell { display: grid; grid-template-columns: 256px 1fr; }
+      .sidebar {
+        display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+        background: linear-gradient(180deg, #122742 0%, #1D3C63 62%, #163050 100%);
+        color: #FFF; padding: 22px 16px; border-left: 1px solid rgba(223,198,141,.25);
+      }
+      .side-brand { text-align: center; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 14px; }
+      .side-brand img { width: 86px; height: 86px; object-fit: contain; background: #FFF; padding: 5px; border-radius: 20px; border: 2px solid #DFC68D; margin-bottom: 8px; }
+      .side-brand h2 { margin: 0; font-size: 20px; font-weight: 800; }
+      .side-brand p { margin: 2px 0 0; font-size: 12px; color: #DFC68D; }
+      .side-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .side-btn {
+        border: none; background: transparent; color: rgba(255,255,255,.84);
+        display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 13px;
+        font-family: var(--font); font-size: 14px; font-weight: 700; cursor: pointer; text-align: right;
+      }
+      .side-btn:hover { background: rgba(255,255,255,.08); color: #FFF; }
+      .side-btn.active { background: rgba(191,162,98,.24); color: #DFC68D; box-shadow: inset 3px 0 0 #DFC68D; }
+      .side-foot { border-top: 1px solid rgba(255,255,255,.12); padding-top: 12px; text-align: center; font-size: 12px; color: rgba(255,255,255,.76); }
+      .side-foot strong { color: #DFC68D; }
+      .topbar { background: var(--surface); color: var(--text); border-bottom: 1px solid var(--border); padding: 14px 26px; }
+      .topbar .logo-sm { display: none; }
+      .topbar .ico-btn { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+      .content { padding: 22px 26px 40px; }
+      .bottom-nav { display: none; }
+      .grid-cards { grid-template-columns: repeat(2, 1fr) !important; }
+      .kpi-row { grid-template-columns: repeat(4, 1fr) !important; }
+      .quick-row { grid-template-columns: repeat(4, 1fr) !important; }
+      .sheet-bg { align-items: center !important; }
+      .sheet { border-radius: 24px !important; max-width: 520px !important; }
+    }
+
+    /* Components */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px; }
+    .hero {
+      background: linear-gradient(135deg, #1D3C63 0%, #0F233C 100%);
+      color: #FFF; border: 1px solid rgba(223,198,141,.42); border-radius: 20px; padding: 18px;
+    }
+    .grid-cards { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .quick-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 480px) { .quick-row { grid-template-columns: repeat(4, 1fr); } }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 12px; }
+    .kpi .v { font-size: 22px; font-weight: 800; color: var(--navy); }
+    body.dark .kpi .v { color: #DFC68D; }
+    .kpi .l { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 11px; padding: 9px 14px; font-family: var(--font);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-navy { background: var(--navy); color: #FFF; }
+    .btn-gold { background: linear-gradient(135deg, #BFA262, #9A7D3D); color: #FFF; }
+    .btn-soft { background: var(--navy-soft); color: var(--navy); }
+    body.dark .btn-soft { color: #DFC68D; }
+    .btn-del { background: var(--err-bg); color: var(--err); }
+    .btn-xs { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
+    .ico-btn {
+      width: 36px; height: 36px; border-radius: 11px; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.14); color: #FFF; cursor: pointer; font-size: 15px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .inp {
+      width: 100%; padding: 9px 12px; border-radius: 11px; font-family: var(--font); font-size: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); outline: none;
+    }
+    .inp:focus { border-color: var(--navy); background: var(--surface); }
+    .seg {
+      display: flex; gap: 4px; overflow-x: auto; background: var(--surface-2);
+      padding: 4px; border-radius: 13px; scrollbar-width: none;
+    }
+    .seg button {
+      flex: 1 0 auto; border: none; background: transparent; color: var(--muted);
+      font-family: var(--font); font-size: 12px; font-weight: 700; padding: 8px 12px;
+      border-radius: 10px; cursor: pointer; white-space: nowrap;
+    }
+    .seg button.active { background: var(--surface); color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,.07); }
+    body.dark .seg button.active { color: #DFC68D; }
+    .pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .p-navy { background: var(--navy-soft); color: var(--navy); }
+    body.dark .p-navy { color: #DFC68D; }
+    .p-gold { background: var(--gold-soft); color: #8A6F32; }
+    body.dark .p-gold { color: #DFC68D; }
+    .p-ok { background: var(--ok-bg); color: var(--ok); }
+    .p-warn { background: var(--warn-bg); color: var(--warn); }
+    .p-err { background: var(--err-bg); color: var(--err); }
+    .p-inf { background: var(--inf-bg); color: var(--inf); }
+    .juz-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    @media (min-width: 720px) { .juz-grid { grid-template-columns: repeat(10, 1fr); } }
+    .juz-c { border-radius: 11px; padding: 8px 4px; text-align: center; cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; }
+    .juz-c.mastered { background: var(--ok-bg); color: var(--ok); border-color: rgba(21,128,61,.45); }
+    .juz-c.in_progress { background: var(--gold-soft); color: #8A6F32; border-color: rgba(191,162,98,.55); }
+    .juz-c.needs_review { background: var(--err-bg); color: var(--err); border-color: rgba(185,28,28,.4); }
+    .att-b { flex: 1; padding: 6px 4px; font-size: 12px; font-weight: 700; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); cursor: pointer; font-family: var(--font); }
+    .att-b.active.present { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .att-b.active.late { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+    .att-b.active.absent { background: var(--err-bg); color: var(--err); border-color: var(--err); }
+    .att-b.active.excused { background: var(--inf-bg); color: var(--inf); border-color: var(--inf); }
+    .wird-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; }
+    .wird-item.done { background: var(--ok-bg); border-color: rgba(21,128,61,.4); }
+    .chk { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--navy); display: flex; align-items: center; justify-content: center; color: #FFF; font-weight: 800; flex-shrink: 0; }
+    .wird-item.done .chk { background: var(--ok); border-color: var(--ok); }
+    .rep-btn { width: 132px; height: 132px; border-radius: 50%; margin: 10px auto; border: 5px solid var(--navy); background: radial-gradient(circle, var(--navy-soft), var(--surface)); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
+    .rep-btn:active { transform: scale(0.94); }
+    .cert { border: 3px double var(--gold); border-radius: 18px; padding: 20px 16px; background: linear-gradient(180deg, #FFFCF5, #F6EFE0); color: #142235; text-align: center; }
+    .sheet-bg { position: fixed; inset: 0; background: rgba(7,16,28,.58); display: flex; align-items: flex-end; justify-content: center; z-index: 60; }
+    .sheet { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; background: var(--surface); color: var(--text); border-radius: 24px 24px 0 0; padding: 16px 18px 26px; }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #122742; color: #FFF; border: 1px solid #DFC68D; padding: 10px 18px; border-radius: 13px; font-size: 13px; font-weight: 700; z-index: 90; box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+    .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0 2px; }
+    .foot strong { color: var(--navy); }
+    body.dark .foot strong { color: #DFC68D; }
+    @media print { .sidebar, .topbar, .bottom-nav, .no-print { display: none !important; } .shell { display: block; } .content { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="modal"></div>
+  <div id="toast"></div>
+
+<script>
+const DEFAULT_LOGO = 'data:image/jpeg;base64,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';
+
+const SURAHS = [
+  [1,"الفاتحة",7],[2,"البقرة",286],[3,"آل عمران",200],[4,"النساء",176],[5,"المائدة",120],[6,"الأنعام",165],[7,"الأعراف",206],[8,"الأنفال",75],[9,"التوبة",129],[10,"يونس",109],
+  [11,"هود",123],[12,"يوسف",111],[13,"الرعد",43],[14,"إبراهيم",52],[15,"الحجر",99],[16,"النحل",128],[17,"الإسراء",111],[18,"الكهف",110],[19,"مريم",98],[20,"طه",135],
+  [21,"الأنبياء",112],[22,"الحج",78],[23,"المؤمنون",118],[24,"النور",64],[25,"الفرقان",77],[26,"الشعراء",227],[27,"النمل",93],[28,"القصص",88],[29,"العنكبوت",69],[30,"الروم",60],
+  [31,"لقمان",34],[32,"السجدة",30],[33,"الأحزاب",73],[34,"سبأ",54],[35,"فاطر",45],[36,"يس",83],[37,"الصافات",182],[38,"ص",88],[39,"الزمر",75],[40,"غافر",85],
+  [41,"فصلت",54],[42,"الشورى",53],[43,"الزخرف",89],[44,"الدخان",59],[45,"الجاثية",37],[46,"الأحقاف",35],[47,"محمد",38],[48,"الفتح",29],[49,"الحجرات",18],[50,"ق",45],
+  [51,"الذاريات",60],[52,"الطور",49],[53,"النجم",62],[54,"القمر",55],[55,"الرحمن",78],[56,"الواقعة",96],[57,"الحديد",29],[58,"المجادلة",22],[59,"الحشر",24],[60,"الممتحنة",13],
+  [61,"الصف",14],[62,"الجمعة",11],[63,"المنافقون",11],[64,"التغابن",18],[65,"الطلاق",12],[66,"التحريم",12],[67,"الملك",30],[68,"القلم",52],[69,"الحاقة",52],[70,"المعارج",44],
+  [71,"نوح",28],[72,"الجن",28],[73,"المزمل",20],[74,"المدثر",56],[75,"القيامة",40],[76,"الإنسان",31],[77,"المرسلات",50],[78,"النبأ",40],[79,"النازعات",46],[80,"عبس",42],
+  [81,"التكوير",29],[82,"الانفطار",19],[83,"المطففين",36],[84,"الانشقاق",25],[85,"البروج",22],[86,"الطارق",17],[87,"الأعلى",19],[88,"الغاشية",26],[89,"الفجر",30],[90,"البلد",20],
+  [91,"الشمس",15],[92,"الليل",21],[93,"الضحى",11],[94,"الشرح",8],[95,"التين",8],[96,"العلق",19],[97,"القدر",5],[98,"البينة",8],[99,"الزلزلة",8],[100,"العاديات",11],
+  [101,"القارعة",11],[102,"التكاثر",8],[103,"العصر",3],[104,"الهمزة",9],[105,"الفيل",5],[106,"قريش",4],[107,"الماعون",7],[108,"الكوثر",3],[109,"الكافرون",6],[110,"النصر",3],
+  [111,"المسد",5],[112,"الإخلاص",4],[113,"الفلق",5],[114,"الناس",6]
+];
+const ROLES = { admin: 'المدير العام', teacher: 'معلم / محفّظ', student: 'طالب', parent: 'ولي أمر' };
+const RTYPES = { new: ['حفظ جديد','p-navy'], near: ['مراجعة قريبة','p-gold'], far: ['مراجعة بعيدة','p-inf'], tajweed: ['تلاوة وتجويد','p-ok'] };
+const ATT = { present: 'حاضر', late: 'متأخر', absent: 'غائب', excused: 'مستأذن' };
+const KEY = 'dar_albarakah_web_v1';
+
+function seedDB() {
+  const today = new Date().toISOString().slice(0,10);
+  return {
+    settings: { center_name:'دار البركة', center_motto:'تأسيس • تعليمٌ • إتقان', creator_name:'عبد السلام الدوسري', invite_code:'BARAKA2026', academic_term:'الفصل الدراسي الثاني 1448هـ', logo: DEFAULT_LOGO },
+    users: [
+      { id:1, username:'admin', full_name:'عبد السلام الدوسري', role:'admin', circle_id:null, points:0, streak:0, phone:'0501112233', sponsorship:'الإدارة العامة' },
+      { id:2, username:'teacher1', full_name:'أ. يوسف العتيبي', role:'teacher', circle_id:1, points:0, streak:18, phone:'0552223344', sponsorship:'معلم معتمد' },
+      { id:3, username:'teacher2', full_name:'أ. خالد الشمري', role:'teacher', circle_id:3, points:0, streak:22, phone:'0553334455', sponsorship:'معلم مجاز' },
+      { id:4, username:'student1', full_name:'محمد السالم', role:'student', circle_id:2, plan_id:1, current_juz:29, points:840, streak:12, phone:'0541111101', sponsorship:'وقفي / مجاني' },
+      { id:5, username:'student2', full_name:'عمر القحطاني', role:'student', circle_id:1, plan_id:4, current_juz:23, points:1120, streak:21, phone:'0541111102', sponsorship:'مكفول' },
+      { id:6, username:'student3', full_name:'عبدالله الحربي', role:'student', circle_id:3, plan_id:6, current_juz:30, points:530, streak:6, phone:'0541111103', sponsorship:'وقفي / مجاني' },
+      { id:7, username:'student4', full_name:'سعد الدوسري', role:'student', circle_id:4, plan_id:5, current_juz:1, points:1450, streak:29, phone:'0541111104', sponsorship:'مكفول' },
+      { id:8, username:'parent1', full_name:'أبو محمد السالم', role:'parent', circle_id:2, child_id:4, points:0, streak:0, phone:'0508889900', sponsorship:'ولي أمر' }
+    ],
+    circles: [
+      { id:1, name:'حلقة الفجر المباركة', level:'متقدم', period:'الفجر', time:'05:15 ص - 06:30 ص', days:'الأحد - الخميس', location:'المسجد الرئيسي', teacher_id:2, capacity:15, plan_id:4, link:'https://meet.google.com/dar-fajr' },
+      { id:2, name:'حلقة الإمام عاصم', level:'متوسط', period:'العصر', time:'04:00 م - 05:30 م', days:'الأحد - الخميس', location:'الجناح الشرقي - قاعة 2', teacher_id:2, capacity:20, plan_id:1, link:'https://meet.google.com/dar-asim' },
+      { id:3, name:'حلقة براعم الإتقان', level:'تأسيسي / صغار', period:'المغرب', time:'06:00 م - 07:15 م', days:'الأحد - الخميس', location:'قاعة البراعم', teacher_id:3, capacity:18, plan_id:6, link:'' },
+      { id:4, name:'حلقة المراجعة الكبرى', level:'خاتمون', period:'العشاء', time:'08:00 م - 09:15 م', days:'السبت - الأربعاء', location:'مكتبة دار البركة', teacher_id:3, capacity:12, plan_id:5, link:'' }
+    ],
+    plans: [
+      { id:1, name:'خطة التثبيت الكلاسيكية', category:'متوازن', desc:'نصف صفحة حفظ جديد مع صفحتين مراجعة قريبة و5 صفحات مراجعة بعيدة.', n:0.5, nr:2, fr:5, t:1, prep:15, dpw:5 },
+      { id:2, name:'خطة الفجر السريعة', category:'مكثف', desc:'صفحتان حفظ جديد + 10 ص قريبة + جزء مراجعة بعيدة يومياً.', n:2, nr:10, fr:20, t:2, prep:25, dpw:6 },
+      { id:3, name:'خطة التمكين الهادئة', category:'تأسيسي', desc:'ربع صفحة حفظ يومياً مع مراجعة قريبة وبعيدة مريحة.', n:0.25, nr:2, fr:2, t:1, prep:15, dpw:5 },
+      { id:4, name:'خطة الحصون الخمسة', category:'منهجي', desc:'التحضير والاستماع + القراءة المستمرة + الحفظ + المراجعة القريبة + البعيدة.', n:1, nr:4, fr:10, t:4, prep:20, dpw:5 },
+      { id:5, name:'خطة الخاتم المتقن', category:'مراجعة فقط', desc:'ختمة مراجعة شهرية كاملة (جزء يومياً) لتثبيت المحفوظ.', n:0, nr:10, fr:10, t:2, prep:10, dpw:6 },
+      { id:6, name:'خطة براعم الإتقان', category:'للصغار', desc:'5 آيات حفظ جديد مع تكرار ممتع ومراجعة مبسطة لجزء عمّ وتبارك.', n:0.25, nr:0.5, fr:1, t:0.5, prep:10, dpw:4 },
+      { id:7, name:'خطة الموظفين والجامعيين', category:'مرن', desc:'ثلث صفحة حفظ جديد و3 صفحات مراجعة 4 أيام أسبوعياً.', n:0.35, nr:3, fr:3, t:1, prep:12, dpw:4 }
+    ],
+    attendance: { [today]: { 4:{status:'present',note:''}, 5:{status:'present',note:''}, 6:{status:'present',note:''}, 7:{status:'present',note:''} } },
+    recitations: [
+      { id:1, student_id:4, date:today, type:'new', surah_num:67, surah_name:'الملك', from:1, to:14, pages:1, score:96, ef:0, eh:1, em:0, et:1, note:'أداء متقن ما شاء الله' },
+      { id:2, student_id:5, date:today, type:'new', surah_num:36, surah_name:'يس', from:1, to:27, pages:2, score:99, ef:0, eh:0, em:0, et:0, note:'حفظ متين وتجويد ممتاز' },
+      { id:3, student_id:7, date:today, type:'far', surah_num:2, surah_name:'البقرة', from:1, to:141, pages:20, score:98, ef:0, eh:1, em:0, et:0, note:'إتقان رائع للجزء الأول' }
+    ],
+    mastery: { 4:{30:{s:'mastered',sc:96,note:'متقن'},29:{s:'in_progress',sc:88,note:'قيد الحفظ'},28:{s:'needs_review',sc:78,note:'يحتاج تثبيت'}}, 5:{30:{s:'mastered',sc:97},29:{s:'mastered',sc:95},28:{s:'mastered',sc:94},27:{s:'mastered',sc:96},26:{s:'mastered',sc:98},25:{s:'in_progress',sc:90}} },
+    mistakes: [
+      { id:1, student_id:4, surah:'الملك', ref:'الآية 8', type:'لحن خفي / تجويد', note:'إظهار الغنة بمقدار حركتين', resolved:false },
+      { id:2, student_id:4, surah:'الفجر', ref:'الآيات 24-27', type:'تردد', note:'مراجعة ترتيب الأواخر', resolved:false }
+    ],
+    exams: [
+      { id:1, student_id:4, title:'اختبار جزء عمّ', scope:'الجزء 30', date:'2026-11-15', examiner:'أ. خالد الشمري', score:96, status:'passed', note:'أداء ممتاز' },
+      { id:2, student_id:4, title:'اختبار جزء تبارك', scope:'الجزء 29', date:'2027-01-12', examiner:'لجنة دار البركة', score:null, status:'scheduled', note:'مراجعة السور الأخيرة' }
+    ],
+    certs: [
+      { id:1, student_name:'محمد السالم', title:'شهادة تفوق وإتقان', ach:'إتمام حفظ ومراجعة جزء عمّ بتقدير ممتاز (96%)', date:'2026-11-16', by:'عبد السلام الدوسري', serial:'DB-1448-001' }
+    ],
+    anns: [
+      { id:1, title:'انطلاق مسابقة دار البركة الكبرى للمراجعة', body:'نبارك لطلابنا انطلاق الدورة الفصلية للمراجعة والتثبيت مع جوائز وشهادات تكريم.', prio:'important', author:'عبد السلام الدوسري', date:today }
+    ],
+    wird: { n:true, nr:false, fr:false, t:false },
+    rep: 0, repTarget: 10
+  };
+}
+
+const __memStore = {};
+function safeGet(k){ try { return window.localStorage.getItem(k); } catch (e) { return __memStore[k] || null; } }
+function safeSet(k, v){ __memStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} }
+function safeDel(k){ delete __memStore[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
+
+let DB = seedDB();
+try { const raw = safeGet(KEY); if (raw) DB = JSON.parse(raw) || seedDB(); } catch (e) { DB = seedDB(); }
+const save = () => { try { safeSet(KEY, JSON.stringify(DB)); } catch (e) {} };
+let UI = { user:null, tab:'home', sub:{}, dark:false, circleId:2, date:new Date().toISOString().slice(0,10), mapStu:4, err:{ef:0,eh:0,em:0,et:0} };
+
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isStaff = () => UI.user && (UI.user.role==='admin'||UI.user.role==='teacher');
+const isAdmin = () => UI.user && UI.user.role==='admin';
+const uName = id => (DB.users.find(u=>u.id===Number(id))||{}).full_name || '—';
+const cName = id => (DB.circles.find(c=>c.id===Number(id))||{}).name || 'بدون حلقة';
+const pName = id => (DB.plans.find(p=>p.id===Number(id))||{}).name || 'بدون خطة';
+const grade = sc => sc>=90?'ممتاز':sc>=80?'جيد جداً':sc>=70?'جيد':'إعادة';
+
+function toast(m){ const t=document.getElementById('toast'); t.innerHTML=`<div class="toast">${esc(m)}</div>`; setTimeout(()=>{t.innerHTML='';},2400); }
+function closeM(){ document.getElementById('modal').innerHTML=''; }
+function modal(title, html){
+  document.getElementById('modal').innerHTML=`<div class="sheet-bg" onclick="if(event.target===this)closeM()"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong style="font-size:16px;">${esc(title)}</strong><button class="btn btn-soft btn-xs" onclick="closeM()">✕</button></div>${html}</div></div>`;
+}
+function toggleDark(){ UI.dark=!UI.dark; document.body.classList.toggle('dark',UI.dark); render(); }
+function loginAs(un){ const u=DB.users.find(x=>x.username===un); if(!u)return; UI.user=u; UI.tab='home'; toast('مرحباً '+u.full_name); render(); }
+
+function render(){
+  const r=document.getElementById('root');
+  if(!UI.user){
+    r.innerHTML=`
+      <div class="auth-screen">
+        <div class="auth-wrap">
+          <div class="auth-brand">
+            <img src="${DB.settings.logo}" alt="دار البركة" />
+            <h1>${esc(DB.settings.center_name)}</h1>
+            <p>${esc(DB.settings.center_motto)}</p>
+            <div class="auth-verse">﴿ خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ ﴾</div>
+          </div>
+          <div class="auth-card">
+            <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;text-align:center;">بوابة الدخول — موقع دار البركة</h3>
+            <p style="margin:0 0 14px;font-size:12px;color:var(--muted);text-align:center;">يعمل مباشرة من الرابط على iPhone و Android والكمبيوتر بدون تثبيت</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('admin')"><strong style="font-size:13px;">👑 المدير العام</strong><div style="font-size:11px;color:var(--muted);">عبد السلام الدوسري</div></button>
+              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('teacher1')"><strong style="font-size:13px;">📖 معلم الحلقة</strong><div style="font-size:11px;color:var(--muted);">أ. يوسف العتيبي</div></button>
+              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('student1')"><strong style="font-size:13px;">🌟 حساب طالب</strong><div style="font-size:11px;color:var(--muted);">محمد السالم</div></button>
+              <button class="card" style="cursor:pointer;text-align:right;background:var(--surface-2);" onclick="loginAs('parent1')"><strong style="font-size:13px;">👨‍👦 ولي الأمر</strong><div style="font-size:11px;color:var(--muted);">أبو محمد السالم</div></button>
+            </div>
+          </div>
+        </div>
+        <div class="auth-foot">موقع <strong>${esc(DB.settings.center_name)}</strong> (${esc(DB.settings.center_motto)}) — إعداد وتطوير: <strong>${esc(DB.settings.creator_name)}</strong></div>
+      </div>`;
+    return;
+  }
+
+  let body='';
+  if(UI.tab==='home') body=vHome();
+  else if(UI.tab==='circles') body=vCircles();
+  else if(UI.tab==='recite') body=vRecite();
+  else if(UI.tab==='plans') body=vPlans();
+  else body=vMore();
+
+  const navItems = [
+    ['home','🏠','الرئيسية'],
+    ['circles','🕌',isStaff()?'الحلقات':'حلقتي'],
+    ['recite','📖','التسميع'],
+    ['plans','📋','الخطط'],
+    ['more','⚙️','المزيد']
+  ];
+
+  r.innerHTML=`
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="side-brand">
+          <img src="${DB.settings.logo}" alt="دار البركة" />
+          <h2>${esc(DB.settings.center_name)}</h2>
+          <p>${esc(DB.settings.center_motto)}</p>
+        </div>
+        <nav class="side-nav">
+          ${navItems.map(([k,ico,lbl])=>`<button class="side-btn ${UI.tab===k?'active':''}" onclick="UI.tab='${k}';render()"><span>${ico}</span><span>${lbl}</span></button>`).join('')}
+        </nav>
+        <div class="side-foot">إعداد وتطوير<br/><strong>${esc(DB.settings.creator_name)}</strong></div>
+      </aside>
+      <div class="main-col">
+        <header class="topbar">
+          <div class="topbar-brand">
+            <img src="${DB.settings.logo}" class="logo-sm" alt="دار البركة" />
+            <div>
+              <div style="font-size:16px;font-weight:800;line-height:1.2;">${esc(DB.settings.center_name)}</div>
+              <div style="font-size:11px;opacity:.82;">${esc(UI.user.full_name)} • ${ROLES[UI.user.role]}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="ico-btn" onclick="toggleDark()" title="تبديل المظهر">${UI.dark?'☀️':'🌙'}</button>
+            <button class="btn btn-soft btn-xs" onclick="UI.user=null;render()">خروج</button>
+          </div>
+        </header>
+        <main class="content">
+          ${body}
+          <div class="foot">موقع <strong>${esc(DB.settings.center_name)}</strong> (${esc(DB.settings.center_motto)}) — إعداد وتطوير: <strong>${esc(DB.settings.creator_name)}</strong></div>
+        </main>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      ${navItems.map(([k,ico,lbl])=>`<button class="${UI.tab===k?'active':''}" onclick="UI.tab='${k}';render()"><span style="font-size:18px;">${ico}</span>${lbl}</button>`).join('')}
+    </nav>`;
+  if(UI.tab==='plans'&&UI.sub.plans==='calc') calcKhatm();
+}
+
+function vHome(){
+  const stus=DB.users.filter(u=>u.role==='student').sort((a,b)=>b.points-a.points);
+  const done=[DB.wird.n,DB.wird.nr,DB.wird.fr,DB.wird.t].filter(Boolean).length;
+  return `
+    <div class="hero">
+      <div style="font-size:12px;color:#DFC68D;font-weight:700;">${esc(DB.settings.center_motto)}</div>
+      <div style="font-size:22px;font-weight:800;margin:2px 0;">مرحباً، ${esc(UI.user.full_name)}</div>
+      <div style="font-size:13px;opacity:.86;">${esc(DB.settings.academic_term)} • موقع دار البركة الإلكتروني لإدارة الحلقات</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="l">الحلقات القرآنية</div><div class="v">${DB.circles.length}</div></div>
+      <div class="kpi"><div class="l">الطلاب المسجلون</div><div class="v">${stus.length}</div></div>
+      <div class="kpi"><div class="l">خطط الحفظ والمراجعة</div><div class="v">${DB.plans.length}</div></div>
+      <div class="kpi"><div class="l">سجلات التسميع</div><div class="v">${DB.recitations.length}</div></div>
+    </div>
+    <div class="quick-row">
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='circles';UI.sub.circles='att';render()"><div style="font-size:18px;">📝</div><div style="font-size:12px;font-weight:700;">التحضير السريع</div></button>
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='recite';UI.sub.recite='add';render()"><div style="font-size:18px;">🎙️</div><div style="font-size:12px;font-weight:700;">رصد التسميع</div></button>
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='plans';UI.sub.plans='calc';render()"><div style="font-size:18px;">🧮</div><div style="font-size:12px;font-weight:700;">حاسبة الختم</div></button>
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='more';UI.sub.more='settings';render()"><div style="font-size:18px;">✏️</div><div style="font-size:12px;font-weight:700;">تعديل المركز</div></button>
+    </div>
+    <div class="grid-cards">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>✅ ورد اليوم التفاعلي</strong><span class="pill p-gold">${done}/4</span></div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          ${[['n','الحفظ الجديد','نصف صفحة'],['nr','المراجعة القريبة','صفحتان'],['fr','المراجعة البعيدة','5 صفحات'],['t','التلاوة والتحضير','صفحة + 15 دقيقة']].map(([k,l,s])=>`
+            <div class="wird-item ${DB.wird[k]?'done':''}" onclick="DB.wird['${k}']=!DB.wird['${k}'];save();render()">
+              <div class="chk">${DB.wird[k]?'✓':''}</div>
+              <div><div style="font-size:13px;font-weight:700;">${l}</div><div style="font-size:11px;color:var(--muted);">${s}</div></div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🏆 لوحة الشرف</strong><span class="pill p-navy">الأعلى التزاماً</span></div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          ${stus.slice(0,5).map((u,i)=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:11px;background:var(--surface-2);">
+              <div style="font-size:13px;font-weight:700;">${['🥇','🥈','🥉','4.','5.'][i]} ${esc(u.full_name)} <span style="font-weight:500;color:var(--muted);font-size:11px;">• 🔥 ${u.streak}</span></div>
+              <span class="pill p-gold">${u.points} نقطة</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function vCircles(){
+  const sub=UI.sub.circles||(isStaff()?'att':'list');
+  const stus=DB.users.filter(u=>u.role==='student');
+  const cStus=stus.filter(u=>u.circle_id===Number(UI.circleId));
+  const dayRec=DB.attendance[UI.date]||{};
+  let body='';
+  if(sub==='att'&&isStaff()){
+    body=`
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <select class="inp" style="flex:1;min-width:160px;" onchange="UI.circleId=Number(this.value);render()">${DB.circles.map(c=>`<option value="${c.id}" ${c.id===UI.circleId?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+        <input type="date" class="inp" style="flex:1;min-width:150px;" value="${UI.date}" onchange="UI.date=this.value;render()" />
+        <button class="btn btn-soft" onclick="allPresent()">✓ تحضير الجميع حاضر</button>
+      </div>
+      <div class="grid-cards">
+        ${cStus.map(st=>{ const cur=dayRec[st.id]||{status:'present',note:''}; return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong>${esc(st.full_name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(pName(st.plan_id))}</div></div>
+              <button class="btn btn-soft btn-xs" onclick="wa(${st.id})">واتساب</button>
+            </div>
+            <div style="display:flex;gap:5px;margin-top:8px;">
+              ${['present','late','absent','excused'].map(k=>`<button class="att-b ${k} ${cur.status===k?'active':''}" onclick="setAtt(${st.id},'${k}')">${ATT[k]}</button>`).join('')}
+            </div>
+            <input class="inp" style="margin-top:7px;font-size:12px;" placeholder="ملاحظة التحضير..." value="${esc(cur.note||'')}" onchange="setAttNote(${st.id},this.value)" />
+          </div>`; }).join('')}
+      </div>`;
+  } else if(sub==='users'&&isStaff()){
+    body=`
+      <div><button class="btn btn-navy" onclick="mUser(null)">+ إضافة طالب / معلم / ولي أمر</button></div>
+      <div class="grid-cards">
+        ${DB.users.map(u=>`
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(u.full_name)}</strong><span class="pill p-navy">${ROLES[u.role]}</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(cName(u.circle_id))}${u.role==='student'?' • ⭐ '+u.points+' • 🔥 '+u.streak+' يوم':''}</div>
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+              <button class="btn btn-soft btn-xs" onclick="mUser(${u.id})">✏️ تعديل</button>
+              ${u.role==='student'?`<button class="btn btn-soft btn-xs" onclick="wa(${u.id})">📲 واتساب</button>`:''}
+              ${isAdmin()&&u.id!==UI.user.id?`<button class="btn btn-del btn-xs" onclick="DB.users=DB.users.filter(x=>x.id!==${u.id});save();toast('تم الحذف');render()">🗑️ حذف</button>`:''}
+            </div>
+          </div>`).join('')}
+      </div>`;
+  } else {
+    body=`
+      ${isAdmin()?`<div><button class="btn btn-navy" onclick="mCircle(null)">+ إنشاء حلقة جديدة</button></div>`:''}
+      <div class="grid-cards">
+        ${DB.circles.map(c=>`
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>🕌 ${esc(c.name)}</strong><span class="pill p-navy">${esc(c.period)}</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">المعلم: ${esc(uName(c.teacher_id))} • ${esc(c.time)} • ${esc(c.days)}</div>
+            <div style="font-size:12px;color:var(--muted);">📍 ${esc(c.location)} • السعة: ${c.capacity}</div>
+            ${isAdmin()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mCircle(${c.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.circles=DB.circles.filter(x=>x.id!==${c.id});save();toast('تم الحذف');render()">🗑️ حذف</button></div>`:''}
+          </div>`).join('')}
+      </div>`;
+  }
+  return `<div class="seg">${isStaff()?`<button class="${sub==='att'?'active':''}" onclick="UI.sub.circles='att';render()">التحضير اليومي</button>`:''}<button class="${sub==='list'?'active':''}" onclick="UI.sub.circles='list';render()">الحلقات</button>${isStaff()?`<button class="${sub==='users'?'active':''}" onclick="UI.sub.circles='users';render()">المستخدمون (${DB.users.length})</button>`:''}</div>${body}`;
+}
+
+function vRecite(){
+  const sub=UI.sub.recite||(isStaff()?'add':'log');
+  const stus=DB.users.filter(u=>u.role==='student');
+  let body='';
+  if(sub==='add'&&isStaff()){
+    const sc=Math.max(40,100-(UI.err.ef*5+UI.err.eh*2+UI.err.em*6+UI.err.et*3));
+    body=`
+      <form class="card" onsubmit="subRec(event)" style="display:flex;flex-direction:column;gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>🎙️ رصد تسميع وتقييم جديد</strong><span class="pill p-ok" id="sc-live">${sc}% ${grade(sc)}</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <select name="student_id" class="inp">${stus.map(s=>`<option value="${s.id}">${esc(s.full_name)}</option>`).join('')}</select>
+          <select name="type" class="inp"><option value="new">حفظ جديد</option><option value="near">مراجعة قريبة</option><option value="far">مراجعة بعيدة</option><option value="tajweed">تلاوة وتجويد</option></select>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;">
+          <select name="surah_num" class="inp">${SURAHS.map(s=>`<option value="${s[0]}" ${s[0]===67?'selected':''}>${s[0]}. ${s[1]}</option>`).join('')}</select>
+          <input name="from" type="number" value="1" class="inp" placeholder="من" />
+          <input name="to" type="number" value="10" class="inp" placeholder="إلى" />
+          <input name="pages" type="number" step="0.25" value="0.5" class="inp" placeholder="ص" />
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+          ${[['ef','نسيان (-5)'],['eh','تردد (-2)'],['em','لحن (-6)'],['et','تجويد (-3)']].map(([k,l])=>`
+            <div style="background:var(--surface-2);border-radius:11px;padding:7px;text-align:center;">
+              <div style="font-size:11px;color:var(--muted);">${l}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+                <button type="button" class="btn btn-soft btn-xs" onclick="cErr('${k}',-1)">−</button>
+                <strong id="ev_${k}">${UI.err[k]}</strong>
+                <button type="button" class="btn btn-soft btn-xs" onclick="cErr('${k}',1)">+</button>
+              </div>
+            </div>`).join('')}
+        </div>
+        <textarea name="note" rows="2" class="inp" placeholder="ملاحظة المعلم للطالب وولي الأمر..."></textarea>
+        <button class="btn btn-navy" type="submit">اعتماد التسميع وإضافة النقاط</button>
+      </form>`;
+  } else if(sub==='mistakes'){
+    body=`
+      ${isStaff()?`<div><button class="btn btn-navy" onclick="mMis(null)">+ تسجيل ملاحظة / خطأ</button></div>`:''}
+      <div class="grid-cards">
+        ${DB.mistakes.map(m=>`
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>سورة ${esc(m.surah)}</strong><span class="pill ${m.resolved?'p-ok':'p-warn'}">${m.resolved?'تم التثبيت':esc(m.type)}</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(uName(m.student_id))} • ${esc(m.ref)} • ${esc(m.note)}</div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="btn btn-soft btn-xs" onclick="tMis(${m.id})">${m.resolved?'↩ إعادة':'✓ تم التثبيت'}</button>
+              ${isStaff()?`<button class="btn btn-soft btn-xs" onclick="mMis(${m.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.mistakes=DB.mistakes.filter(x=>x.id!==${m.id});save();render()">🗑️ حذف</button>`:''}
+            </div>
+          </div>`).join('')}
+      </div>`;
+  } else {
+    body=`<div class="grid-cards">${DB.recitations.map(r=>{ const m=RTYPES[r.type]||RTYPES.new; return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(uName(r.student_id))} — ${esc(r.surah_name)}</strong><span class="pill ${r.score>=90?'p-ok':'p-gold'}">${r.score}% ${grade(r.score)}</span></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;"><span class="pill ${m[1]}">${m[0]}</span><span class="pill p-navy">${r.from}-${r.to}</span><span class="pill p-inf">${r.pages} ص</span></div>
+        ${r.note?`<div style="font-size:12px;margin-top:5px;">💬 ${esc(r.note)}</div>`:''}
+        ${isStaff()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mRec(${r.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.recitations=DB.recitations.filter(x=>x.id!==${r.id});save();render()">🗑️ حذف</button></div>`:''}
+      </div>`; }).join('')}</div>`;
+  }
+  return `<div class="seg">${isStaff()?`<button class="${sub==='add'?'active':''}" onclick="UI.sub.recite='add';render()">رصد تسميع</button>`:''}<button class="${sub==='log'?'active':''}" onclick="UI.sub.recite='log';render()">السجل (${DB.recitations.length})</button><button class="${sub==='mistakes'?'active':''}" onclick="UI.sub.recite='mistakes';render()">الأخطاء (${DB.mistakes.filter(x=>!x.resolved).length})</button></div>${body}`;
+}
+
+function vPlans(){
+  const sub=UI.sub.plans||'list';
+  let body='';
+  if(sub==='calc'){
+    body=`
+      <div class="card" style="max-width:560px;display:flex;flex-direction:column;gap:9px;">
+        <strong>🧮 حاسبة خطة الختم الذكية</strong>
+        <input id="c-tot" type="number" value="604" class="inp" oninput="calcKhatm()" placeholder="عدد الصفحات" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="c-d" type="number" step="0.25" value="1" class="inp" oninput="calcKhatm()" placeholder="حفظ يومي (ص)" />
+          <input id="c-w" type="number" value="5" min="1" max="7" class="inp" oninput="calcKhatm()" placeholder="أيام/أسبوع" />
+        </div>
+        <div style="background:var(--navy-soft);border:1px solid var(--navy);border-radius:14px;padding:14px;text-align:center;">
+          <div style="font-size:12px;color:var(--muted);">المدة المتوقعة للختم</div>
+          <div id="c-out1" style="font-size:21px;font-weight:800;color:var(--navy);">—</div>
+          <div id="c-out2" style="font-size:12px;margin-top:4px;">—</div>
+        </div>
+      </div>`;
+  } else if(sub==='counter'){
+    const pct=Math.min(100,Math.round(DB.rep/DB.repTarget*100));
+    body=`
+      <div class="card" style="max-width:460px;text-align:center;">
+        <strong>🔄 عداد التكرار والتثبيت (سبحة الحفظ)</strong>
+        <div class="seg" style="margin:10px 0;">${[5,7,10,20,40].map(t=>`<button class="${DB.repTarget===t?'active':''}" onclick="DB.repTarget=${t};save();render()">${t}</button>`).join('')}</div>
+        <div class="rep-btn" onclick="DB.rep++;if(DB.rep===DB.repTarget)toast('ما شاء الله! أتممت التكرار');save();render()">
+          <div style="font-size:34px;font-weight:800;color:var(--navy);">${DB.rep}</div>
+          <div style="font-size:11px;color:var(--muted);">من ${DB.repTarget} • اضغط</div>
+        </div>
+        <div style="height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:10px 0;"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#1D3C63,#BFA262);"></div></div>
+        <button class="btn btn-soft" onclick="DB.rep=0;save();render()">تصفير العداد</button>
+      </div>`;
+  } else {
+    body=`
+      ${isStaff()?`<div><button class="btn btn-navy" onclick="mPlan(null)">+ إنشاء خطة حفظ ومراجعة مخصصة</button></div>`:''}
+      <div class="grid-cards">
+        ${DB.plans.map(p=>`
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>📋 ${esc(p.name)}</strong><span class="pill p-gold">${esc(p.category)}</span></div>
+            <div style="font-size:12px;color:var(--muted);margin:5px 0;">${esc(p.desc)}</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:8px;">
+              <div style="background:var(--surface-2);border-radius:10px;padding:6px;"><div style="font-size:10px;color:var(--muted);">حفظ جديد</div><strong>${p.n} ص</strong></div>
+              <div style="background:var(--surface-2);border-radius:10px;padding:6px;"><div style="font-size:10px;color:var(--muted);">قريبة</div><strong>${p.nr} ص</strong></div>
+              <div style="background:var(--surface-2);border-radius:10px;padding:6px;"><div style="font-size:10px;color:var(--muted);">بعيدة</div><strong>${p.fr} ص</strong></div>
+            </div>
+            ${isStaff()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mPlan(${p.id})">✏️ تعديل الخطة</button>${isAdmin()?`<button class="btn btn-del btn-xs" onclick="DB.plans=DB.plans.filter(x=>x.id!==${p.id});save();toast('تم الحذف');render()">🗑️ حذف</button>`:''}</div>`:''}
+          </div>`).join('')}
+      </div>`;
+  }
+  return `<div class="seg"><button class="${sub==='list'?'active':''}" onclick="UI.sub.plans='list';render()">الخطط (${DB.plans.length})</button><button class="${sub==='calc'?'active':''}" onclick="UI.sub.plans='calc';render()">حاسبة الختم</button><button class="${sub==='counter'?'active':''}" onclick="UI.sub.plans='counter';render()">عداد التكرار</button></div>${body}`;
+}
+
+function vMore(){
+  const sub=UI.sub.more||'map';
+  const stus=DB.users.filter(u=>u.role==='student');
+  let body='';
+  if(sub==='map'){
+    const mp=DB.mastery[UI.mapStu]||{};
+    const txt={mastered:'متقن',in_progress:'قيد الحفظ',needs_review:'مراجعة',none:'لم يبدأ'};
+    body=`
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🗺️ خريطة إتقان الأجزاء الثلاثين</strong><span class="pill p-ok">${Object.values(mp).filter(x=>x.s==='mastered').length}/30 متقن</span></div>
+        ${isStaff()?`<select class="inp" style="max-width:300px;margin-bottom:10px;" onchange="UI.mapStu=Number(this.value);render()">${stus.map(s=>`<option value="${s.id}" ${s.id===UI.mapStu?'selected':''}>${esc(s.full_name)}</option>`).join('')}</select>`:''}
+        <div class="juz-grid">${Array.from({length:30},(_,i)=>i+1).map(j=>{const m=mp[j]||{s:'none'};return `<div class="juz-c ${m.s}" onclick="${isStaff()?`mJuz(${j})`:''}"><strong>${j}</strong><div style="font-size:10px;">${txt[m.s]}</div></div>`;}).join('')}</div>
+      </div>`;
+  } else if(sub==='certs'){
+    body=`
+      ${isStaff()?`<div><button class="btn btn-gold" onclick="mCert(null)">+ إصدار شهادة جديدة</button></div>`:''}
+      <div class="grid-cards">${DB.certs.map(c=>`
+        <div class="cert">
+          <img src="${DB.settings.logo}" style="width:52px;height:52px;object-fit:contain;background:#fff;padding:3px;border-radius:11px;margin-bottom:4px;" />
+          <div style="font-size:12px;color:#8A6F32;font-weight:700;">${esc(DB.settings.center_name)} — ${esc(DB.settings.center_motto)}</div>
+          <div style="font-size:20px;font-weight:800;color:#1D3C63;margin:4px 0;">${esc(c.title)}</div>
+          <div style="font-size:18px;font-weight:800;color:#8A6F32;">${esc(c.student_name)}</div>
+          <div style="font-size:13px;margin:6px 0;">${esc(c.ach)}</div>
+          <div style="font-size:11px;color:#5A6B82;border-top:1px solid rgba(191,162,98,.4);padding-top:8px;margin-top:8px;">${esc(c.date)} • ${esc(c.serial)} • اعتماد: <strong>${esc(c.by)}</strong></div>
+          <div class="no-print" style="display:flex;gap:6px;justify-content:center;margin-top:10px;">
+            <button class="btn btn-soft btn-xs" onclick="window.print()">🖨️ طباعة / PDF</button>
+            ${isStaff()?`<button class="btn btn-soft btn-xs" onclick="mCert(${c.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.certs=DB.certs.filter(x=>x.id!==${c.id});save();render()">🗑️ حذف</button>`:''}
+          </div>
+        </div>`).join('')}</div>`;
+  } else if(sub==='settings'){
+    body=`
+      <div class="grid-cards">
+        ${isAdmin()?`
+          <form class="card" onsubmit="sSet(event)" style="display:flex;flex-direction:column;gap:8px;">
+            <strong>🏛️ تعديل هوية وشعار موقع دار البركة</strong>
+            <input name="center_name" class="inp" value="${esc(DB.settings.center_name)}" placeholder="اسم المركز" />
+            <input name="center_motto" class="inp" value="${esc(DB.settings.center_motto)}" placeholder="الشعار اللفظي" />
+            <input name="creator_name" class="inp" value="${esc(DB.settings.creator_name)}" placeholder="اسم المنشئ" />
+            <input name="academic_term" class="inp" value="${esc(DB.settings.academic_term)}" placeholder="الفصل الدراسي" />
+            <label style="font-size:12px;color:var(--muted);">تغيير صورة الشعار:</label>
+            <input type="file" accept="image/*" class="inp" onchange="upLogo(this)" />
+            <button class="btn btn-navy" type="submit">حفظ التعديلات</button>
+          </form>`:''}
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong>🌐 مشاركة الموقع على رابط</strong>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">
+            يفتح الموقع مباشرة من الرابط على <strong>iPhone 14 Pro (Safari)</strong> و<strong>Android (Chrome)</strong> و<strong>الكمبيوتر</strong> بدون الحاجة لتحميل تطبيق.
+          </div>
+          <button class="btn btn-soft" onclick="toggleDark()">${UI.dark?'☀️ التبديل للوضع النهاري':'🌙 التبديل للوضع الليلي'}</button>
+          <button class="btn btn-soft" onclick="safeDel('${KEY}');DB=seedDB();toast('تمت استعادة البيانات الافتراضية');render()">🔄 استعادة البيانات الافتراضية</button>
+        </div>
+      </div>`;
+  } else {
+    body=`
+      ${isStaff()?`<div><button class="btn btn-navy" onclick="mAnn(null)">+ نشر تعميم جديد</button></div>`:''}
+      <div class="grid-cards">${DB.anns.map(a=>`
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(a.title)}</strong><span class="pill ${a.prio==='important'?'p-err':'p-navy'}">${a.prio==='important'?'هام':'عام'}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(a.body)}</div>
+          ${isStaff()?`<div style="display:flex;gap:6px;margin-top:8px;"><button class="btn btn-soft btn-xs" onclick="mAnn(${a.id})">✏️ تعديل</button><button class="btn btn-del btn-xs" onclick="DB.anns=DB.anns.filter(x=>x.id!==${a.id});save();render()">🗑️ حذف</button></div>`:''}
+        </div>`).join('')}</div>`;
+  }
+  return `<div class="seg"><button class="${sub==='map'?'active':''}" onclick="UI.sub.more='map';render()">الخريطة</button><button class="${sub==='certs'?'active':''}" onclick="UI.sub.more='certs';render()">الشهادات</button><button class="${sub==='ann'?'active':''}" onclick="UI.sub.more='ann';render()">التعميمات</button><button class="${sub==='settings'?'active':''}" onclick="UI.sub.more='settings';render()">الإعدادات</button></div>${body}`;
+}
+
+function setAtt(id,status){DB.attendance[UI.date]=DB.attendance[UI.date]||{};DB.attendance[UI.date][id]={...(DB.attendance[UI.date][id]||{}),status};save();render();}
+function setAttNote(id,note){DB.attendance[UI.date]=DB.attendance[UI.date]||{};DB.attendance[UI.date][id]={...(DB.attendance[UI.date][id]||{status:'present'}),note};save();}
+function allPresent(){DB.attendance[UI.date]=DB.attendance[UI.date]||{};DB.users.filter(u=>u.role==='student'&&u.circle_id===UI.circleId).forEach(s=>{DB.attendance[UI.date][s.id]={status:'present',note:''};});save();toast('تم تحضير الجميع');render();}
+function wa(id){const s=DB.users.find(u=>u.id===id);const t=`تقرير متابعة من ${DB.settings.center_name}\nالطالب: ${s.full_name}\nالحلقة: ${cName(s.circle_id)}\nالخطة: ${pName(s.plan_id)}\nالنقاط: ${s.points} | الالتزام: ${s.streak} يوم\n${DB.settings.center_motto}\nإعداد: ${DB.settings.creator_name}`;modal('تقرير واتساب جاهز',`<textarea class="inp" rows="6">${esc(t)}</textarea><button class="btn btn-navy" style="width:100%;margin-top:8px;" onclick="navigator.clipboard?.writeText(this.previousElementSibling.value);toast('تم نسخ التقرير')">نسخ الرسالة</button>`);}
+function cErr(k,d){UI.err[k]=Math.max(0,UI.err[k]+d);document.getElementById('ev_'+k).textContent=UI.err[k];const sc=Math.max(40,100-(UI.err.ef*5+UI.err.eh*2+UI.err.em*6+UI.err.et*3));document.getElementById('sc-live').textContent=sc+'% '+grade(sc);}
+function subRec(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const s=SURAHS.find(x=>x[0]===Number(f.surah_num));const sc=Math.max(40,100-(UI.err.ef*5+UI.err.eh*2+UI.err.em*6+UI.err.et*3));DB.recitations.unshift({id:Date.now(),student_id:Number(f.student_id),date:UI.date,type:f.type,surah_num:Number(f.surah_num),surah_name:s[1],from:Number(f.from),to:Number(f.to),pages:Number(f.pages),score:sc,...UI.err,note:f.note});const st=DB.users.find(u=>u.id===Number(f.student_id));if(st){st.points+=25;st.streak++;}UI.err={ef:0,eh:0,em:0,et:0};UI.sub.recite='log';save();toast('تم اعتماد التسميع (+25 نقطة)');render();}
+function calcKhatm(){const t=Math.max(1,Number(document.getElementById('c-tot')?.value)||604),d=Math.max(0.25,Number(document.getElementById('c-d')?.value)||1),w=Math.min(7,Math.max(1,Number(document.getElementById('c-w')?.value)||5));const st=Math.ceil(t/d),cal=Math.ceil(st/w*7),dt=new Date(Date.now()+cal*86400000).toISOString().slice(0,10);if(document.getElementById('c-out1')){document.getElementById('c-out1').textContent=`${st} يوم دراسة (${(cal/30).toFixed(1)} شهر)`;document.getElementById('c-out2').textContent=`تاريخ الختم المتوقع: ${dt}`;}}
+function mUser(id){const u=id?DB.users.find(x=>x.id===id):null;modal(u?'تعديل المستخدم':'إضافة مستخدم',`<form onsubmit="sUser(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="full_name" class="inp" value="${esc(u?.full_name||'')}" placeholder="الاسم الكامل" required /><select name="role" class="inp">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u?.role===k?'selected':''}>${v}</option>`).join('')}</select><select name="circle_id" class="inp">${DB.circles.map(c=>`<option value="${c.id}" ${u?.circle_id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><select name="plan_id" class="inp">${DB.plans.map(p=>`<option value="${p.id}" ${u?.plan_id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input name="points" type="number" class="inp" value="${u?.points||0}" placeholder="النقاط" /><input name="streak" type="number" class="inp" value="${u?.streak||0}" placeholder="الالتزام" /></div><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+function sUser(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.users.find(x=>x.id===id),{full_name:f.full_name,role:f.role,circle_id:Number(f.circle_id),plan_id:Number(f.plan_id),points:Number(f.points),streak:Number(f.streak)});else DB.users.push({id:Date.now(),username:'u'+Date.now(),full_name:f.full_name,role:f.role,circle_id:Number(f.circle_id),plan_id:Number(f.plan_id),points:Number(f.points),streak:Number(f.streak)});save();closeM();toast('تم الحفظ');render();}
+function mCircle(id){const c=id?DB.circles.find(x=>x.id===id):null;modal(c?'تعديل الحلقة':'إنشاء حلقة',`<form onsubmit="sCircle(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="name" class="inp" value="${esc(c?.name||'')}" placeholder="اسم الحلقة" required /><select name="period" class="inp">${['الفجر','الظهر','العصر','المغرب','العشاء'].map(p=>`<option ${c?.period===p?'selected':''}>${p}</option>`).join('')}</select><input name="time" class="inp" value="${esc(c?.time||'04:00 م - 05:30 م')}" /><input name="location" class="inp" value="${esc(c?.location||'المسجد الرئيسي')}" /><input name="capacity" type="number" class="inp" value="${c?.capacity||20}" /><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+function sCircle(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.circles.find(x=>x.id===id),{...f,capacity:Number(f.capacity)});else DB.circles.push({id:Date.now(),...f,capacity:Number(f.capacity),days:'الأحد - الخميس',teacher_id:2,plan_id:1});save();closeM();toast('تم الحفظ');render();}
+function mPlan(id){const p=id?DB.plans.find(x=>x.id===id):null;modal(p?'تعديل الخطة':'خطة جديدة',`<form onsubmit="sPlan(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="name" class="inp" value="${esc(p?.name||'')}" placeholder="اسم الخطة" required /><input name="category" class="inp" value="${esc(p?.category||'مخصصة')}" /><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><input name="n" type="number" step="0.25" class="inp" value="${p?.n??1}" /><input name="nr" type="number" step="0.5" class="inp" value="${p?.nr??3}" /><input name="fr" type="number" step="0.5" class="inp" value="${p?.fr??6}" /></div><textarea name="desc" rows="2" class="inp">${esc(p?.desc||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+function sPlan(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const d={name:f.name,category:f.category,n:Number(f.n),nr:Number(f.nr),fr:Number(f.fr),desc:f.desc,t:1,prep:15,dpw:5};if(id)Object.assign(DB.plans.find(x=>x.id===id),d);else DB.plans.push({id:Date.now(),...d});save();closeM();toast('تم الحفظ');render();}
+function mRec(id){const r=DB.recitations.find(x=>x.id===id);modal('تعديل التسميع',`<form onsubmit="sRec(event,${id})" style="display:flex;flex-direction:column;gap:8px;"><select name="surah_num" class="inp">${SURAHS.map(s=>`<option value="${s[0]}" ${s[0]===r.surah_num?'selected':''}>${s[1]}</option>`).join('')}</select><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><input name="from" type="number" class="inp" value="${r.from}" /><input name="to" type="number" class="inp" value="${r.to}" /><input name="score" type="number" class="inp" value="${r.score}" /></div><textarea name="note" rows="2" class="inp">${esc(r.note||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+function sRec(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const r=DB.recitations.find(x=>x.id===id);const s=SURAHS.find(x=>x[0]===Number(f.surah_num));Object.assign(r,{surah_num:Number(f.surah_num),surah_name:s[1],from:Number(f.from),to:Number(f.to),score:Number(f.score),note:f.note});save();closeM();toast('تم التعديل');render();}
+function mMis(id){const m=id?DB.mistakes.find(x=>x.id===id):null;modal(m?'تعديل الملاحظة':'ملاحظة جديدة',`<form onsubmit="sMis(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="surah" class="inp" value="${esc(m?.surah||'الملك')}" required /><input name="ref" class="inp" value="${esc(m?.ref||'')}" placeholder="الآية" /><input name="type" class="inp" value="${esc(m?.type||'تردد')}" /><textarea name="note" rows="2" class="inp">${esc(m?.note||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+function sMis(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.mistakes.find(x=>x.id===id),f);else DB.mistakes.unshift({id:Date.now(),student_id:UI.mapStu,resolved:false,...f});save();closeM();toast('تم الحفظ');render();}
+function tMis(id){const m=DB.mistakes.find(x=>x.id===id);m.resolved=!m.resolved;save();render();}
+function mJuz(j){const m=(DB.mastery[UI.mapStu]||{})[j]||{s:'none',sc:90,note:''};modal(`تعديل الجزء ${j}`,`<form onsubmit="sJuz(event,${j})" style="display:flex;flex-direction:column;gap:8px;"><select name="s" class="inp"><option value="none" ${m.s==='none'?'selected':''}>لم يبدأ</option><option value="in_progress" ${m.s==='in_progress'?'selected':''}>قيد الحفظ</option><option value="needs_review" ${m.s==='needs_review'?'selected':''}>يحتاج مراجعة</option><option value="mastered" ${m.s==='mastered'?'selected':''}>متقن</option></select><input name="sc" type="number" class="inp" value="${m.sc||95}" /><input name="note" class="inp" value="${esc(m.note||'')}" placeholder="ملاحظة" /><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+function sJuz(e,j){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());DB.mastery[UI.mapStu]=DB.mastery[UI.mapStu]||{};DB.mastery[UI.mapStu][j]={s:f.s,sc:Number(f.sc),note:f.note};save();closeM();toast(`تم تحديث الجزء ${j}`);render();}
+function mCert(id){const c=id?DB.certs.find(x=>x.id===id):null;modal(c?'تعديل الشهادة':'إصدار شهادة',`<form onsubmit="sCert(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="student_name" class="inp" value="${esc(c?.student_name||'محمد السالم')}" required /><input name="title" class="inp" value="${esc(c?.title||'شهادة تفوق وإتقان')}" required /><textarea name="ach" rows="2" class="inp" required>${esc(c?.ach||'')}</textarea><input name="by" class="inp" value="${esc(c?.by||DB.settings.creator_name)}" /><button class="btn btn-gold" type="submit">حفظ</button></form>`);}
+function sCert(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.certs.find(x=>x.id===id),f);else DB.certs.unshift({id:Date.now(),...f,date:new Date().toISOString().slice(0,10),serial:'DB-1448-'+String(Date.now()).slice(-3)});save();closeM();toast('تم الحفظ');render();}
+function mAnn(id){const a=id?DB.anns.find(x=>x.id===id):null;modal(a?'تعديل التعميم':'تعميم جديد',`<form onsubmit="sAnn(event,${id||0})" style="display:flex;flex-direction:column;gap:8px;"><input name="title" class="inp" value="${esc(a?.title||'')}" required /><select name="prio" class="inp"><option value="normal" ${a?.prio==='normal'?'selected':''}>عادي</option><option value="important" ${a?.prio==='important'?'selected':''}>هام</option></select><textarea name="body" rows="3" class="inp" required>${esc(a?.body||'')}</textarea><button class="btn btn-navy" type="submit">حفظ</button></form>`);}
+function sAnn(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.anns.find(x=>x.id===id),f);else DB.anns.unshift({id:Date.now(),...f,author:UI.user.full_name,date:new Date().toISOString().slice(0,10)});save();closeM();toast('تم الحفظ');render();}
+function sSet(e){e.preventDefault();Object.assign(DB.settings,Object.fromEntries(new FormData(e.target).entries()));save();toast('تم حفظ الإعدادات');render();}
+function upLogo(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{DB.settings.logo=r.result;save();toast('تم تحديث الشعار!');render();};r.readAsDataURL(f);}
+
+render();
+</script>
+</body>
+</html>
