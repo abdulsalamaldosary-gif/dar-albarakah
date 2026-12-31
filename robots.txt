@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulsalamaldosary-gif.github.io/dar-albarakah/sitemap.xml
