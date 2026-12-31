@@ -173,6 +173,11 @@ db.exec(`
     circle_id INTEGER,
     att_date TEXT NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('present','late','absent','excused')),
+    in_time TEXT DEFAULT '',
+    out_time TEXT DEFAULT '',
+    excuse_reason TEXT DEFAULT '',
+    excuse_by TEXT DEFAULT '',
+    excuse_at TEXT DEFAULT '',
     note TEXT DEFAULT '',
     recorded_by INTEGER,
     UNIQUE(student_id, att_date),
@@ -1041,6 +1046,67 @@ async function handleAPI(req, res, url) {
         }
       }
       return sendJSON(res, 200, { ok: true, count: entries.length });
+    }
+
+    // SMART GATE: Check-in / Check-out (exact HH:MM:SS) & Parent Excuse
+    if (method === 'POST' && p === '/api/gate/checkin') {
+      if (!requireRole(user, ['admin', 'teacher'], res)) return;
+      const b = await readBody(req);
+      const sid = Number(b.student_id);
+      if (!sid) return sendJSON(res, 400, { error: 'يرجى تحديد الطالب' });
+      const date = b.date || todayISO();
+      const now = new Date();
+      const t = b.in_time || `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+      const shiftStart = (getSettingsMap().shift_start || '16:00').split(':').map(Number);
+      const grace = Number(getSettingsMap().grace_minutes || 10) * 60;
+      const [h, m, s] = t.split(':').map(Number);
+      const diff = (h * 3600 + (m || 0) * 60 + (s || 0)) - (shiftStart[0] * 3600 + (shiftStart[1] || 0) * 60);
+      const status = b.status || (diff > grace ? 'late' : 'present');
+      const note = b.note ?? (diff > grace ? `تأخر ${Math.ceil(diff / 60)} دقيقة تلقائياً` : 'حضور في الموعد');
+      const st = db.prepare('SELECT circle_id FROM users WHERE id = ?').get(sid);
+      db.prepare(`
+        INSERT INTO attendance (student_id, circle_id, att_date, status, in_time, note, recorded_by)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(student_id, att_date) DO UPDATE SET status=excluded.status, in_time=excluded.in_time, note=excluded.note, excuse_reason='', recorded_by=excluded.recorded_by
+      `).run(sid, st?.circle_id || null, date, status, t, note, user.id);
+      return sendJSON(res, 200, { ok: true, record: db.prepare('SELECT * FROM attendance WHERE student_id = ? AND att_date = ?').get(sid, date) });
+    }
+
+    if (method === 'POST' && p === '/api/gate/checkout') {
+      if (!requireRole(user, ['admin', 'teacher'], res)) return;
+      const b = await readBody(req);
+      const sid = Number(b.student_id);
+      if (!sid) return sendJSON(res, 400, { error: 'يرجى تحديد الطالب' });
+      const date = b.date || todayISO();
+      const now = new Date();
+      const t = b.out_time || `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+      const cur = db.prepare('SELECT * FROM attendance WHERE student_id = ? AND att_date = ?').get(sid, date);
+      if (!cur) {
+        const st = db.prepare('SELECT circle_id FROM users WHERE id = ?').get(sid);
+        db.prepare('INSERT INTO attendance (student_id, circle_id, att_date, status, in_time, out_time, recorded_by) VALUES (?, ?, ?, ?, ?, ?, ?)').run(sid, st?.circle_id || null, date, 'present', '16:00:00', t, user.id);
+      } else {
+        db.prepare('UPDATE attendance SET out_time = ?, recorded_by = ? WHERE student_id = ? AND att_date = ?').run(t, user.id, sid, date);
+      }
+      return sendJSON(res, 200, { ok: true, record: db.prepare('SELECT * FROM attendance WHERE student_id = ? AND att_date = ?').get(sid, date) });
+    }
+
+    if (method === 'POST' && p === '/api/gate/excuse') {
+      const b = await readBody(req);
+      const sid = user.role === 'parent' ? Number(user.child_id) : Number(b.student_id);
+      if (!sid) return sendJSON(res, 400, { error: 'لم يتم ربط حساب طالب بولي الأمر' });
+      if (user.role === 'student') return sendJSON(res, 403, { error: 'الاستئذان متاح لولي الأمر أو إدارة المركز فقط' });
+      const date = b.date || todayISO();
+      const reason = String(b.reason || '').trim();
+      if (!reason) return sendJSON(res, 400, { error: 'يرجى كتابة سبب الاستئذان' });
+      const now = new Date();
+      const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+      const st = db.prepare('SELECT circle_id FROM users WHERE id = ?').get(sid);
+      db.prepare(`
+        INSERT INTO attendance (student_id, circle_id, att_date, status, excuse_reason, excuse_by, excuse_at, recorded_by)
+        VALUES (?, ?, ?, 'excused', ?, ?, ?, ?)
+        ON CONFLICT(student_id, att_date) DO UPDATE SET status='excused', excuse_reason=excluded.excuse_reason, excuse_by=excluded.excuse_by, excuse_at=excluded.excuse_at
+      `).run(sid, st?.circle_id || null, date, reason, user.full_name, t, user.id);
+      return sendJSON(res, 200, { ok: true, record: db.prepare('SELECT * FROM attendance WHERE student_id = ? AND att_date = ?').get(sid, date) });
     }
 
     // RECITATIONS

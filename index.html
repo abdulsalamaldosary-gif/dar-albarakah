@@ -260,6 +260,56 @@
     .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0 2px; }
     .foot strong { color: var(--navy); }
     body.dark .foot strong { color: var(--gold-light); }
+    .gate-hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 68%, #275080 100%);
+      color: #FFF; border-radius: 20px; padding: 18px;
+      border: 1px solid rgba(223,198,141,.42);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .live-clock-box {
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(223,198,141,.45);
+      border-radius: 16px; padding: 10px 18px; text-align: center; min-width: 176px;
+    }
+    .live-clock {
+      font-size: 26px; font-weight: 800; letter-spacing: 1px;
+      font-variant-numeric: tabular-nums; color: #FFF; direction: ltr;
+    }
+    .time-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 9px;
+    }
+    .time-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 7px 6px; text-align: center;
+    }
+    .time-box .tl { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .time-box .tv { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; direction: ltr; margin-top: 2px; color: var(--text); }
+    .time-box.in .tv { color: var(--ok); }
+    .time-box.out .tv { color: var(--inf); }
+    .time-box.dur .tv { color: var(--navy); }
+    body.dark .time-box.dur .tv { color: var(--gold-light); }
+    .parent-time-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin: 12px 0; }
+    @media (min-width: 560px) { .parent-time-grid { grid-template-columns: repeat(3, 1fr); } }
+    .p-time-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; text-align: center;
+    }
+    .p-time-card .big-t { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; direction: ltr; margin: 4px 0 2px; }
+    .excuse-chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-family: var(--font); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .excuse-chip:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .excuse-note-box {
+      background: var(--warn-bg); border: 1px solid rgba(180,83,9,.28); color: var(--warn);
+      border-radius: 11px; padding: 8px 10px; font-size: 12px; font-weight: 600; margin-top: 8px;
+    }
+    .btn-in { background: #15803D; color: #FFF; }
+    .btn-out { background: #1D4ED8; color: #FFF; }
+    .pulse-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
+      margin-left: 5px; box-shadow: 0 0 0 4px rgba(34,197,94,.22);
+    }
     @media print { .sidebar, .topbar, .bottom-nav, .no-print { display: none !important; } .shell { display: block; } .content { padding: 0; } }
   </style>
 </head>
@@ -314,6 +364,9 @@ function seedDB() {
       show_counter:true,
       show_exams:true,
       show_certs:true,
+      shift_start:'16:00',
+      shift_end:'19:00',
+      grace_minutes:10,
       logo: DEFAULT_LOGO
     },
     wird_items: [
@@ -334,9 +387,9 @@ function seedDB() {
     ],
     circles: [
       { id:1, name:'حلقة الفجر المباركة', level:'متقدم', period:'الفجر', time:'05:15 ص - 06:30 ص', days:'الأحد - الخميس', location:'المسجد الرئيسي', teacher_id:2, capacity:15, plan_id:4, link:'https://meet.google.com/dar-fajr' },
-      { id:2, name:'حلقة الإمام عاصم', level:'متوسط', period:'العصر', time:'04:00 م - 05:30 م', days:'الأحد - الخميس', location:'الجناح الشرقي - قاعة 2', teacher_id:2, capacity:20, plan_id:1, link:'https://meet.google.com/dar-asim' },
-      { id:3, name:'حلقة براعم الإتقان', level:'تأسيسي / صغار', period:'المغرب', time:'06:00 م - 07:15 م', days:'الأحد - الخميس', location:'قاعة البراعم', teacher_id:3, capacity:18, plan_id:6, link:'' },
-      { id:4, name:'حلقة المراجعة الكبرى', level:'خاتمون', period:'العشاء', time:'08:00 م - 09:15 م', days:'السبت - الأربعاء', location:'مكتبة دار البركة', teacher_id:3, capacity:12, plan_id:5, link:'' }
+      { id:2, name:'حلقة الإمام عاصم', level:'متوسط', period:'العصر', time:'04:00 م - 07:00 م', days:'الأحد - الخميس', location:'الجناح الشرقي - قاعة 2', teacher_id:2, capacity:20, plan_id:1, link:'https://meet.google.com/dar-asim' },
+      { id:3, name:'حلقة براعم الإتقان', level:'تأسيسي / صغار', period:'المغرب', time:'04:00 م - 07:00 م', days:'الأحد - الخميس', location:'قاعة البراعم', teacher_id:3, capacity:18, plan_id:6, link:'' },
+      { id:4, name:'حلقة المراجعة الكبرى', level:'خاتمون', period:'العشاء', time:'04:00 م - 07:00 م', days:'السبت - الأربعاء', location:'مكتبة دار البركة', teacher_id:3, capacity:12, plan_id:5, link:'' }
     ],
     plans: [
       { id:1, name:'خطة التثبيت الكلاسيكية', category:'متوازن', desc:'نصف صفحة حفظ جديد مع صفحتين مراجعة قريبة و5 صفحات مراجعة بعيدة.', n:0.5, nr:2, fr:5, t:1, prep:15, dpw:5 },
@@ -347,7 +400,14 @@ function seedDB() {
       { id:6, name:'خطة براعم الإتقان', category:'للصغار', desc:'5 آيات حفظ جديد مع تكرار ممتع ومراجعة مبسطة لجزء عمّ وتبارك.', n:0.25, nr:0.5, fr:1, t:0.5, prep:10, dpw:4 },
       { id:7, name:'خطة الموظفين والجامعيين', category:'مرن', desc:'ثلث صفحة حفظ جديد و3 صفحات مراجعة 4 أيام أسبوعياً.', n:0.35, nr:3, fr:3, t:1, prep:12, dpw:4 }
     ],
-    attendance: { [today]: { 4:{status:'present',note:''}, 5:{status:'present',note:''}, 6:{status:'present',note:''}, 7:{status:'present',note:''} } },
+    attendance: {
+      [today]: {
+        4:{ status:'present', in_time:'16:02:17', out_time:'18:57:42', note:'حضور مبكر وممتاز', excuse_reason:'', excuse_by:'', excuse_at:'' },
+        5:{ status:'present', in_time:'16:05:31', out_time:'', note:'متواجد داخل المركز الآن', excuse_reason:'', excuse_by:'', excuse_at:'' },
+        6:{ status:'excused', in_time:'', out_time:'', note:'', excuse_reason:'موعد طبي بإذن ولي الأمر', excuse_by:'ولي الأمر', excuse_at:'15:20:11' },
+        7:{ status:'late', in_time:'16:18:45', out_time:'18:59:10', note:'تأخر 18 دقيقة', excuse_reason:'', excuse_by:'', excuse_at:'' }
+      }
+    },
     recitations: [
       { id:1, student_id:4, date:today, type:'new', surah_num:67, surah_name:'الملك', from:1, to:14, pages:1, score:96, ef:0, eh:1, em:0, et:1, note:'أداء متقن ما شاء الله' },
       { id:2, student_id:5, date:today, type:'new', surah_num:36, surah_name:'يس', from:1, to:27, pages:2, score:99, ef:0, eh:0, em:0, et:0, note:'حفظ متين وتجويد ممتاز' },
@@ -381,11 +441,71 @@ let DB = seedDB();
 try { const raw = lsGet(KEY); if (raw) DB = Object.assign(seedDB(), JSON.parse(raw)); } catch {}
 const save = () => { try { lsSet(KEY, JSON.stringify(DB)); } catch {} };
 
-let UI = { user:null, authMode:'login', authErr:'', showPw:false, tab:'home', sub:{}, dark:false, circleId:2, date:new Date().toISOString().slice(0,10), mapStu:4, err:{ef:0,eh:0,em:0,et:0} };
+let UI = { user:null, authMode:'login', authErr:'', showPw:false, tab:'home', sub:{}, dark:false, circleId:2, date:new Date().toISOString().slice(0,10), gateFilter:'all', gateSearch:'', mapStu:4, err:{ef:0,eh:0,em:0,et:0} };
 try {
   const sid = Number(lsGet(SESSION_KEY) || 0);
   if (sid) UI.user = DB.users.find(u => u.id === sid) || null;
 } catch {}
+
+// ─── Precise Clock & Shift Helpers (HH:MM:SS) ───
+function pad2(n){ return String(n).padStart(2,'0'); }
+function nowHMS(){ const d=new Date(); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`; }
+function fmtTimeAR(hms){
+  if (!hms) return '—';
+  const parts = String(hms).split(':').map(Number);
+  if (parts.length < 2 || isNaN(parts[0])) return hms;
+  let h = parts[0], m = parts[1]||0, s = parts[2]||0;
+  const ap = h >= 12 ? 'م' : 'ص';
+  const h12 = h % 12 || 12;
+  return `${pad2(h12)}:${pad2(m)}:${pad2(s)} ${ap}`;
+}
+function hmsToSec(hms){
+  if (!hms) return null;
+  const p = String(hms).split(':').map(Number);
+  if (p.length < 2 || isNaN(p[0])) return null;
+  return p[0]*3600 + (p[1]||0)*60 + (p[2]||0);
+}
+function fmtDurSec(sec){
+  if (sec === null || sec < 0 || isNaN(sec)) return '—';
+  const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = Math.floor(sec%60);
+  if (h > 0) return `${h} س ${m} د ${s} ث`;
+  if (m > 0) return `${m} د ${s} ث`;
+  return `${s} ث`;
+}
+function shiftInfo(){
+  const st = DB.settings.shift_start || '16:00';
+  const en = DB.settings.shift_end || '19:00';
+  const ns = hmsToSec(nowHMS());
+  const ss = hmsToSec(st + ':00');
+  const es = hmsToSec(en + ':00');
+  if (ns < ss) return { cls:'p-inf', label:`يبدأ الدوام ${fmtTimeAR(st+':00').replace(':00 ',' ')}` };
+  if (ns <= es) return { cls:'p-ok', label:`الدوام جاري الآن (${fmtTimeAR(st+':00').replace(':00 ',' ')} - ${fmtTimeAR(en+':00').replace(':00 ',' ')})` };
+  return { cls:'p-gold', label:`انتهى الدوام الرسمي (${fmtTimeAR(en+':00').replace(':00 ',' ')})` };
+}
+function calcAutoEntry(hms){
+  const st = (DB.settings.shift_start || '16:00') + ':00';
+  const grace = Number(DB.settings.grace_minutes ?? 10) * 60;
+  const diff = hmsToSec(hms) - hmsToSec(st);
+  if (diff > grace) {
+    const mins = Math.ceil(diff / 60);
+    return { status:'late', note:`تأخر ${mins} دقيقة تلقائياً عن ${fmtTimeAR(st).replace(':00 ',' ')}` };
+  }
+  return { status:'present', note:'حضور في الموعد ✓' };
+}
+function tickGateClock(){
+  const c = document.getElementById('live-clock');
+  if (c) c.textContent = fmtTimeAR(nowHMS());
+  const sp = document.getElementById('shift-pill');
+  if (sp) { const info = shiftInfo(); sp.className = 'pill ' + info.cls; sp.textContent = info.label; }
+  const nowS = hmsToSec(nowHMS());
+  if (typeof document.querySelectorAll === 'function') {
+    document.querySelectorAll('[data-live-in]').forEach(el => {
+      const inS = hmsToSec(el.getAttribute('data-live-in'));
+      if (inS !== null) el.textContent = fmtDurSec(Math.max(0, nowS - inS));
+    });
+  }
+}
+if (typeof setInterval === 'function') setInterval(tickGateClock, 1000);
 
 const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isStaff = () => UI.user && (UI.user.role==='admin'||UI.user.role==='teacher');
@@ -433,7 +553,7 @@ function doLogin(e){
     render();
     return;
   }
-  UI.user = u; UI.authErr = ''; UI.tab = 'home';
+  UI.user = u; UI.authErr = ''; UI.tab = u.role === 'parent' ? 'gate' : 'home';
   lsSet(SESSION_KEY, String(u.id));
   toast('مرحباً ' + u.full_name);
   render();
@@ -536,6 +656,7 @@ function render(){
 
   let body='';
   if(UI.tab==='home') body=vHome();
+  else if(UI.tab==='gate') body=vGate();
   else if(UI.tab==='circles') body=vCircles();
   else if(UI.tab==='recite') body=vRecite();
   else if(UI.tab==='plans') body=vPlans();
@@ -543,6 +664,7 @@ function render(){
 
   const navItems = [
     ['home','🏠','الرئيسية'],
+    ['gate','🚪','البوابة'],
     ['circles','🕌',isStaff()?'الحلقات':'حلقتي'],
     ['recite','📖','التسميع'],
     ['plans','📋','الخطط'],
@@ -591,11 +713,24 @@ function render(){
 function vHome(){
   const stus=DB.users.filter(u=>u.role==='student').sort((a,b)=>b.points-a.points);
   const done=DB.wird_items.filter(w=>w.done).length;
+  const dayRec = DB.attendance[UI.date] || {};
+  const insideCount = stus.filter(s => dayRec[s.id]?.in_time && !dayRec[s.id]?.out_time).length;
+  const excusedCount = stus.filter(s => dayRec[s.id]?.status === 'excused').length;
+  const sInfo = shiftInfo();
   return `
     <div class="hero">
       <div style="font-size:12px;color:var(--gold-light);font-weight:700;">${esc(DB.settings.center_motto)}</div>
       <div style="font-size:22px;font-weight:800;margin:2px 0;">مرحباً، ${esc(UI.user.full_name)}</div>
       <div style="font-size:13px;opacity:.88;">${esc(DB.settings.welcome_note)} • ${esc(DB.settings.academic_term)}</div>
+    </div>
+    <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-color:var(--gold);background:var(--gold-soft);">
+      <div>
+        <div style="font-size:15px;font-weight:800;color:var(--navy);">🚪 بوابة الحضور والانصراف اليومي (بالدقيقة والثانية)</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+          ${esc(sInfo.label)} • داخل المركز الآن: <strong>${insideCount}</strong> • مستأذن: <strong>${excusedCount}</strong>
+        </div>
+      </div>
+      <button class="btn btn-navy" onclick="UI.tab='gate';render()">فتح البوابة الآن ←</button>
     </div>
     <div class="kpi-row">
       <div class="kpi"><div class="l">الحلقات القرآنية</div><div class="v">${DB.circles.length}</div></div>
@@ -604,7 +739,7 @@ function vHome(){
       <div class="kpi"><div class="l">سجلات التسميع</div><div class="v">${DB.recitations.length}</div></div>
     </div>
     <div class="quick-row">
-      ${isStaff()?`<button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='circles';UI.sub.circles='att';render()"><div style="font-size:18px;">📝</div><div style="font-size:12px;font-weight:700;">التحضير</div></button>`:`<button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='plans';UI.sub.plans='counter';render()"><div style="font-size:18px;">🔄</div><div style="font-size:12px;font-weight:700;">التكرار</div></button>`}
+      <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='gate';render()"><div style="font-size:18px;">🚪</div><div style="font-size:12px;font-weight:700;">الحضور اليومي</div></button>
       <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='recite';UI.sub.recite='${isStaff()?'add':'log'}';render()"><div style="font-size:18px;">🎙️</div><div style="font-size:12px;font-weight:700;">التسميع</div></button>
       <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='more';UI.sub.more='map';render()"><div style="font-size:18px;">🗺️</div><div style="font-size:12px;font-weight:700;">خريطة الحفظ</div></button>
       <button class="card" style="cursor:pointer;text-align:center;" onclick="UI.tab='more';UI.sub.more='settings';render()"><div style="font-size:18px;">⚙️</div><div style="font-size:12px;font-weight:700;">${isAdmin()?'تعديل الموقع':'حسابي'}</div></button>
@@ -639,6 +774,234 @@ function vHome(){
               </div>`).join('')}
           </div>
         </div>`:''}
+    </div>`;
+}
+
+// ─── DEDICATED DAILY CENTER ATTENDANCE GATE (HH:MM:SS + Parent Excuses) ───
+function gateBadge(rec){
+  if (!rec) return { cls:'p-inf', label:'لم يُسجّل دخول بعد' };
+  if (rec.status === 'excused') return { cls:'p-warn', label:'مستأذن اليوم' };
+  if (rec.status === 'absent') return { cls:'p-err', label:'غائب' };
+  if (rec.in_time && !rec.out_time) return { cls:'p-ok', label:rec.status==='late'?'متواجد الآن (تأخر)':'متواجد الآن' };
+  if (rec.in_time && rec.out_time) return { cls:rec.status==='late'?'p-warn':'p-navy', label:rec.status==='late'?'حضر متأخراً وانصرف':'حضر وانصرف ✓' };
+  if (rec.status === 'late') return { cls:'p-warn', label:'متأخر' };
+  return { cls:'p-ok', label:'حاضر' };
+}
+
+function gateDurationHtml(rec, isToday){
+  if (!rec || !rec.in_time) return '—';
+  if (rec.out_time) {
+    const d = hmsToSec(rec.out_time) - hmsToSec(rec.in_time);
+    return fmtDurSec(Math.max(0, d));
+  }
+  if (isToday) {
+    const d = Math.max(0, hmsToSec(nowHMS()) - hmsToSec(rec.in_time));
+    return `<span data-live-in="${esc(rec.in_time)}">${fmtDurSec(d)}</span>`;
+  }
+  return 'لم يُسجّل خروج';
+}
+
+function vGate(){
+  const today = new Date().toISOString().slice(0,10);
+  const isToday = UI.date === today;
+  const sInfo = shiftInfo();
+  const shStart = fmtTimeAR((DB.settings.shift_start||'16:00')+':00').replace(':00 ',' ');
+  const shEnd = fmtTimeAR((DB.settings.shift_end||'19:00')+':00').replace(':00 ',' ');
+  const dayRec = DB.attendance[UI.date] || {};
+  const stus = DB.users.filter(u => u.role === 'student');
+
+  // ── PARENT / STUDENT VIEW ──
+  if (!isStaff()) {
+    const targetId = UI.user.role === 'parent' ? Number(UI.user.child_id || stus[0]?.id || 0) : UI.user.id;
+    const child = DB.users.find(u => u.id === targetId);
+    const rec = dayRec[targetId] || null;
+    const b = gateBadge(rec);
+    const histDates = Object.keys(DB.attendance).sort().reverse().slice(0, 14);
+    const excuseReasons = ['ظرف عائلي','موعد طبي','سفر','اختبار مدرسي','إعياء / مرض'];
+    return `
+      <div class="gate-hero">
+        <div>
+          <div style="font-size:12px;color:var(--gold-light);font-weight:700;">🚪 بوابة الحضور والانصراف — ${esc(DB.settings.center_name)}</div>
+          <div style="font-size:21px;font-weight:800;margin:2px 0;">${UI.user.role==='parent'?'متابعة الابن: ':'سجل حضوري: '}${esc(child?.full_name || UI.user.full_name)}</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;">
+            <span class="pill p-gold">الدوام: ${shStart} - ${shEnd}</span>
+            <span id="shift-pill" class="pill ${sInfo.cls}">${esc(sInfo.label)}</span>
+          </div>
+        </div>
+        <div class="live-clock-box">
+          <div style="font-size:10px;color:var(--gold-light);font-weight:700;">الوقت الحالي بالدقيقة والثانية</div>
+          <div id="live-clock" class="live-clock">${fmtTimeAR(nowHMS())}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong style="font-size:16px;">حالة اليوم (${esc(UI.date)})</strong>
+            <div style="font-size:12px;color:var(--muted);">${esc(cName(child?.circle_id))}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="date" class="inp" style="width:auto;" value="${esc(UI.date)}" onchange="UI.date=this.value;render()" />
+            <span class="pill ${b.cls}" style="font-size:12px;padding:5px 12px;">${rec?.in_time&&!rec?.out_time?'<span class="pulse-dot"></span>':''}${esc(b.label)}</span>
+          </div>
+        </div>
+
+        <div class="parent-time-grid">
+          <div class="p-time-card">
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">🟢 وقت الدخول للمركز</div>
+            <div class="big-t" style="color:var(--ok);">${rec?.in_time ? fmtTimeAR(rec.in_time) : '—'}</div>
+            <div style="font-size:11px;color:var(--muted);">${rec?.in_time ? (rec.status==='late'?'متأخر عن الموعد':'في الموعد المحدد') : 'لم يُسجّل دخول'}</div>
+          </div>
+          <div class="p-time-card">
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">🔵 وقت الخروج من المركز</div>
+            <div class="big-t" style="color:var(--inf);">${rec?.out_time ? fmtTimeAR(rec.out_time) : '—'}</div>
+            <div style="font-size:11px;color:var(--muted);">${rec?.out_time ? (hmsToSec(rec.out_time) < hmsToSec((DB.settings.shift_end||'19:00')+':00') - 300 ? 'انصراف مبكر' : 'انصراف في وقت الدوام') : (rec?.in_time ? 'ما زال داخل المركز' : '—')}</div>
+          </div>
+          <div class="p-time-card">
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">⏱️ المدة داخل المركز</div>
+            <div class="big-t" style="color:var(--navy);">${gateDurationHtml(rec, isToday)}</div>
+            <div style="font-size:11px;color:var(--muted);">محسوبة تلقائياً بالثانية</div>
+          </div>
+        </div>
+
+        ${rec?.excuse_reason ? `
+          <div class="excuse-note-box">
+            <strong>🟡 استئذان مسجل:</strong> ${esc(rec.excuse_reason)}
+            ${rec.excuse_at ? `<div style="font-size:11px;margin-top:2px;">وقت التسجيل: ${fmtTimeAR(rec.excuse_at)} • بواسطة: ${esc(rec.excuse_by||'ولي الأمر')}</div>` : ''}
+          </div>` : ''}
+        ${rec?.note ? `<div style="font-size:12px;color:var(--muted);margin-top:8px;">💬 ملاحظة المركز: ${esc(rec.note)}</div>` : ''}
+      </div>
+
+      ${UI.user.role === 'parent' ? `
+        <form class="card" onsubmit="submitParentExcuse(event, ${targetId})">
+          <strong style="font-size:15px;display:block;margin-bottom:6px;">📝 تسجيل استئذان للابن (${esc(UI.date)})</strong>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">إذا كان الابن غائباً أو سيستأذن اليوم لسبب معين، اختر السبب أو اكتبه ليظهر فوراً لإدارة المركز.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;">
+            ${excuseReasons.map(r=>`<button type="button" class="excuse-chip" onclick="document.getElementById('p-excuse-txt').value='${r}'">${r}</button>`).join('')}
+          </div>
+          <div class="fld">
+            <textarea id="p-excuse-txt" name="reason" rows="2" class="inp" placeholder="اكتب سبب الاستئذان بالتفصيل..." required>${esc(rec?.excuse_reason||'')}</textarea>
+          </div>
+          <div class="row2">
+            <button class="btn btn-gold btn-block" type="submit">📩 ${rec?.excuse_reason?'تحديث الاستئذان':'إرسال الاستئذان للمركز'}</button>
+            ${rec?.excuse_reason ? `<button type="button" class="btn btn-del btn-block" onclick="cancelExcuse(${targetId})">إلغاء الاستئذان</button>` : `<button type="button" class="btn btn-soft btn-block" onclick="document.getElementById('p-excuse-txt').value=''">مسح النص</button>`}
+          </div>
+        </form>` : ''}
+
+      <div class="card">
+        <strong style="display:block;margin-bottom:9px;">📅 سجل الحضور والانصراف السابق</strong>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          ${histDates.map(dt => {
+            const hRec = (DB.attendance[dt]||{})[targetId];
+            if (!hRec) return '';
+            const hb = gateBadge(hRec);
+            return `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:var(--surface-2);">
+              <div>
+                <strong>${esc(dt)}</strong>
+                <div style="font-size:11px;color:var(--muted);direction:ltr;display:inline-block;margin-right:8px;">
+                  ${hRec.in_time ? 'دخول '+fmtTimeAR(hRec.in_time) : ''} ${hRec.out_time ? ' • خروج '+fmtTimeAR(hRec.out_time) : ''}
+                </div>
+                ${hRec.excuse_reason ? `<div style="font-size:11px;color:var(--warn);">سبب: ${esc(hRec.excuse_reason)}</div>` : ''}
+              </div>
+              <span class="pill ${hb.cls}">${esc(hb.label)}</span>
+            </div>`;
+          }).join('') || '<div style="text-align:center;color:var(--muted);font-size:12px;">لا توجد سجلات سابقة بعد</div>'}
+        </div>
+      </div>`;
+  }
+
+  // ── ADMIN / TEACHER SMART GATE VIEW ──
+  const countIn = stus.filter(s => dayRec[s.id]?.in_time && !dayRec[s.id]?.out_time).length;
+  const countDone = stus.filter(s => dayRec[s.id]?.in_time && dayRec[s.id]?.out_time).length;
+  const countExc = stus.filter(s => dayRec[s.id]?.status === 'excused').length;
+  const countLate = stus.filter(s => dayRec[s.id]?.status === 'late').length;
+  const countAbs = stus.filter(s => dayRec[s.id]?.status === 'absent' || !dayRec[s.id]).length;
+
+  const q = (UI.gateSearch||'').trim().toLowerCase();
+  const filtered = stus.filter(st => {
+    if (q && !st.full_name.toLowerCase().includes(q)) return false;
+    const rec = dayRec[st.id];
+    if (UI.gateFilter === 'inside') return rec?.in_time && !rec?.out_time;
+    if (UI.gateFilter === 'done') return rec?.in_time && rec?.out_time;
+    if (UI.gateFilter === 'excused') return rec?.status === 'excused';
+    if (UI.gateFilter === 'late') return rec?.status === 'late';
+    if (UI.gateFilter === 'absent') return !rec || rec.status === 'absent';
+    return true;
+  });
+
+  return `
+    <div class="gate-hero">
+      <div>
+        <div style="font-size:12px;color:var(--gold-light);font-weight:700;">🚪 بوابة الحضور والانصراف اليومي</div>
+        <div style="font-size:21px;font-weight:800;margin:2px 0;">تسجيل الدخول والخروج بالدقيقة والثانية</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;">
+          <span class="pill p-gold">الدوام: ${shStart} - ${shEnd}</span>
+          <span id="shift-pill" class="pill ${sInfo.cls}">${esc(sInfo.label)}</span>
+        </div>
+      </div>
+      <div class="live-clock-box">
+        <div style="font-size:10px;color:var(--gold-light);font-weight:700;">الساعة المباشرة</div>
+        <div id="live-clock" class="live-clock">${fmtTimeAR(nowHMS())}</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="l">🟢 داخل المركز الآن</div><div class="v">${countIn}</div></div>
+      <div class="kpi"><div class="l">✅ انصرفوا بعد الدوام</div><div class="v">${countDone}</div></div>
+      <div class="kpi"><div class="l">🟡 مستأذن / متأخر</div><div class="v">${countExc} / ${countLate}</div></div>
+      <div class="kpi"><div class="l">⚪ لم يُسجّل دخول</div><div class="v">${countAbs}</div></div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <input type="date" class="inp" style="width:auto;flex:1;min-width:140px;" value="${esc(UI.date)}" onchange="UI.date=this.value;render()" />
+        <input class="inp" style="flex:2;min-width:170px;" placeholder="🔍 ابحث باسم الطالب..." value="${esc(UI.gateSearch)}" oninput="UI.gateSearch=this.value;filterGateRows()" />
+        <button class="btn btn-navy btn-sm" onclick="mGateQuickAdd()">+ إضافة اسم طالب</button>
+        ${isAdmin()?`<button class="btn btn-soft btn-sm" onclick="mShiftSettings()">⏰ وقت الدوام</button>`:''}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="btn btn-in btn-xs" onclick="gateAllIn()">✅ تسجيل دخول الكل الآن</button>
+        <button class="btn btn-out btn-xs" onclick="gateAllOut()">🚪 تسجيل خروج الكل الآن</button>
+        <button class="btn btn-soft btn-xs" onclick="exportGateCSV()">📊 تصدير كشف الحضور (Excel)</button>
+      </div>
+      <div class="seg">
+        ${[['all','الكل ('+stus.length+')'],['inside','داخل المركز ('+countIn+')'],['done','خرج ('+countDone+')'],['late','متأخر ('+countLate+')'],['excused','مستأذن ('+countExc+')'],['absent','لم يحضر ('+countAbs+')']].map(([k,l])=>`<button class="${UI.gateFilter===k?'active':''}" onclick="UI.gateFilter='${k}';render()">${l}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="grid-cards" id="gate-rows">
+      ${filtered.map(st => {
+        const rec = dayRec[st.id] || null;
+        const b = gateBadge(rec);
+        const parentUser = DB.users.find(u => u.role==='parent' && Number(u.child_id)===st.id);
+        return `
+          <div class="card" data-gname="${esc(st.full_name.toLowerCase())}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <strong style="font-size:15px;">${esc(st.full_name)}</strong>
+                <div style="font-size:11px;color:var(--muted);">${esc(cName(st.circle_id))}${parentUser?` • ولي الأمر: ${esc(parentUser.full_name)} (${esc(parentUser.username)})`:''}</div>
+              </div>
+              <span class="pill ${b.cls}">${rec?.in_time&&!rec?.out_time?'<span class="pulse-dot"></span>':''}${esc(b.label)}</span>
+            </div>
+
+            <div class="time-grid">
+              <div class="time-box in"><div class="tl">الدخول</div><div class="tv">${rec?.in_time ? fmtTimeAR(rec.in_time) : '—'}</div></div>
+              <div class="time-box out"><div class="tl">الخروج</div><div class="tv">${rec?.out_time ? fmtTimeAR(rec.out_time) : '—'}</div></div>
+              <div class="time-box dur"><div class="tl">المدة</div><div class="tv">${gateDurationHtml(rec, isToday)}</div></div>
+            </div>
+
+            ${rec?.excuse_reason ? `<div class="excuse-note-box">🟡 <strong>مستأذن:</strong> ${esc(rec.excuse_reason)} ${rec.excuse_at?`(${fmtTimeAR(rec.excuse_at)} — ${esc(rec.excuse_by||'ولي الأمر')})`:''}</div>` : ''}
+            ${rec?.note ? `<div style="font-size:11px;color:var(--muted);margin-top:6px;">💬 ${esc(rec.note)}</div>` : ''}
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;">
+              ${!rec?.in_time ? `<button class="btn btn-in btn-xs" onclick="gateCheckIn(${st.id})">✅ دخول الآن</button>` : ''}
+              ${rec?.in_time && !rec?.out_time ? `<button class="btn btn-out btn-xs" onclick="gateCheckOut(${st.id})">🚪 خروج الآن</button>` : ''}
+              <button class="btn btn-soft btn-xs" onclick="mGateEdit(${st.id})">✏️ تعديل الوقت / استئذان</button>
+              <button class="btn btn-soft btn-xs" onclick="gateWA(${st.id})">📲 واتساب</button>
+              ${!rec?.in_time && rec?.status!=='absent' ? `<button class="btn btn-del btn-xs" onclick="gateMarkAbsent(${st.id})">غائب</button>` : ''}
+            </div>
+          </div>`;
+      }).join('') || '<div class="card" style="text-align:center;color:var(--muted);">لا توجد أسماء مطابقة</div>'}
     </div>`;
 }
 
@@ -970,6 +1333,207 @@ function upLogo(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader(
 function exportDB(){const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dar-albarakah-backup.json';a.click();toast('تم تصدير النسخة الاحتياطية');}
 function importDB(inp){const f=inp.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=Object.assign(seedDB(),JSON.parse(r.result));save();toast('تم استيراد النسخة الاحتياطية بنجاح');render();}catch{toast('ملف غير صالح');}};r.readAsText(f);}
 function resetAll(){lsDel(KEY);lsDel(SESSION_KEY);DB=seedDB();UI.user=null;toast('تمت إعادة ضبط البيانات الافتراضية');render();}
+
+// ─── SMART GATE ACTIONS (HH:MM:SS + Parent Excuses) ───
+function filterGateRows(){
+  const q = (UI.gateSearch||'').trim().toLowerCase();
+  if (typeof document.querySelectorAll !== 'function') return;
+  document.querySelectorAll('#gate-rows [data-gname]').forEach(el => {
+    el.style.display = el.getAttribute('data-gname').includes(q) ? '' : 'none';
+  });
+}
+function ensureAtt(sid){
+  DB.attendance[UI.date] = DB.attendance[UI.date] || {};
+  if (!DB.attendance[UI.date][sid]) DB.attendance[UI.date][sid] = { status:'present', in_time:'', out_time:'', note:'', excuse_reason:'', excuse_by:'', excuse_at:'' };
+  return DB.attendance[UI.date][sid];
+}
+function gateCheckIn(sid){
+  const t = nowHMS();
+  const auto = calcAutoEntry(t);
+  const rec = ensureAtt(sid);
+  rec.in_time = t;
+  rec.status = auto.status;
+  rec.note = auto.note;
+  rec.excuse_reason = '';
+  save();
+  toast(`تم تسجيل دخول ${uName(sid)} الساعة ${fmtTimeAR(t)}`);
+  render();
+}
+function gateCheckOut(sid){
+  const t = nowHMS();
+  const rec = ensureAtt(sid);
+  if (!rec.in_time) rec.in_time = (DB.settings.shift_start||'16:00') + ':00';
+  rec.out_time = t;
+  const endSec = hmsToSec((DB.settings.shift_end||'19:00') + ':00');
+  if (hmsToSec(t) < endSec - 300) {
+    rec.note = (rec.note ? rec.note + ' • ' : '') + 'انصراف مبكر قبل انتهاء الدوام';
+  }
+  save();
+  toast(`تم تسجيل خروج ${uName(sid)} الساعة ${fmtTimeAR(t)}`);
+  render();
+}
+function gateMarkAbsent(sid){
+  const rec = ensureAtt(sid);
+  rec.status = 'absent';
+  rec.in_time = '';
+  rec.out_time = '';
+  save();
+  toast(`تم تسجيل غياب ${uName(sid)}`);
+  render();
+}
+function gateAllIn(){
+  const t = nowHMS();
+  const auto = calcAutoEntry(t);
+  let n = 0;
+  DB.users.filter(u=>u.role==='student').forEach(st => {
+    const rec = ensureAtt(st.id);
+    if (!rec.in_time && rec.status !== 'excused') {
+      rec.in_time = t; rec.status = auto.status; rec.note = auto.note; n++;
+    }
+  });
+  save();
+  toast(`تم تسجيل دخول ${n} طالب الساعة ${fmtTimeAR(t)}`);
+  render();
+}
+function gateAllOut(){
+  const t = nowHMS();
+  let n = 0;
+  DB.users.filter(u=>u.role==='student').forEach(st => {
+    const rec = (DB.attendance[UI.date]||{})[st.id];
+    if (rec && rec.in_time && !rec.out_time) { rec.out_time = t; n++; }
+  });
+  save();
+  toast(`تم تسجيل خروج ${n} طالب الساعة ${fmtTimeAR(t)}`);
+  render();
+}
+function submitParentExcuse(e, sid){
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries());
+  const reason = String(f.reason||'').trim();
+  if (!reason) return;
+  const rec = ensureAtt(sid);
+  rec.status = 'excused';
+  rec.excuse_reason = reason;
+  rec.excuse_by = UI.user.full_name;
+  rec.excuse_at = nowHMS();
+  save();
+  toast('تم تسجيل الاستئذان وإشعار المركز بنجاح ✓');
+  render();
+}
+function cancelExcuse(sid){
+  const day = DB.attendance[UI.date] || {};
+  if (day[sid]) {
+    day[sid].excuse_reason = '';
+    day[sid].excuse_at = '';
+    day[sid].excuse_by = '';
+    if (!day[sid].in_time) delete day[sid];
+    else day[sid].status = 'present';
+    save();
+  }
+  toast('تم إلغاء الاستئذان');
+  render();
+}
+function mGateEdit(sid){
+  const rec = (DB.attendance[UI.date]||{})[sid] || { status:'present', in_time:'', out_time:'', note:'', excuse_reason:'' };
+  modal(`تعديل حضور: ${uName(sid)}`, `<form onsubmit="sGateEdit(event,${sid})">
+    <div class="fld"><label>الحالة</label>
+      <select class="inp" name="status">
+        <option value="present" ${rec.status==='present'?'selected':''}>حاضر</option>
+        <option value="late" ${rec.status==='late'?'selected':''}>متأخر</option>
+        <option value="excused" ${rec.status==='excused'?'selected':''}>مستأذن</option>
+        <option value="absent" ${rec.status==='absent'?'selected':''}>غائب</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>وقت الدخول (ساعة:دقيقة:ثانية)</label><input class="inp" name="in_time" placeholder="16:05:22" value="${esc(rec.in_time||'')}" dir="ltr" /></div>
+      <div class="fld"><label>وقت الخروج (ساعة:دقيقة:ثانية)</label><input class="inp" name="out_time" placeholder="18:58:10" value="${esc(rec.out_time||'')}" dir="ltr" /></div>
+    </div>
+    <div class="fld"><label>سبب الاستئذان (إن وُجد)</label><input class="inp" name="excuse_reason" value="${esc(rec.excuse_reason||'')}" placeholder="مثال: موعد طبي / ظرف عائلي" /></div>
+    <div class="fld"><label>ملاحظة المركز</label><input class="inp" name="note" value="${esc(rec.note||'')}" /></div>
+    <div class="row2">
+      <button class="btn btn-navy" type="submit">حفظ التعديلات</button>
+      <button type="button" class="btn btn-del" onclick="delete DB.attendance[UI.date]?.[${sid}];save();closeM();toast('تم مسح السجل');render()">مسح اليوم</button>
+    </div>
+  </form>`);
+}
+function sGateEdit(e, sid){
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries());
+  const rec = ensureAtt(sid);
+  rec.status = f.status;
+  rec.in_time = String(f.in_time||'').trim();
+  rec.out_time = String(f.out_time||'').trim();
+  rec.excuse_reason = String(f.excuse_reason||'').trim();
+  rec.note = String(f.note||'').trim();
+  if (rec.excuse_reason && !rec.excuse_at) { rec.excuse_at = nowHMS(); rec.excuse_by = UI.user.full_name; }
+  save(); closeM(); toast('تم تحديث سجل الحضور والانصراف'); render();
+}
+function mGateQuickAdd(){
+  modal('إضافة طالب جديد (+ حساب ولي أمر اختياري)', `<form onsubmit="sGateQuickAdd(event)">
+    <div class="fld"><label>اسم الطالب الكامل</label><input class="inp" name="full_name" placeholder="مثال: خالد بن محمد الدوسري" required /></div>
+    <div class="row2">
+      <div class="fld"><label>الحلقة</label><select class="inp" name="circle_id">${DB.circles.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="fld"><label>جوال ولي الأمر</label><input class="inp" name="phone" placeholder="05xxxxxxxx" /></div>
+    </div>
+    <div class="fld" style="background:var(--surface-2);padding:10px;border-radius:12px;">
+      <label style="color:var(--navy);">حساب ولي الأمر لمتابعة الدخول والخروج (اختياري)</label>
+      <div class="row2" style="margin-top:6px;">
+        <input class="inp" name="p_user" placeholder="اسم مستخدم الأب (مثلاً abu_khaled)" />
+        <input class="inp" name="p_pass" value="123456" placeholder="كلمة المرور" />
+      </div>
+    </div>
+    <button class="btn btn-navy btn-block" type="submit">إضافة الطالب للبوابة الآن</button>
+  </form>`);
+}
+function sGateQuickAdd(e){
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries());
+  const sid = Date.now();
+  const stu = { id:sid, username:'s'+String(sid).slice(-5), password:'123456', full_name:f.full_name.trim(), role:'student', circle_id:Number(f.circle_id), plan_id:DB.plans[0]?.id||1, current_juz:30, points:0, streak:0, phone:f.phone||'', sponsorship:'وقفي / مجاني' };
+  DB.users.push(stu);
+  if (f.p_user && f.p_user.trim()) {
+    DB.users.push({ id:sid+1, username:f.p_user.trim().toLowerCase(), password:f.p_pass||'123456', full_name:'ولي أمر '+f.full_name.trim(), role:'parent', circle_id:Number(f.circle_id), child_id:sid, phone:f.phone||'', points:0, streak:0, sponsorship:'ولي أمر' });
+  }
+  save(); closeM(); toast('تمت إضافة الطالب بنجاح!'); render();
+}
+function mShiftSettings(){
+  modal('إعدادات أوقات الدوام الرسمي للمركز', `<form onsubmit="sShiftSettings(event)">
+    <div class="row2">
+      <div class="fld"><label>بداية الدوام (24 ساعة)</label><input class="inp" type="time" name="shift_start" value="${esc(DB.settings.shift_start||'16:00')}" required /></div>
+      <div class="fld"><label>نهاية الدوام (24 ساعة)</label><input class="inp" type="time" name="shift_end" value="${esc(DB.settings.shift_end||'19:00')}" required /></div>
+    </div>
+    <div class="fld"><label>مهلة السماح قبل تسجيل «متأخر» تلقائياً (دقائق)</label><input class="inp" type="number" min="0" max="60" name="grace_minutes" value="${Number(DB.settings.grace_minutes??10)}" required /></div>
+    <button class="btn btn-navy btn-block" type="submit">حفظ أوقات الدوام</button>
+  </form>`);
+}
+function sShiftSettings(e){
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target).entries());
+  DB.settings.shift_start = f.shift_start;
+  DB.settings.shift_end = f.shift_end;
+  DB.settings.grace_minutes = Number(f.grace_minutes||10);
+  save(); closeM(); toast('تم تحديث أوقات الدوام الرسمي'); render();
+}
+function gateWA(sid){
+  const s = DB.users.find(u=>u.id===sid);
+  const rec = (DB.attendance[UI.date]||{})[sid] || null;
+  const b = gateBadge(rec);
+  const txt = `السلام عليكم ورحمة الله وبركاته\n*إشعار حضور وانصراف — ${DB.settings.center_name}*\n\nالطالب: ${s.full_name}\nالتاريخ: ${UI.date}\nالحالة: ${b.label}\nوقت الدخول: ${rec?.in_time?fmtTimeAR(rec.in_time):'—'}\nوقت الخروج: ${rec?.out_time?fmtTimeAR(rec.out_time):'—'}\n${rec?.excuse_reason?`الاستئذان: ${rec.excuse_reason}\n`:''}${rec?.note?`ملاحظة: ${rec.note}\n`:''}\nالدوام الرسمي: 4:00 م - 7:00 م\n${DB.settings.center_motto}`;
+  modal('إشعار واتساب لولي الأمر', `<textarea class="inp" rows="9">${esc(txt)}</textarea><div class="row2" style="margin-top:8px;"><button class="btn btn-soft" onclick="navigator.clipboard?.writeText(this.parentElement.previousElementSibling.value);toast('تم نسخ الإشعار')">نسخ الرسالة</button><a class="btn btn-navy" style="text-decoration:none;" target="_blank" href="https://wa.me/?text=${encodeURIComponent(txt)}">إرسال عبر واتساب ↗</a></div>`);
+}
+function exportGateCSV(){
+  const dayRec = DB.attendance[UI.date] || {};
+  const stus = DB.users.filter(u=>u.role==='student');
+  const rows = [['التاريخ','الطالب','الحلقة','الحالة','وقت الدخول','وقت الخروج','سبب الاستئذان','ملاحظات']];
+  stus.forEach(st => {
+    const r = dayRec[st.id] || {};
+    rows.push([UI.date, st.full_name, cName(st.circle_id), gateBadge(r.status?r:null).label, r.in_time?fmtTimeAR(r.in_time):'', r.out_time?fmtTimeAR(r.out_time):'', r.excuse_reason||'', r.note||'']);
+  });
+  const csv = '\uFEFF' + rows.map(row => row.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const b = new Blob([csv], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `attendance-${UI.date}.csv`; a.click();
+  toast('تم تصدير كشف الحضور والانصراف');
+}
 
 try { render(); } catch (err) {
   document.getElementById('root').innerHTML = '<div style="padding:30px;font-family:sans-serif;text-align:center;">حدث خطأ أثناء تحميل الصفحة: ' + err.message + '</div>';
