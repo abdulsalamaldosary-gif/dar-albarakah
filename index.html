@@ -375,22 +375,99 @@ const SURAHS = [
 const ROLES = { admin: 'المدير العام', teacher: 'معلم / محفّظ', student: 'طالب', parent: 'ولي أمر' };
 const RTYPES = { new: ['حفظ جديد','p-navy'], near: ['مراجعة قريبة','p-gold'], far: ['مراجعة بعيدة','p-inf'], tajweed: ['تلاوة وتجويد','p-ok'] };
 const ATT = { present: 'حاضر', late: 'متأخر', absent: 'غائب', excused: 'مستأذن' };
-const KEY = 'dar_albarakah_portal_v2';
-const SESSION_KEY = 'dar_albarakah_session_v2';
+const KEY = 'dar_albarakah_portal_v3';
+const SESSION_KEY = 'dar_albarakah_session_v3';
+
+const TALQEEN_NAMES = [
+  'إبراهيم محمد صباح',
+  'إبراهيم أسعد عليوي',
+  'أحمد محمد الصالح',
+  'أنس علي منصور',
+  'بكر عباس سلام',
+  'حارث صالح شلال',
+  'جواد محمد أحمد',
+  'صالح علي خلف',
+  'طه عدنان رشيد',
+  'راضي ياسر أحمد',
+  'عبد الكريم ذياب',
+  'عبد الله ياسين رمضان',
+  'عبيدة محمود خلف',
+  'عثمان أحمد',
+  'عمر محمد أحمد',
+  'علي تحسين صباح',
+  'قدوري محمد قدوري',
+  'مصطفى وضاح عماش',
+  'محمد أسامة موحي',
+  'محمد عامر عبد',
+  'محمد ماهر أحمد',
+  'محمد علي جمعة',
+  'مجد مصطفى عبد الوهاب',
+  'همام مهند حسام',
+  'يعقوب محمد عواد',
+  'يوسف حسن'
+];
+
+const TAHFEEZ_NAMES = [
+  'إبراهيم مجيد علي',
+  'أحمد محمد أحمد',
+  'أنس بهاء خليل',
+  'أنس علي محمد',
+  'أنس ميكائيل',
+  'باسل سعد محمد',
+  'تيم محمد الصالح',
+  'حارث عباس عدنان',
+  'حسان ماهر أحمد',
+  'حمزة محمد سعيد',
+  'حمزة مصطفى',
+  'صفاء حافظ عبدالستار',
+  'عبد الحي عدنان',
+  'عبد اللطيف أكرم حميد',
+  'عبد الله ذياب حسين',
+  'عبد الله مصطفى',
+  'عبد الملك محمود خلف',
+  'عمار ياسر أحمد',
+  'كويدر عمر فاروق',
+  'قتيبة عبد الرحمن',
+  'مانع محمد المانع',
+  'محمد علي محمد',
+  'محمد حافظ',
+  'ميار قتيبة',
+  'نعيم عثمان نعيم',
+  'يوسف محمد صباح',
+  'يزن علي الحاج'
+];
 
 function seedDB() {
   const today = new Date().toISOString().slice(0,10);
+  const users = [
+    { id:1, username:'admin', password:'123456', full_name:'الشيخ عبد السلام الدوسري', role:'admin', circle_id:2, points:0, streak:0, phone:'', sponsorship:'الإدارة العامة ومعلم التحفيظ' },
+    { id:2, username:'rawi', password:'123456', full_name:'الشيخ محمد الراوي', role:'teacher', circle_id:1, points:0, streak:0, phone:'', sponsorship:'معلم قسم التلقين' }
+  ];
+  let uid = 100;
+  TALQEEN_NAMES.forEach((name, idx) => {
+    const sid = uid++;
+    const n = idx + 1;
+    users.push({ id:sid, username:'t'+n, password:'123456', full_name:name, role:'student', circle_id:1, plan_id:6, current_juz:30, points:0, streak:0, phone:'', sponsorship:'قسم التلقين' });
+    users.push({ id:uid++, username:'pt'+n, password:'123456', full_name:'ولي أمر '+name, role:'parent', circle_id:1, child_id:sid, points:0, streak:0, phone:'', sponsorship:'ولي أمر' });
+  });
+  TAHFEEZ_NAMES.forEach((name, idx) => {
+    const sid = uid++;
+    const n = idx + 1;
+    users.push({ id:sid, username:'h'+n, password:'123456', full_name:name, role:'student', circle_id:2, plan_id:1, current_juz:30, points:0, streak:0, phone:'', sponsorship:'قسم التحفيظ' });
+    users.push({ id:uid++, username:'ph'+n, password:'123456', full_name:'ولي أمر '+name, role:'parent', circle_id:2, child_id:sid, points:0, streak:0, phone:'', sponsorship:'ولي أمر' });
+  });
+
   return {
     settings: {
       center_name:'دار البركة',
       center_motto:'تأسيس • تعليمٌ • إتقان',
       welcome_verse:'﴿ خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ ﴾',
-      welcome_note:'أهلاً بكم في بوابة مركز دار البركة لإدارة حلقات القرآن الكريم وخطط الحفظ والمراجعة.',
+      welcome_note:'أهلاً بكم في بوابة مركز دار البركة لتلقي القرآن الكريم — قسم التلقين وقسم التحفيظ.',
       creator_name:'عبد السلام الدوسري',
       invite_code:'BARAKA2026',
-      academic_term:'الفصل الدراسي الثاني 1448هـ',
-      phone:'0500000000',
-      address:'المركز الرئيسي',
+      academic_term:'1448هـ',
+      phone:'',
+      address:'مركز دار البركة',
       primary_color:'#1D3C63',
       gold_color:'#BFA262',
       font_size:'14',
@@ -407,26 +484,15 @@ function seedDB() {
       logo: DEFAULT_LOGO
     },
     wird_items: [
-      { id:1, title:'الحفظ الجديد', sub:'نصف صفحة', done:true },
-      { id:2, title:'المراجعة القريبة', sub:'صفحتان', done:false },
-      { id:3, title:'المراجعة البعيدة', sub:'5 صفحات', done:false },
-      { id:4, title:'التلاوة والتحضير', sub:'صفحة + 15 دقيقة', done:false }
+      { id:1, title:'الحفظ الجديد', sub:'حسب خطة الطالب', done:false },
+      { id:2, title:'المراجعة القريبة', sub:'مراجعة آخر المحفوظ', done:false },
+      { id:3, title:'المراجعة البعيدة', sub:'تثبيت السور السابقة', done:false },
+      { id:4, title:'التلاوة والتحضير', sub:'تلاوة واستماع قبل الحلقة', done:false }
     ],
-    users: [
-      { id:1, username:'admin', password:'123456', full_name:'عبد السلام الدوسري', role:'admin', circle_id:null, points:0, streak:0, phone:'0501112233', sponsorship:'الإدارة العامة' },
-      { id:2, username:'teacher1', password:'123456', full_name:'أ. يوسف العتيبي', role:'teacher', circle_id:1, points:0, streak:18, phone:'0552223344', sponsorship:'معلم معتمد' },
-      { id:3, username:'teacher2', password:'123456', full_name:'أ. خالد الشمري', role:'teacher', circle_id:3, points:0, streak:22, phone:'0553334455', sponsorship:'معلم مجاز' },
-      { id:4, username:'student1', password:'123456', full_name:'محمد السالم', role:'student', circle_id:2, plan_id:1, current_juz:29, points:840, streak:12, phone:'0541111101', sponsorship:'وقفي / مجاني' },
-      { id:5, username:'student2', password:'123456', full_name:'عمر القحطاني', role:'student', circle_id:1, plan_id:4, current_juz:23, points:1120, streak:21, phone:'0541111102', sponsorship:'مكفول' },
-      { id:6, username:'student3', password:'123456', full_name:'عبدالله الحربي', role:'student', circle_id:3, plan_id:6, current_juz:30, points:530, streak:6, phone:'0541111103', sponsorship:'وقفي / مجاني' },
-      { id:7, username:'student4', password:'123456', full_name:'سعد الدوسري', role:'student', circle_id:4, plan_id:5, current_juz:1, points:1450, streak:29, phone:'0541111104', sponsorship:'مكفول' },
-      { id:8, username:'parent1', password:'123456', full_name:'أبو محمد السالم', role:'parent', circle_id:2, child_id:4, points:0, streak:0, phone:'0508889900', sponsorship:'ولي أمر' }
-    ],
+    users,
     circles: [
-      { id:1, name:'حلقة الفجر المباركة', level:'متقدم', period:'الفجر', time:'05:15 ص - 06:30 ص', days:'الأحد - الخميس', location:'المسجد الرئيسي', teacher_id:2, capacity:15, plan_id:4, link:'https://meet.google.com/dar-fajr' },
-      { id:2, name:'حلقة الإمام عاصم', level:'متوسط', period:'العصر', time:'04:00 م - 07:00 م', days:'الأحد - الخميس', location:'الجناح الشرقي - قاعة 2', teacher_id:2, capacity:20, plan_id:1, link:'https://meet.google.com/dar-asim' },
-      { id:3, name:'حلقة براعم الإتقان', level:'تأسيسي / صغار', period:'المغرب', time:'04:00 م - 07:00 م', days:'الأحد - الخميس', location:'قاعة البراعم', teacher_id:3, capacity:18, plan_id:6, link:'' },
-      { id:4, name:'حلقة المراجعة الكبرى', level:'خاتمون', period:'العشاء', time:'04:00 م - 07:00 م', days:'السبت - الأربعاء', location:'مكتبة دار البركة', teacher_id:3, capacity:12, plan_id:5, link:'' }
+      { id:1, name:'قسم التلقين — الشيخ محمد الراوي', level:'تلقين وتأسيس', period:'العصر - المغرب', time:'04:00 م - 07:00 م', days:'الأحد - الخميس', location:'مركز دار البركة', teacher_id:2, capacity:35, plan_id:6, link:'' },
+      { id:2, name:'قسم التحفيظ — الشيخ عبد السلام الدوسري', level:'تحفيظ وإتقان', period:'العصر - المغرب', time:'04:00 م - 07:00 م', days:'الأحد - الخميس', location:'مركز دار البركة', teacher_id:1, capacity:35, plan_id:1, link:'' }
     ],
     plans: [
       { id:1, name:'خطة التثبيت الكلاسيكية', category:'متوازن', desc:'نصف صفحة حفظ جديد مع صفحتين مراجعة قريبة و5 صفحات مراجعة بعيدة.', n:0.5, nr:2, fr:5, t:1, prep:15, dpw:5 },
@@ -434,36 +500,17 @@ function seedDB() {
       { id:3, name:'خطة التمكين الهادئة', category:'تأسيسي', desc:'ربع صفحة حفظ يومياً مع مراجعة قريبة وبعيدة مريحة.', n:0.25, nr:2, fr:2, t:1, prep:15, dpw:5 },
       { id:4, name:'خطة الحصون الخمسة', category:'منهجي', desc:'التحضير والاستماع + القراءة المستمرة + الحفظ + المراجعة القريبة + البعيدة.', n:1, nr:4, fr:10, t:4, prep:20, dpw:5 },
       { id:5, name:'خطة الخاتم المتقن', category:'مراجعة فقط', desc:'ختمة مراجعة شهرية كاملة (جزء يومياً) لتثبيت المحفوظ.', n:0, nr:10, fr:10, t:2, prep:10, dpw:6 },
-      { id:6, name:'خطة براعم الإتقان', category:'للصغار', desc:'5 آيات حفظ جديد مع تكرار ممتع ومراجعة مبسطة لجزء عمّ وتبارك.', n:0.25, nr:0.5, fr:1, t:0.5, prep:10, dpw:4 },
+      { id:6, name:'خطة براعم التلقين', category:'قسم التلقين', desc:'تلقين يومي متدرج مع تكرار ممتع ومراجعة قريبة لجزء عمّ وتبارك.', n:0.25, nr:0.5, fr:1, t:0.5, prep:10, dpw:5 },
       { id:7, name:'خطة الموظفين والجامعيين', category:'مرن', desc:'ثلث صفحة حفظ جديد و3 صفحات مراجعة 4 أيام أسبوعياً.', n:0.35, nr:3, fr:3, t:1, prep:12, dpw:4 }
     ],
-    attendance: {
-      [today]: {
-        4:{ status:'present', in_time:'16:02:17', out_time:'18:57:42', note:'حضور مبكر وممتاز', excuse_reason:'', excuse_by:'', excuse_at:'' },
-        5:{ status:'present', in_time:'16:05:31', out_time:'', note:'متواجد داخل المركز الآن', excuse_reason:'', excuse_by:'', excuse_at:'' },
-        6:{ status:'excused', in_time:'', out_time:'', note:'', excuse_reason:'موعد طبي بإذن ولي الأمر', excuse_by:'ولي الأمر', excuse_at:'15:20:11' },
-        7:{ status:'late', in_time:'16:18:45', out_time:'18:59:10', note:'تأخر 18 دقيقة', excuse_reason:'', excuse_by:'', excuse_at:'' }
-      }
-    },
-    recitations: [
-      { id:1, student_id:4, date:today, type:'new', surah_num:67, surah_name:'الملك', from:1, to:14, pages:1, score:96, ef:0, eh:1, em:0, et:1, note:'أداء متقن ما شاء الله' },
-      { id:2, student_id:5, date:today, type:'new', surah_num:36, surah_name:'يس', from:1, to:27, pages:2, score:99, ef:0, eh:0, em:0, et:0, note:'حفظ متين وتجويد ممتاز' },
-      { id:3, student_id:7, date:today, type:'far', surah_num:2, surah_name:'البقرة', from:1, to:141, pages:20, score:98, ef:0, eh:1, em:0, et:0, note:'إتقان رائع للجزء الأول' }
-    ],
-    mastery: { 4:{30:{s:'mastered',sc:96,note:'متقن'},29:{s:'in_progress',sc:88,note:'قيد الحفظ'},28:{s:'needs_review',sc:78,note:'يحتاج تثبيت'}}, 5:{30:{s:'mastered',sc:97},29:{s:'mastered',sc:95},28:{s:'mastered',sc:94},27:{s:'mastered',sc:96},26:{s:'mastered',sc:98},25:{s:'in_progress',sc:90}} },
-    mistakes: [
-      { id:1, student_id:4, surah:'الملك', ref:'الآية 8', type:'لحن خفي / تجويد', note:'إظهار الغنة بمقدار حركتين', resolved:false },
-      { id:2, student_id:4, surah:'الفجر', ref:'الآيات 24-27', type:'تردد', note:'مراجعة ترتيب الأواخر', resolved:false }
-    ],
-    exams: [
-      { id:1, student_id:4, title:'اختبار جزء عمّ', scope:'الجزء 30', date:'2026-11-15', examiner:'أ. خالد الشمري', score:96, status:'passed', note:'أداء ممتاز' },
-      { id:2, student_id:4, title:'اختبار جزء تبارك', scope:'الجزء 29', date:'2027-01-12', examiner:'لجنة دار البركة', score:null, status:'scheduled', note:'مراجعة السور الأخيرة' }
-    ],
-    certs: [
-      { id:1, student_name:'محمد السالم', title:'شهادة تفوق وإتقان', ach:'إتمام حفظ ومراجعة جزء عمّ بتقدير ممتاز (96%)', date:'2026-11-16', by:'عبد السلام الدوسري', serial:'DB-1448-001' }
-    ],
+    attendance: {},
+    recitations: [],
+    mastery: {},
+    mistakes: [],
+    exams: [],
+    certs: [],
     anns: [
-      { id:1, title:'انطلاق مسابقة دار البركة الكبرى للمراجعة', body:'نبارك لطلابنا انطلاق الدورة الفصلية للمراجعة والتثبيت مع جوائز وشهادات تكريم.', prio:'important', author:'عبد السلام الدوسري', date:today }
+      { id:1, title:'أهلاً بكم في بوابة دار البركة الرسمية', body:'تم اعتماد قوائم طلاب قسم التلقين (الشيخ محمد الراوي) وقسم التحفيظ (الشيخ عبد السلام الدوسري) — الدوام اليومي من 4:00 عصراً إلى 7:00 مساءً.', prio:'important', author:'الشيخ عبد السلام الدوسري', date:today }
     ],
     rep: 0, repTarget: 10
   };
@@ -478,7 +525,7 @@ let DB = seedDB();
 try { const raw = lsGet(KEY); if (raw) DB = Object.assign(seedDB(), JSON.parse(raw)); } catch {}
 const save = () => { try { lsSet(KEY, JSON.stringify(DB)); } catch {} };
 
-let UI = { user:null, authMode:'login', authErr:'', showPw:false, tab:'home', sub:{}, dark:false, circleId:2, date:new Date().toISOString().slice(0,10), gateFilter:'all', gateSearch:'', mapStu:4, err:{ef:0,eh:0,em:0,et:0} };
+let UI = { user:null, authMode:'login', authErr:'', showPw:false, tab:'home', sub:{}, dark:false, circleId:1, date:new Date().toISOString().slice(0,10), gateCircle:'all', gateFilter:'all', gateSearch:'', mapStu:100, err:{ef:0,eh:0,em:0,et:0} };
 try {
   const sid = Number(lsGet(SESSION_KEY) || 0);
   if (sid) UI.user = DB.users.find(u => u.id === sid) || null;
@@ -948,14 +995,15 @@ function vGate(){
   }
 
   // ── ADMIN / TEACHER SMART GATE VIEW ──
-  const countIn = stus.filter(s => dayRec[s.id]?.in_time && !dayRec[s.id]?.out_time).length;
-  const countDone = stus.filter(s => dayRec[s.id]?.in_time && dayRec[s.id]?.out_time).length;
-  const countExc = stus.filter(s => dayRec[s.id]?.status === 'excused').length;
-  const countLate = stus.filter(s => dayRec[s.id]?.status === 'late').length;
-  const countAbs = stus.filter(s => dayRec[s.id]?.status === 'absent' || !dayRec[s.id]).length;
+  const secStus = UI.gateCircle === 'all' ? stus : stus.filter(s => String(s.circle_id) === String(UI.gateCircle));
+  const countIn = secStus.filter(s => dayRec[s.id]?.in_time && !dayRec[s.id]?.out_time).length;
+  const countDone = secStus.filter(s => dayRec[s.id]?.in_time && dayRec[s.id]?.out_time).length;
+  const countExc = secStus.filter(s => dayRec[s.id]?.status === 'excused').length;
+  const countLate = secStus.filter(s => dayRec[s.id]?.status === 'late').length;
+  const countAbs = secStus.filter(s => dayRec[s.id]?.status === 'absent' || !dayRec[s.id]).length;
 
   const q = (UI.gateSearch||'').trim().toLowerCase();
-  const filtered = stus.filter(st => {
+  const filtered = secStus.filter(st => {
     if (q && !st.full_name.toLowerCase().includes(q)) return false;
     const rec = dayRec[st.id];
     if (UI.gateFilter === 'inside') return rec?.in_time && !rec?.out_time;
@@ -991,8 +1039,12 @@ function vGate(){
 
     <div class="card" style="display:flex;flex-direction:column;gap:9px;">
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <select class="inp" style="flex:1.5;min-width:190px;" onchange="UI.gateCircle=this.value;render()">
+          <option value="all" ${UI.gateCircle==='all'?'selected':''}>جميع الأقسام (${stus.length} طالباً)</option>
+          ${DB.circles.map(c=>`<option value="${c.id}" ${String(UI.gateCircle)===String(c.id)?'selected':''}>${esc(c.name)} (${stus.filter(s=>s.circle_id===c.id).length})</option>`).join('')}
+        </select>
         <input type="date" class="inp" style="width:auto;flex:1;min-width:140px;" value="${esc(UI.date)}" onchange="UI.date=this.value;render()" />
-        <input class="inp" style="flex:2;min-width:170px;" placeholder="🔍 ابحث باسم الطالب..." value="${esc(UI.gateSearch)}" oninput="UI.gateSearch=this.value;filterGateRows()" />
+        <input class="inp" style="flex:1.5;min-width:160px;" placeholder="🔍 ابحث باسم الطالب..." value="${esc(UI.gateSearch)}" oninput="UI.gateSearch=this.value;filterGateRows()" />
         <button class="btn btn-navy btn-sm" onclick="mGateQuickAdd()">+ إضافة اسم طالب</button>
         ${isAdmin()?`<button class="btn btn-soft btn-sm" onclick="mShiftSettings()">⏰ وقت الدوام</button>`:''}
       </div>
@@ -1002,7 +1054,7 @@ function vGate(){
         <button class="btn btn-soft btn-xs" onclick="exportGateCSV()">📊 تصدير كشف الحضور (Excel)</button>
       </div>
       <div class="seg">
-        ${[['all','الكل ('+stus.length+')'],['inside','داخل المركز ('+countIn+')'],['done','خرج ('+countDone+')'],['late','متأخر ('+countLate+')'],['excused','مستأذن ('+countExc+')'],['absent','لم يحضر ('+countAbs+')']].map(([k,l])=>`<button class="${UI.gateFilter===k?'active':''}" onclick="UI.gateFilter='${k}';render()">${l}</button>`).join('')}
+        ${[['all','الكل ('+secStus.length+')'],['inside','داخل المركز ('+countIn+')'],['done','خرج ('+countDone+')'],['late','متأخر ('+countLate+')'],['excused','مستأذن ('+countExc+')'],['absent','لم يحضر ('+countAbs+')']].map(([k,l])=>`<button class="${UI.gateFilter===k?'active':''}" onclick="UI.gateFilter='${k}';render()">${l}</button>`).join('')}
       </div>
     </div>
 
@@ -1357,7 +1409,7 @@ function sJuz(e,j){e.preventDefault();const f=Object.fromEntries(new FormData(e.
 function mExam(id){const ex=id?DB.exams.find(x=>x.id===id):null;const stus=DB.users.filter(u=>u.role==='student');modal(ex?'تعديل الاختبار':'جدولة اختبار جديد',`<form onsubmit="sExam(event,${id||0})"><div class="fld"><label>الطالب</label><select name="student_id" class="inp">${stus.map(s=>`<option value="${s.id}" ${ex?.student_id===s.id?'selected':''}>${esc(s.full_name)}</option>`).join('')}</select></div><div class="fld"><label>عنوان الاختبار</label><input name="title" class="inp" value="${esc(ex?.title||'')}" required /></div><div class="row2"><div class="fld"><label>النطاق</label><input name="scope" class="inp" value="${esc(ex?.scope||'الجزء 30')}" required /></div><div class="fld"><label>التاريخ</label><input name="date" type="date" class="inp" value="${esc(ex?.date||UI.date)}" /></div></div><div class="row2"><div class="fld"><label>الدرجة (اختياري)</label><input name="score" type="number" class="inp" value="${ex?.score??''}" /></div><div class="fld"><label>الحالة</label><select name="status" class="inp"><option value="scheduled" ${ex?.status==='scheduled'?'selected':''}>مجدول</option><option value="passed" ${ex?.status==='passed'?'selected':''}>ناجح</option><option value="retake" ${ex?.status==='retake'?'selected':''}>إعادة</option></select></div></div><div class="fld"><label>الممتحن</label><input name="examiner" class="inp" value="${esc(ex?.examiner||UI.user.full_name)}" /></div><div class="fld"><label>ملاحظة</label><input name="note" class="inp" value="${esc(ex?.note||'')}" /></div><button class="btn btn-navy btn-block" type="submit">حفظ الاختبار</button></form>`);}
 function sExam(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const d={student_id:Number(f.student_id),title:f.title,scope:f.scope,date:f.date,score:f.score===''?null:Number(f.score),status:f.status,examiner:f.examiner,note:f.note};if(id)Object.assign(DB.exams.find(x=>x.id===id),d);else DB.exams.unshift({id:Date.now(),...d});save();closeM();toast('تم حفظ الاختبار');render();}
 
-function mCert(id){const c=id?DB.certs.find(x=>x.id===id):null;modal(c?'تعديل الشهادة':'إصدار شهادة',`<form onsubmit="sCert(event,${id||0})"><div class="fld"><label>اسم الطالب</label><input name="student_name" class="inp" value="${esc(c?.student_name||'محمد السالم')}" required /></div><div class="fld"><label>عنوان الشهادة</label><input name="title" class="inp" value="${esc(c?.title||'شهادة تفوق وإتقان')}" required /></div><div class="fld"><label>الإنجاز</label><textarea name="ach" rows="2" class="inp" required>${esc(c?.ach||'')}</textarea></div><div class="fld"><label>اعتماد</label><input name="by" class="inp" value="${esc(c?.by||DB.settings.creator_name)}" /></div><button class="btn btn-gold btn-block" type="submit">حفظ الشهادة</button></form>`);}
+function mCert(id){const c=id?DB.certs.find(x=>x.id===id):null;const firstStu=DB.users.find(u=>u.role==='student')?.full_name||'';modal(c?'تعديل الشهادة':'إصدار شهادة',`<form onsubmit="sCert(event,${id||0})"><div class="fld"><label>اسم الطالب</label><input name="student_name" class="inp" value="${esc(c?.student_name||firstStu)}" required /></div><div class="fld"><label>عنوان الشهادة</label><input name="title" class="inp" value="${esc(c?.title||'شهادة تفوق وإتقان')}" required /></div><div class="fld"><label>الإنجاز</label><textarea name="ach" rows="2" class="inp" required>${esc(c?.ach||'')}</textarea></div><div class="fld"><label>اعتماد</label><input name="by" class="inp" value="${esc(c?.by||DB.settings.creator_name)}" /></div><button class="btn btn-gold btn-block" type="submit">حفظ الشهادة</button></form>`);}
 function sCert(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(id)Object.assign(DB.certs.find(x=>x.id===id),f);else DB.certs.unshift({id:Date.now(),...f,date:new Date().toISOString().slice(0,10),serial:'DB-1448-'+String(Date.now()).slice(-3)});save();closeM();toast('تم الحفظ');render();}
 
 function mAnn(id){const a=id?DB.anns.find(x=>x.id===id):null;modal(a?'تعديل التعميم':'تعميم جديد',`<form onsubmit="sAnn(event,${id||0})"><div class="fld"><label>العنوان</label><input name="title" class="inp" value="${esc(a?.title||'')}" required /></div><div class="fld"><label>الأهمية</label><select name="prio" class="inp"><option value="normal" ${a?.prio==='normal'?'selected':''}>عادي</option><option value="important" ${a?.prio==='important'?'selected':''}>هام</option></select></div><div class="fld"><label>النص</label><textarea name="body" rows="3" class="inp" required>${esc(a?.body||'')}</textarea></div><button class="btn btn-navy btn-block" type="submit">حفظ</button></form>`);}

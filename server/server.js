@@ -281,177 +281,113 @@ db.exec(`
 `);
 
 // ───────────────────── Seed Initial Data ─────────────────────
+const TALQEEN_NAMES = [
+  'إبراهيم محمد صباح', 'إبراهيم أسعد عليوي', 'أحمد محمد الصالح', 'أنس علي منصور',
+  'بكر عباس سلام', 'حارث صالح شلال', 'جواد محمد أحمد', 'صالح علي خلف',
+  'طه عدنان رشيد', 'راضي ياسر أحمد', 'عبد الكريم ذياب', 'عبد الله ياسين رمضان',
+  'عبيدة محمود خلف', 'عثمان أحمد', 'عمر محمد أحمد', 'علي تحسين صباح',
+  'قدوري محمد قدوري', 'مصطفى وضاح عماش', 'محمد أسامة موحي', 'محمد عامر عبد',
+  'محمد ماهر أحمد', 'محمد علي جمعة', 'مجد مصطفى عبد الوهاب', 'همام مهند حسام',
+  'يعقوب محمد عواد', 'يوسف حسن'
+];
+
+const TAHFEEZ_NAMES = [
+  'إبراهيم مجيد علي', 'أحمد محمد أحمد', 'أنس بهاء خليل', 'أنس علي محمد',
+  'أنس ميكائيل', 'باسل سعد محمد', 'تيم محمد الصالح', 'حارث عباس عدنان',
+  'حسان ماهر أحمد', 'حمزة محمد سعيد', 'حمزة مصطفى', 'صفاء حافظ عبدالستار',
+  'عبد الحي عدنان', 'عبد اللطيف أكرم حميد', 'عبد الله ذياب حسين', 'عبد الله مصطفى',
+  'عبد الملك محمود خلف', 'عمار ياسر أحمد', 'كويدر عمر فاروق', 'قتيبة عبد الرحمن',
+  'مانع محمد المانع', 'محمد علي محمد', 'محمد حافظ', 'ميار قتيبة',
+  'نعيم عثمان نعيم', 'يوسف محمد صباح', 'يزن علي الحاج'
+];
+
 function seedIfEmpty() {
   const count = db.prepare('SELECT COUNT(*) as c FROM users').get().c;
   if (count > 0) return;
 
   const now = new Date().toISOString();
   const today = todayISO();
-  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-  const twoDaysAgo = new Date(Date.now() - 86400000 * 2).toISOString().slice(0, 10);
+  const defaultPwHash = hashPassword('123456');
 
   // Settings
   const setSetting = db.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)');
   setSetting.run('center_name', 'دار البركة');
-  setSetting.run('center_subtitle', 'مركز تحفيظ القرآن الكريم — الحلقات الحضورية والإدارة الإلكترونية');
+  setSetting.run('center_subtitle', 'مركز دار البركة لتلقي القرآن الكريم — قسم التلقين وقسم التحفيظ');
   setSetting.run('center_motto', 'تأسيس • تعليمٌ • إتقان');
   setSetting.run('creator_name', 'عبد السلام الدوسري');
   setSetting.run('invite_code', 'BARAKA2026');
-  setSetting.run('city', 'الرياض / المركز الرئيسي');
-  setSetting.run('contact_phone', '+966 50 000 0000');
-  setSetting.run('academic_term', 'الفصل الدراسي الثاني 1448هـ');
+  setSetting.run('city', 'مركز دار البركة');
+  setSetting.run('contact_phone', '');
+  setSetting.run('academic_term', '1448هـ');
+  setSetting.run('shift_start', '16:00');
+  setSetting.run('shift_end', '19:00');
+  setSetting.run('grace_minutes', '10');
 
   // 7 Rich Quranic Memorization & Revision Plans
   const insertPlan = db.prepare(`
     INSERT INTO plans (name, category, description, new_pages, near_rev_pages, far_rev_pages, tilawah_pages, prep_minutes, days_per_week, target_months, is_builtin, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
   `);
-  const p1 = Number(insertPlan.run('خطة التثبيت الكلاسيكية', 'متوازن', 'المسار المتوازن المثالي لمعظم الطلاب: نصف صفحة حفظ جديد مع صفحتين مراجعة قريبة و5 صفحات مراجعة بعيدة وتلاوة صفحة يومياً.', 0.5, 2, 5, 1, 15, 5, 48, now).lastInsertRowid);
-  const p2 = Number(insertPlan.run('خطة الفجر السريعة', 'مكثف', 'للطلبة المتفرغين والهمم العالية: صفحتان حفظ جديد مع جزء كامل مراجعة قريبة وجزء مراجعة بعيدة لختم القرآن في أقل من عام.', 2, 10, 20, 2, 25, 6, 10, now).lastInsertRowid);
-  const p3 = Number(insertPlan.run('خطة التمكين الهادئة', 'تأسيسي', 'خطة مريحة تركز على جودة التلاوة والضبط: ربع صفحة حفظ يومياً مع مراجعة صفحتين قريبة وصفحتين بعيدة.', 0.25, 2, 2, 1, 15, 5, 60, now).lastInsertRowid);
-  const p4 = Number(insertPlan.run('خطة الحصون الخمسة', 'منهجي', 'المنهج المتكامل: التحضير المسبق والاستماع (20 دقيقة)، القراءة المستمرة، الحفظ الجديد (صفحة)، المراجعة القريبة (4 صفحات)، والبعيدة (10 صفحات).', 1, 4, 10, 4, 20, 5, 24, now).lastInsertRowid);
-  const p5 = Number(insertPlan.run('خطة الخاتم المتقن', 'مراجعة فقط', 'مخصصة للحفّاظ لتثبيت المحفوظ كاملاً بختمة مراجعة شهرية (جزء كامل يومياً: 20 صفحة) دون حفظ جديد.', 0, 10, 10, 2, 10, 6, 1, now).lastInsertRowid);
-  const p6 = Number(insertPlan.run('خطة براعم الإتقان', 'للصغار', 'مناسبة لأجزاء عمّ وتبارك وقد سمع: 5 آيات (ربع صفحة تقريباً) حفظ جديد مع تكرار ممتع ومراجعة نصف صفحة يومياً.', 0.25, 0.5, 1, 0.5, 10, 4, 12, now).lastInsertRowid);
-  const p7 = Number(insertPlan.run('خطة الموظفين والجامعيين', 'مرن', 'مناسبة لأصحاب الأعمال والدراسة: 5 أسطر (ثلث صفحة) حفظ جديد مع 3 صفحات مراجعة قريبة و3 صفحات بعيدة، 4 أيام أسبوعياً.', 0.35, 3, 3, 1, 12, 4, 36, now).lastInsertRowid);
+  const p1 = Number(insertPlan.run('خطة التثبيت الكلاسيكية', 'متوازن', 'نصف صفحة حفظ جديد مع صفحتين مراجعة قريبة و5 صفحات مراجعة بعيدة وتلاوة صفحة يومياً.', 0.5, 2, 5, 1, 15, 5, 48, now).lastInsertRowid);
+  insertPlan.run('خطة الفجر السريعة', 'مكثف', 'صفحتان حفظ جديد مع 10 صفحات مراجعة قريبة وجزء مراجعة بعيدة يومياً.', 2, 10, 20, 2, 25, 6, 10, now);
+  insertPlan.run('خطة التمكين الهادئة', 'تأسيسي', 'ربع صفحة حفظ يومياً مع مراجعة صفحتين قريبة وصفحتين بعيدة.', 0.25, 2, 2, 1, 15, 5, 60, now);
+  insertPlan.run('خطة الحصون الخمسة', 'منهجي', 'التحضير والاستماع (20 دقيقة)، القراءة المستمرة، الحفظ (صفحة)، المراجعة القريبة (4 ص)، والبعيدة (10 ص).', 1, 4, 10, 4, 20, 5, 24, now);
+  insertPlan.run('خطة الخاتم المتقن', 'مراجعة فقط', 'مخصصة للحفّاظ بختمة مراجعة شهرية كاملة (جزء يومياً).', 0, 10, 10, 2, 10, 6, 1, now);
+  const p6 = Number(insertPlan.run('خطة براعم التلقين', 'قسم التلقين', 'تلقين يومي متدرج مع تكرار ممتع ومراجعة قريبة لجزء عمّ وتبارك.', 0.25, 0.5, 1, 0.5, 10, 5, 12, now).lastInsertRowid);
+  insertPlan.run('خطة الموظفين والجامعيين', 'مرن', 'ثلث صفحة حفظ جديد و3 صفحات مراجعة قريبة و3 صفحات بعيدة، 4 أيام أسبوعياً.', 0.35, 3, 3, 1, 12, 4, 36, now);
 
-  // Admin (Creator)
+  // Admin & Teachers
   const insertUser = db.prepare(`
     INSERT INTO users (username, password_hash, full_name, role, phone, email, circle_id, parent_id, child_id, points, streak, sponsorship, joined_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
-  const adminId = Number(insertUser.run('admin', hashPassword('123456'), 'عبد السلام الدوسري', 'admin', '0501112233', 'admin@daralbarakah.org', null, null, null, 0, 0, 'الإدارة العامة', now).lastInsertRowid);
+  const adminId = Number(insertUser.run('admin', defaultPwHash, 'الشيخ عبد السلام الدوسري', 'admin', '', '', null, null, null, 0, 0, 'الإدارة العامة ومعلم التحفيظ', now).lastInsertRowid);
+  const rawiId = Number(insertUser.run('rawi', defaultPwHash, 'الشيخ محمد الراوي', 'teacher', '', '', null, null, null, 0, 0, 'معلم قسم التلقين', now).lastInsertRowid);
 
-  // Teachers
-  const t1 = Number(insertUser.run('teacher1', hashPassword('123456'), 'أ. يوسف العتيبي', 'teacher', '0552223344', 'yousef@daralbarakah.org', null, null, null, 0, 18, 'معلم معتمد', now).lastInsertRowid);
-  const t2 = Number(insertUser.run('teacher2', hashPassword('123456'), 'أ. خالد الشمري', 'teacher', '0553334455', 'khaled@daralbarakah.org', null, null, null, 0, 22, 'معلم مجاز', now).lastInsertRowid);
-
-  // Circles
+  // 2 Official Sections
   const insertCircle = db.prepare(`
     INSERT INTO circles (name, level, period, schedule_time, days, location, online_link, teacher_id, capacity, default_plan_id, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
-  const c1 = Number(insertCircle.run('حلقة الفجر المباركة', 'متقدم', 'الفجر', '05:15 ص - 06:30 ص', 'الأحد - الخميس', 'المسجد الرئيسي - الصف الأول يمين', 'https://meet.google.com/dar-fajr', t1, 15, p4, now).lastInsertRowid);
-  const c2 = Number(insertCircle.run('حلقة الإمام عاصم', 'متوسط', 'العصر', '04:00 م - 05:30 م', 'الأحد - الخميس', 'الجناح الشرقي - قاعة 2', 'https://meet.google.com/dar-asim', t1, 20, p1, now).lastInsertRowid);
-  const c3 = Number(insertCircle.run('حلقة براعم الإتقان', 'تأسيسي / صغار', 'المغرب', '06:00 م - 07:15 م', 'الأحد، الثلاثاء، الأربعاء، الخميس', 'قاعة البراعم - الدور الأرضي', 'https://meet.google.com/dar-baraem', t2, 18, p6, now).lastInsertRowid);
-  const c4 = Number(insertCircle.run('حلقة المراجعة الكبرى', 'خاتمون', 'العشاء', '08:00 م - 09:15 م', 'السبت - الأربعاء', 'مكتبة دار البركة', 'https://meet.google.com/dar-khatm', t2, 12, p5, now).lastInsertRowid);
+  const cTalqeen = Number(insertCircle.run('قسم التلقين — الشيخ محمد الراوي', 'تلقين وتأسيس', 'العصر - المغرب', '04:00 م - 07:00 م', 'الأحد - الخميس', 'مركز دار البركة', '', rawiId, 35, p6, now).lastInsertRowid);
+  const cTahfeez = Number(insertCircle.run('قسم التحفيظ — الشيخ عبد السلام الدوسري', 'تحفيظ وإتقان', 'العصر - المغرب', '04:00 م - 07:00 م', 'الأحد - الخميس', 'مركز دار البركة', '', adminId, 35, p1, now).lastInsertRowid);
 
-  // Update teacher primary circle
-  db.prepare('UPDATE users SET circle_id = ? WHERE id = ?').run(c1, t1);
-  db.prepare('UPDATE users SET circle_id = ? WHERE id = ?').run(c3, t2);
+  db.prepare('UPDATE users SET circle_id = ? WHERE id = ?').run(cTalqeen, rawiId);
+  db.prepare('UPDATE users SET circle_id = ? WHERE id = ?').run(cTahfeez, adminId);
 
-  // Students
-  const s1 = Number(insertUser.run('student1', hashPassword('123456'), 'محمد السالم', 'student', '0541111101', 'm.salem@daralbarakah.org', c2, null, null, 840, 12, 'وقفي / مجاني', now).lastInsertRowid);
-  const s2 = Number(insertUser.run('student2', hashPassword('123456'), 'عمر القحطاني', 'student', '0541111102', 'o.qahtani@daralbarakah.org', c1, null, null, 1120, 21, 'مكفول', now).lastInsertRowid);
-  const s3 = Number(insertUser.run('student3', hashPassword('123456'), 'عبدالله الحربي', 'student', '0541111103', 'a.harbi@daralbarakah.org', c3, null, null, 530, 6, 'وقفي / مجاني', now).lastInsertRowid);
-  const s4 = Number(insertUser.run('student4', hashPassword('123456'), 'سعد الدوسري', 'student', '0541111104', 's.dosari@daralbarakah.org', c4, null, null, 1450, 29, 'مكفول', now).lastInsertRowid);
-  const s5 = Number(insertUser.run('student5', hashPassword('123456'), 'إبراهيم المطيري', 'student', '0541111105', 'i.mutairi@daralbarakah.org', c2, null, null, 690, 8, 'وقفي / مجاني', now).lastInsertRowid);
-  const s6 = Number(insertUser.run('student6', hashPassword('123456'), 'تميم الزهراني', 'student', '0541111106', 't.zahrani@daralbarakah.org', c3, null, null, 410, 4, 'وقفي / مجاني', now).lastInsertRowid);
-
-  // Parent linked to student1
-  const parentId = Number(insertUser.run('parent1', hashPassword('123456'), 'أبو محمد السالم', 'parent', '0508889900', 'parent.salem@daralbarakah.org', c2, null, s1, 0, 0, 'ولي أمر', now).lastInsertRowid);
-  db.prepare('UPDATE users SET parent_id = ? WHERE id = ?').run(parentId, s1);
-
-  // Assign plans
   const assignSP = db.prepare(`
     INSERT INTO student_plans (student_id, plan_id, start_surah, current_juz, start_date, notes, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?)
   `);
-  assignSP.run(s1, p1, 67, 29, '2026-10-01', 'يتقدم بثبات في جزء تبارك', now);
-  assignSP.run(s2, p4, 36, 23, '2026-09-01', 'مواظب على خطة الحصون الخمسة', now);
-  assignSP.run(s3, p6, 78, 30, '2026-11-01', 'تحفيظ بأسلوب التكرار المشوق', now);
-  assignSP.run(s4, p5, 1, 1, '2026-12-01', 'خاتم — دورة المراجعة الشهرية', now);
-  assignSP.run(s5, p7, 58, 28, '2026-10-15', 'طالب جامعي على الخطة المرنة', now);
-  assignSP.run(s6, p6, 93, 30, '2026-11-20', 'بداية قوية في قصار السور', now);
+  const linkParent = db.prepare('UPDATE users SET parent_id = ? WHERE id = ?');
 
-  // Attendance samples
-  const insAtt = db.prepare(`
-    INSERT INTO attendance (student_id, circle_id, att_date, status, note, recorded_by)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
-  [s1, s2, s3, s4, s5, s6].forEach((sid, idx) => {
-    const cid = [c2, c1, c3, c4, c2, c3][idx];
-    insAtt.run(sid, cid, twoDaysAgo, idx === 5 ? 'late' : 'present', idx === 5 ? 'تأخر 10 دقائق' : '', t1);
-    insAtt.run(sid, cid, yesterday, idx === 4 ? 'excused' : 'present', idx === 4 ? 'اختبار جامعي' : '', t1);
-    insAtt.run(sid, cid, today, idx === 2 ? 'present' : 'present', '', t1);
+  // Seed 26 Talqeen students + linked parents
+  TALQEEN_NAMES.forEach((name, idx) => {
+    const n = idx + 1;
+    const sid = Number(insertUser.run(`t${n}`, defaultPwHash, name, 'student', '', '', cTalqeen, null, null, 0, 0, 'قسم التلقين', now).lastInsertRowid);
+    const pid = Number(insertUser.run(`pt${n}`, defaultPwHash, `ولي أمر ${name}`, 'parent', '', '', cTalqeen, null, sid, 0, 0, 'ولي أمر', now).lastInsertRowid);
+    linkParent.run(pid, sid);
+    assignSP.run(sid, p6, 78, 30, today, 'قسم التلقين', now);
   });
 
-  // Recitations samples
-  const insRec = db.prepare(`
-    INSERT INTO recitations (student_id, circle_id, teacher_id, rec_date, rec_type, surah_num, surah_name, from_ayah, to_ayah, pages, score, grade, err_forget, err_hesitate, err_major, err_tajweed, note, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  insRec.run(s1, c2, t1, today, 'new', 67, 'الملك', 1, 14, 1, 96, 'ممتاز', 0, 1, 0, 1, 'أداء متقن ما شاء الله، انتبه للغنة في الآية 8.', now);
-  insRec.run(s1, c2, t1, yesterday, 'near', 78, 'النبأ', 1, 40, 1.5, 92, 'ممتاز', 1, 1, 0, 0, 'ثبتك الله، مراجعة جيدة جداً.', now);
-  insRec.run(s1, c2, t1, twoDaysAgo, 'far', 89, 'الفجر', 1, 30, 1.5, 86, 'جيد جداً', 1, 2, 0, 1, 'يحتاج مراجعة خواتيم السورة.', now);
-  insRec.run(s2, c1, t1, today, 'new', 36, 'يس', 1, 27, 2, 99, 'ممتاز', 0, 0, 0, 0, 'ما شاء الله حفظ متين وأحكام تجويد ممتازة.', now);
-  insRec.run(s2, c1, t1, yesterday, 'far', 50, 'ق', 1, 45, 3, 95, 'ممتاز', 0, 1, 0, 0, 'بارك الله في همتك يا عمر.', now);
-  insRec.run(s3, c3, t2, today, 'new', 80, 'عبس', 1, 16, 0.5, 90, 'ممتاز', 0, 2, 0, 0, 'أحسنت يا بطل! استمر على التكرار.', now);
-  insRec.run(s4, c4, t2, today, 'far', 2, 'البقرة', 1, 141, 20, 98, 'ممتاز', 0, 1, 0, 0, 'إتقان رائع للجزء الأول.', now);
-  insRec.run(s5, c2, t1, today, 'near', 58, 'المجادلة', 1, 11, 1.5, 82, 'جيد جداً', 2, 1, 0, 1, 'تحتاج تثبيت آيات السورة في المراجعة القريبة.', now);
+  // Seed 27 Tahfeez students + linked parents
+  TAHFEEZ_NAMES.forEach((name, idx) => {
+    const n = idx + 1;
+    const sid = Number(insertUser.run(`h${n}`, defaultPwHash, name, 'student', '', '', cTahfeez, null, null, 0, 0, 'قسم التحفيظ', now).lastInsertRowid);
+    const pid = Number(insertUser.run(`ph${n}`, defaultPwHash, `ولي أمر ${name}`, 'parent', '', '', cTahfeez, null, sid, 0, 0, 'ولي أمر', now).lastInsertRowid);
+    linkParent.run(pid, sid);
+    assignSP.run(sid, p1, 78, 30, today, 'قسم التحفيظ', now);
+  });
 
-  // Juz Mastery
-  const insMast = db.prepare(`
-    INSERT INTO juz_mastery (student_id, juz_num, status, score, note, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
-  // s1 mastered 30, in_progress 29, needs_review 28
-  insMast.run(s1, 30, 'mastered', 96, 'مختبر ومتقن', now);
-  insMast.run(s1, 29, 'in_progress', 88, 'قيد الحفظ', now);
-  insMast.run(s1, 28, 'needs_review', 79, 'تحتاج مراجعة مركزة', now);
-  // s2 mastered 25..30, in_progress 23..24
-  [30,29,28,27,26,25].forEach(j => insMast.run(s2, j, 'mastered', 97, 'متقن', now));
-  [24,23].forEach(j => insMast.run(s2, j, 'in_progress', 91, 'قيد الإتقان', now));
-  // s4 mastered all 30!
-  for (let j = 1; j <= 30; j++) insMast.run(s4, j, 'mastered', 96, 'خاتم متقن', now);
-  // s3
-  insMast.run(s3, 30, 'in_progress', 90, 'بدأ بجزء عمّ', now);
-  // s5
-  [30,29].forEach(j => insMast.run(s5, j, 'mastered', 89, 'متقن', now));
-  insMast.run(s5, 28, 'in_progress', 82, 'قيد الحفظ', now);
-
-  // Mistake Bank
-  const insMis = db.prepare(`
-    INSERT INTO mistakes (student_id, surah_num, surah_name, ayah_ref, mistake_type, note, resolved, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, 0, ?)
-  `);
-  insMis.run(s1, 67, 'الملك', 'الآية 8', 'لحن خفي / تجويد', 'إظهار الغنة بمقدار حركتين', now);
-  insMis.run(s1, 89, 'الفجر', 'الآيات 24-27', 'تردد', 'مراجعة ترتيب الأواخر قبل التسميع القادم', now);
-  insMis.run(s5, 58, 'المجادلة', 'الآية 7', 'نسيان / فتح', 'تثبيت موضع (ما يكون من نجوى ثلاثة)', now);
-
-  // Exams
-  const insExam = db.prepare(`
-    INSERT INTO exams (student_id, title, scope, exam_date, examiner, score, status, notes, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  insExam.run(s1, 'اختبار جزء عمّ التقييمي', 'الجزء 30 كاملاً', '2026-11-15', 'أ. خالد الشمري', 96, 'passed', 'أداء ممتاز وتلاوة متزنة', now);
-  insExam.run(s1, 'اختبار جزء تبارك', 'الجزء 29 كاملاً', '2027-01-12', 'لجنة دار البركة', null, 'scheduled', 'الاستعداد بمراجعة السور الأخيرة', now);
-  insExam.run(s2, 'اختبار خمسة أجزاء', 'الأجزاء 26 - 30', '2026-12-10', 'عبد السلام الدوسري', 98, 'passed', 'مرشح لمسابقة الدار الكبرى', now);
-
-  // Announcements
-  const insAnn = db.prepare(`
+  // Official Welcome Announcement
+  db.prepare(`
     INSERT INTO announcements (title, body, target, priority, author_id, author_name, created_at)
     VALUES (?, ?, ?, ?, ?, ?, ?)
-  `);
-  insAnn.run('انطلاق مسابقة دار البركة الكبرى للمراجعة', 'نبارك لطلابنا انطلاق الدورة الفصلية للمراجعة والتثبيت مع جوائز وشهادات تكريم للمتميزين في المواظبة والإتقان.', 'all', 'important', adminId, 'عبد السلام الدوسري', now);
-  insAnn.run('تذكير بتحديث التحضير قبل الساعة 8 مساءً', 'نرجو من جميع الأساتذة الكرام اعتماد تحضير وتسميع الطلاب يومياً لظهور التقارير الفورية لأولياء الأمور.', 'teachers', 'normal', adminId, 'عبد السلام الدوسري', now);
-  insAnn.run('جلسة تكريم أولياء الأمور', 'يسر إدارة دار البركة دعوتكم للاطلاع على مستوى أبنائكم يوم الخميس بعد صلاة المغرب.', 'parents', 'normal', t1, 'أ. يوسف العتيبي', now);
-
-  // Messages
-  const insMsg = db.prepare(`
-    INSERT INTO messages (from_user_id, from_name, to_user_id, to_name, body, created_at)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
-  insMsg.run(t1, 'أ. يوسف العتيبي', parentId, 'أبو محمد السالم', 'السلام عليكم ورحمة الله، نهنئكم بتفوق محمد هذا الأسبوع في سورة الملك ومواظبته الممتازة.', now);
-  insMsg.run(parentId, 'أبو محمد السالم', t1, 'أ. يوسف العتيبي', 'وعليكم السلام ورحمة الله، جزاكم الله خيراً وبارك في جهودكم في دار البركة.', now);
-
-  // Certificates
-  const insCert = db.prepare(`
-    INSERT INTO certificates (student_id, student_name, title, achievement, issued_by, issue_date, serial)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-  `);
-  insCert.run(s1, 'محمد السالم', 'شهادة تفوق وإتقان', 'إتمام حفظ ومراجعة جزء عمّ بتقدير ممتاز (96%)', 'عبد السلام الدوسري', '2026-11-16', 'DB-1448-001');
-  insCert.run(s2, 'عمر القحطاني', 'شهادة تميز في خمسة أجزاء', 'اجتياز اختبار خمسة أجزاء بتقدير ممتاز (98%)', 'عبد السلام الدوسري', '2026-12-12', 'DB-1448-002');
-  insCert.run(s4, 'سعد الدوسري', 'شهادة فارس المراجعة الكبرى', 'إتمام دورة تثبيت القرآن الكريم كاملاً بانتظام', 'عبد السلام الدوسري', '2026-12-20', 'DB-1448-003');
+  `).run(
+    'أهلاً بكم في بوابة دار البركة الرسمية',
+    'تم اعتماد قوائم طلاب قسم التلقين (الشيخ محمد الراوي) وقسم التحفيظ (الشيخ عبد السلام الدوسري) — الدوام اليومي من 4:00 عصراً إلى 7:00 مساءً.',
+    'all', 'important', adminId, 'الشيخ عبد السلام الدوسري', now
+  );
 }
 
 seedIfEmpty();
